@@ -94,6 +94,7 @@ def head_public(site):
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/oswald-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script data-goatcounter="https://placesplease.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 """
 def compose(listings_html, mode, site=''):
     """Return the finished page. mode is 'public' (fonts served from fonts/) or 'artifact' (Google-hosted fonts)."""

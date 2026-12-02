@@ -14,6 +14,8 @@ Live site: https://placesplease.github.io/
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | The small icon for browser tabs and phone home screens. |
 | `404.html` | The page shown for an address that does not exist. |
 | `robots.txt`, `sitemap.xml` | Tell search engines where the site is. |
+| `0bdd0f3e7919b5a7b8e66d09df5c24d3.txt` | Proves to IndexNow (Bing and others) that the site is ours. Keep it. |
+| `.github/workflows/indexnow.yml` | After the page changes, tells IndexNow search engines to look again. |
 | `src/` | The template and the script that put `index.html` together. |
 
 ## How the listings are kept
@@ -24,6 +26,11 @@ Every listing links to the page it was found on and carries the date it was last
 The page hides a show by itself once its last date has passed.
 
 To change a listing, edit its line in that block. Nothing else needs rebuilding.
+
+## Visitor counter
+
+The page loads GoatCounter (no cookies, no personal data). Visits show on the dashboard at
+https://placesplease.goatcounter.com.
 
 ## Changing the design
 

@@ -1,0 +1,29 @@
+name: Tell search engines the listings changed
+
+# GitHub Pages publishes this site straight from the main branch. After a push that
+# changes the page, this waits for the new version to go live, then tells the IndexNow
+# search engines (Bing, Yandex and others) to look again. The key file at the site root
+# (0bdd0f3e7919b5a7b8e66d09df5c24d3.txt) proves the site is ours and must stay in place.
+
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'sitemap.xml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for GitHub Pages to publish
+        run: sleep 150
+      - name: Send the page to IndexNow
+        continue-on-error: true
+        run: |
+          curl -sS -o /dev/null -w "IndexNow response %{http_code}\n" \
+            -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d '{"host":"placesplease.github.io","key":"0bdd0f3e7919b5a7b8e66d09df5c24d3","keyLocation":"https://placesplease.github.io/0bdd0f3e7919b5a7b8e66d09df5c24d3.txt","urlList":["https://placesplease.github.io/","https://placesplease.github.io/sitemap.xml"]}'
