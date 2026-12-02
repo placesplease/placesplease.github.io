@@ -89,6 +89,7 @@ def head_public(site):
 <meta property="og:image:alt" content="Places, Please! in gold Art Deco lettering above a navy stage with gold-trimmed curtains and performers in silhouette.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0f1c">
+<meta name="msvalidate.01" content="743302048D88CA1993974CBB52CD3554">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
