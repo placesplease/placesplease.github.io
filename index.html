@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Places, Please! Live theatre, opera, ballet and concerts in north Louisiana and El Dorado</title>
+<meta name="description" content="A free guide to live theatre, opera, ballet, symphony and concerts across north Louisiana and El Dorado, Arkansas. Dates, times, venues and ticket links in one place.">
+<link rel="canonical" href="https://placesplease.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Places, Please!">
+<meta property="og:title" content="Places, Please! What's on stage in north Louisiana and El Dorado">
+<meta property="og:description" content="A free guide to live theatre, opera, ballet, symphony and concerts across north Louisiana and El Dorado, Arkansas. Dates, times, venues and ticket links in one place.">
+<meta property="og:url" content="https://placesplease.github.io/">
+<meta property="og:image" content="https://placesplease.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Places, Please! in gold Art Deco lettering above a navy stage with gold-trimmed curtains and performers in silhouette.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0f1c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/oswald-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/oswald-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Lato';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lato-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Lato';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lato-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Lato';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/lato-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Lato';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/lato-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<script>/* The curtain opens once per visit, not on every reload. */try{if(sessionStorage.getItem("pp-curtain"))document.documentElement.className="seen";else sessionStorage.setItem("pp-curtain","1")}catch(e){}</script>
+<style>
+/* Layout idea: an Art Deco playbill. A gold-framed title plaque, a navy stage whose curtains open on the search, an arched tile for each kind of show, then the listings as gold-ruled cards. */
+:root{
+  --night:#0b0f1c; --navy:#121930; --navy-2:#1b2543; --char:#29292c;
+  --gold:#c8a55e; --gold-hi:#f1dfae; --gold-lo:#8d6c30; --ivory:#f4ecd8; --muted:#c2baa7; --ink:#141824;
+  --line:rgba(200,165,94,.5);
+  --metal:linear-gradient(180deg,#f7ebc4 0%,#e3c786 32%,#b58d43 55%,#e6cd8c 72%,#a27c38 100%);
+  --note-bg:rgba(200,165,94,.16); --note-edge:#e3c786; --note-ink:#f6ebcd;
+  --display:"Oswald","Arial Narrow","Impact",sans-serif; --body:"Lato","Segoe UI","Helvetica Neue",Arial,sans-serif; --dw:500;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--ivory);font-family:var(--body);font-size:17px;line-height:1.5}
+a{color:var(--gold-hi)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold-hi);outline-offset:2px}
+h1,h2,h3{margin:0;text-wrap:balance;font-family:var(--display);font-weight:var(--dw);text-transform:uppercase;letter-spacing:.03em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* A gold double rule with stepped corners, used on every framed panel */
+.deco{position:relative;border:1px solid var(--gold)}
+.deco::before{content:"";position:absolute;inset:5px;border:1px solid var(--line);pointer-events:none}
+.deco::after{content:"";position:absolute;inset:-1px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cg transform=''%3E%3Cpath d='M0 9H9V0' fill='none' stroke='%23c8a55e' stroke-width='1.2'/%3E%3Cpath d='M0 14H14V0' fill='none' stroke='%23c8a55e' stroke-opacity='.55'/%3E%3Crect width='4' height='4' fill='%23c8a55e'/%3E%3C/g%3E%3C/svg%3E") left top/20px 20px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cg transform='translate(20 0) scale(-1 1)'%3E%3Cpath d='M0 9H9V0' fill='none' stroke='%23c8a55e' stroke-width='1.2'/%3E%3Cpath d='M0 14H14V0' fill='none' stroke='%23c8a55e' stroke-opacity='.55'/%3E%3Crect width='4' height='4' fill='%23c8a55e'/%3E%3C/g%3E%3C/svg%3E") right top/20px 20px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cg transform='translate(0 20) scale(1 -1)'%3E%3Cpath d='M0 9H9V0' fill='none' stroke='%23c8a55e' stroke-width='1.2'/%3E%3Cpath d='M0 14H14V0' fill='none' stroke='%23c8a55e' stroke-opacity='.55'/%3E%3Crect width='4' height='4' fill='%23c8a55e'/%3E%3C/g%3E%3C/svg%3E") left bottom/20px 20px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cg transform='translate(20 20) scale(-1 -1)'%3E%3Cpath d='M0 9H9V0' fill='none' stroke='%23c8a55e' stroke-width='1.2'/%3E%3Cpath d='M0 14H14V0' fill='none' stroke='%23c8a55e' stroke-opacity='.55'/%3E%3Crect width='4' height='4' fill='%23c8a55e'/%3E%3C/g%3E%3C/svg%3E") right bottom/20px 20px no-repeat}
+
+/* Title plaque */
+.top{padding:20px 16px 0}
+.plaque{position:relative;display:grid;grid-template-columns:minmax(0,1fr);max-width:1040px;margin:0 auto;border:2px solid var(--gold);background:linear-gradient(180deg,#121a33,#0c1120);box-shadow:0 0 0 2px var(--night),0 0 0 3px var(--line),0 16px 30px rgba(0,0,0,.5)}
+.plaque::before{content:"";position:absolute;inset:5px;border:1px solid var(--line);pointer-events:none}
+.plaque::after{content:"";position:absolute;inset:-2px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cg transform=''%3E%3Cpath d='M0 9H9V0' fill='none' stroke='%23c8a55e' stroke-width='1.2'/%3E%3Cpath d='M0 14H14V0' fill='none' stroke='%23c8a55e' stroke-opacity='.55'/%3E%3Crect width='4' height='4' fill='%23c8a55e'/%3E%3C/g%3E%3C/svg%3E") left top/26px 26px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cg transform='translate(20 0) scale(-1 1)'%3E%3Cpath d='M0 9H9V0' fill='none' stroke='%23c8a55e' stroke-width='1.2'/%3E%3Cpath d='M0 14H14V0' fill='none' stroke='%23c8a55e' stroke-opacity='.55'/%3E%3Crect width='4' height='4' fill='%23c8a55e'/%3E%3C/g%3E%3C/svg%3E") right top/26px 26px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cg transform='translate(0 20) scale(1 -1)'%3E%3Cpath d='M0 9H9V0' fill='none' stroke='%23c8a55e' stroke-width='1.2'/%3E%3Cpath d='M0 14H14V0' fill='none' stroke='%23c8a55e' stroke-opacity='.55'/%3E%3Crect width='4' height='4' fill='%23c8a55e'/%3E%3C/g%3E%3C/svg%3E") left bottom/26px 26px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cg transform='translate(20 20) scale(-1 -1)'%3E%3Cpath d='M0 9H9V0' fill='none' stroke='%23c8a55e' stroke-width='1.2'/%3E%3Cpath d='M0 14H14V0' fill='none' stroke='%23c8a55e' stroke-opacity='.55'/%3E%3Crect width='4' height='4' fill='%23c8a55e'/%3E%3C/g%3E%3C/svg%3E") right bottom/26px 26px no-repeat}
+.fan{display:none}
+.mid{min-width:0;padding:20px 14px 32px;text-align:center}
+.plaque h1{font-size:clamp(2.7rem,11.6vw,6.2rem);line-height:1.02;letter-spacing:.02em;color:var(--gold-hi);filter:drop-shadow(0 2px 0 rgba(0,0,0,.55))}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .plaque h1{background:linear-gradient(100deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 58%) 100% 0/260% 100% no-repeat,var(--metal);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sheen 2.2s ease 2.5s 1 both}
+}
+@keyframes sheen{from{background-position:100% 0,0 0}to{background-position:0% 0,0 0}}
+.seen .plaque h1{animation:none}
+.strap{margin:10px 0 0;font-family:var(--display);font-weight:var(--dw);text-transform:uppercase;letter-spacing:.06em;color:var(--gold);font-size:clamp(.88rem,2.3vw,1.2rem);line-height:1.3;text-wrap:balance}
+.strap span{display:inline-block;white-space:nowrap}
+.strap i{font-style:normal;color:var(--gold-lo);padding:0 .12em 0 .22em}
+.ribbon{position:relative;z-index:1;display:flex;justify-content:center;margin:-18px 0 0;padding:0 8px}
+.ribbon>span{display:block;max-width:100%;padding:1.5px;background:var(--gold);clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
+.ribbon>span>span{display:block;padding:6px 26px 7px;background:#0e1427;color:var(--ivory);text-align:center;text-wrap:balance;font-size:clamp(.84rem,2.5vw,1.06rem);letter-spacing:.02em;clip-path:polygon(13px 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,13px 100%,0 50%)}
+@media (min-width:700px){
+  .plaque{grid-template-columns:clamp(72px,11vw,124px) minmax(0,1fr) clamp(72px,11vw,124px)}
+  .fan{display:block;margin:5px 0}
+  .fan.l{margin-left:5px;border-right:3px double var(--gold);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg transform=''%3E%3Cg fill='none' stroke='%23c8a55e' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M115.7 84.6L101.9 162.4'/%3E%3Cpath d='M111.4 83.5L95.4 127.7'/%3E%3Cpath d='M107.5 81.7L68.0 150.1'/%3E%3Cpath d='M103.9 79.2L73.7 115.2'/%3E%3Cpath d='M100.8 76.1L40.3 126.8'/%3E%3Cpath d='M98.3 72.5L57.6 96.0'/%3E%3Cpath d='M96.5 68.6L22.3 95.6'/%3E%3Cpath d='M95.4 64.3L49.1 72.5'/%3E%3Cpath d='M95.0 60.0L16.0 60.0'/%3E%3Cpath d='M95.4 55.7L49.1 47.5'/%3E%3Cpath d='M96.5 51.4L22.3 24.4'/%3E%3Cpath d='M98.3 47.5L57.6 24.0'/%3E%3Cpath d='M100.8 43.9L40.3 -6.8'/%3E%3Cpath d='M103.9 40.8L73.7 4.8'/%3E%3Cpath d='M107.5 38.3L68.0 -30.1'/%3E%3Cpath d='M111.4 36.5L95.4 -7.7'/%3E%3Cpath d='M115.7 35.4L101.9 -42.4'/%3E%3Cpath d='M120 39A21 21 0 0 0 120 81'/%3E%3C/g%3E%3Cpath d='M120 45A15 15 0 0 0 120 75Z' fill='%23dcc07c'/%3E%3C/g%3E%3C/svg%3E") right center/auto 100% no-repeat}
+  .fan.r{margin-right:5px;border-left:3px double var(--gold);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg transform='translate(120 0) scale(-1 1)'%3E%3Cg fill='none' stroke='%23c8a55e' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M115.7 84.6L101.9 162.4'/%3E%3Cpath d='M111.4 83.5L95.4 127.7'/%3E%3Cpath d='M107.5 81.7L68.0 150.1'/%3E%3Cpath d='M103.9 79.2L73.7 115.2'/%3E%3Cpath d='M100.8 76.1L40.3 126.8'/%3E%3Cpath d='M98.3 72.5L57.6 96.0'/%3E%3Cpath d='M96.5 68.6L22.3 95.6'/%3E%3Cpath d='M95.4 64.3L49.1 72.5'/%3E%3Cpath d='M95.0 60.0L16.0 60.0'/%3E%3Cpath d='M95.4 55.7L49.1 47.5'/%3E%3Cpath d='M96.5 51.4L22.3 24.4'/%3E%3Cpath d='M98.3 47.5L57.6 24.0'/%3E%3Cpath d='M100.8 43.9L40.3 -6.8'/%3E%3Cpath d='M103.9 40.8L73.7 4.8'/%3E%3Cpath d='M107.5 38.3L68.0 -30.1'/%3E%3Cpath d='M111.4 36.5L95.4 -7.7'/%3E%3Cpath d='M115.7 35.4L101.9 -42.4'/%3E%3Cpath d='M120 39A21 21 0 0 0 120 81'/%3E%3C/g%3E%3Cpath d='M120 45A15 15 0 0 0 120 75Z' fill='%23dcc07c'/%3E%3C/g%3E%3C/svg%3E") left center/auto 100% no-repeat}
+}
+
+/* Section bar */
+.bar{margin-top:20px;display:flex;flex-wrap:wrap;justify-content:center;background:linear-gradient(180deg,#2f2f32,#242427);border-top:3px double var(--gold);border-bottom:3px double var(--gold)}
+.bar a{position:relative;padding:11px clamp(14px,2.4vw,26px);font-family:var(--display);font-weight:var(--dw);text-transform:uppercase;letter-spacing:.07em;font-size:1.15rem;color:var(--ivory);text-decoration:none}
+.bar a:hover{color:var(--gold-hi)}
+.bar a+a::before{content:"";position:absolute;left:-11px;top:50%;width:22px;height:14px;margin-top:-7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14' viewBox='0 0 22 14'%3E%3Cpath d='M11 1L17 7L11 13L5 7Z' fill='none' stroke='%23c8a55e' stroke-width='1.2'/%3E%3Cpath d='M11 4L14 7L11 10L8 7Z' fill='%23f1dfae'/%3E%3Cpath d='M1 7L3.500 4.500L6 7L3.500 9.500ZM16 7L18.500 4.500L21 7L18.500 9.500Z' fill='%23c8a55e'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* The stage */
+.stage{position:relative;overflow:hidden;--pil:clamp(14px,3vw,40px);--tie:clamp(56px,15vw,200px);--fl:clamp(16px,2.6vw,30px);background:radial-gradient(80% 120% at 50% 105%,#364a80 0%,#1d2a50 42%,#0e1428 100%);border-bottom:3px double var(--gold)}
+.beams{position:absolute;inset:0;z-index:1;pointer-events:none}
+.beams i{position:absolute;top:-12%;height:135%;width:clamp(64px,15%,190px);background:linear-gradient(180deg,rgba(244,226,170,.4),rgba(244,226,170,.06));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);transform-origin:50% 0;transform:rotate(var(--r));animation:sway var(--t) ease-in-out infinite alternate;mix-blend-mode:screen}
+.beams i:nth-child(1){left:6%;--r:-30deg;--t:11s}
+.beams i:nth-child(2){left:28%;--r:-11deg;--t:14s}
+.beams i:nth-child(3){right:28%;--r:11deg;--t:12s}
+.beams i:nth-child(4){right:6%;--r:30deg;--t:15s}
+@keyframes sway{from{transform:rotate(calc(var(--r) - 4deg))}to{transform:rotate(calc(var(--r) + 4deg))}}
+.floor{position:absolute;left:0;right:0;bottom:0;height:var(--fl);z-index:2;background:linear-gradient(180deg,#0a0e19,#05070d);border-top:1px solid var(--line)}
+.floor::after{content:"";position:absolute;left:50%;bottom:100%;width:160px;height:24px;margin-left:-80px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='24' viewBox='0 0 160 24'%3E%3Cg fill='none' stroke='%23c8a55e' stroke-width='1.3'%3E%3Cpath d='M0 23.300H52L64 11.300H96L108 23.300H160'/%3E%3Cpath d='M62 23.300L80 5.300L98 23.300'/%3E%3Cpath d='M70 23.300L80 13.300L90 23.300'/%3E%3C/g%3E%3C/svg%3E") center bottom/contain no-repeat}
+.cast{position:absolute;bottom:calc(var(--fl) - 3px);height:clamp(60px,11.5vw,132px);width:auto;z-index:2}
+.cast.l{left:calc(var(--pil) + var(--tie)*.72)}
+.cast.r{right:calc(var(--pil) + var(--tie)*.72)}
+.tie{position:absolute;top:0;bottom:var(--fl);width:var(--tie);z-index:3;background-size:100% 100%;background-repeat:no-repeat;filter:drop-shadow(0 0 10px rgba(0,0,0,.5))}
+.tie.l{left:var(--pil);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 400' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%230a0f1e'/%3E%3Cstop offset='.22' stop-color='%2327375f'/%3E%3Cstop offset='.45' stop-color='%23111932'/%3E%3Cstop offset='.7' stop-color='%232b3c6a'/%3E%3Cstop offset='1' stop-color='%230e162c'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f3e2ae'/%3E%3Cstop offset='.5' stop-color='%23c9a45c'/%3E%3Cstop offset='1' stop-color='%2394722f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform=''%3E%3Cpath d='M0 0H200C192 110 150 195 62 236C84 290 104 345 122 400H0Z' fill='url(%23c)'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M150 0C146 100 118 180 62 236' stroke='%23060912' stroke-opacity='.55' stroke-width='3'/%3E%3Cpath d='M102 0C100 100 86 180 60 234' stroke='%23445995' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M52 0C52 110 54 190 58 234' stroke='%23060912' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M60 242C68 300 80 350 92 400' stroke='%23060912' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M52 244C50 300 50 350 52 400' stroke='%23445995' stroke-opacity='.35' stroke-width='2'/%3E%3Cpath d='M200 0C192 110 150 195 62 236C84 290 104 345 122 400' stroke='url(%23g)' stroke-width='7'/%3E%3Cpath d='M34 219Q50 236 67 238' stroke='%23e3c786' stroke-width='8'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.tie.r{right:var(--pil);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 400' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%230a0f1e'/%3E%3Cstop offset='.22' stop-color='%2327375f'/%3E%3Cstop offset='.45' stop-color='%23111932'/%3E%3Cstop offset='.7' stop-color='%232b3c6a'/%3E%3Cstop offset='1' stop-color='%230e162c'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f3e2ae'/%3E%3Cstop offset='.5' stop-color='%23c9a45c'/%3E%3Cstop offset='1' stop-color='%2394722f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate(200 0) scale(-1 1)'%3E%3Cpath d='M0 0H200C192 110 150 195 62 236C84 290 104 345 122 400H0Z' fill='url(%23c)'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M150 0C146 100 118 180 62 236' stroke='%23060912' stroke-opacity='.55' stroke-width='3'/%3E%3Cpath d='M102 0C100 100 86 180 60 234' stroke='%23445995' stroke-opacity='.4' stroke-width='2'/%3E%3Cpath d='M52 0C52 110 54 190 58 234' stroke='%23060912' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M60 242C68 300 80 350 92 400' stroke='%23060912' stroke-opacity='.5' stroke-width='3'/%3E%3Cpath d='M52 244C50 300 50 350 52 400' stroke='%23445995' stroke-opacity='.35' stroke-width='2'/%3E%3Cpath d='M200 0C192 110 150 195 62 236C84 290 104 345 122 400' stroke='url(%23g)' stroke-width='7'/%3E%3Cpath d='M34 219Q50 236 67 238' stroke='%23e3c786' stroke-width='8'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.swag{position:absolute;left:var(--pil);right:var(--pil);top:0;height:clamp(38px,7vw,86px);z-index:3;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='80' viewBox='0 0 240 80'%3E%3Cdefs%3E%3ClinearGradient id='n' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%230b1020'/%3E%3Cstop offset='.55' stop-color='%2327375f'/%3E%3Cstop offset='1' stop-color='%23141d39'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f3e2ae'/%3E%3Cstop offset='.5' stop-color='%23c9a45c'/%3E%3Cstop offset='1' stop-color='%2394722f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0H240V8Q120 96 0 8Z' fill='url(%23n)'/%3E%3Cpath d='M14 6Q120 70 226 6' fill='none' stroke='%23060912' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M36 4Q120 46 204 4' fill='none' stroke='%23445995' stroke-opacity='.4' stroke-width='1.5'/%3E%3Cpath d='M0 8Q120 96 240 8' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Crect width='240' height='4' fill='url(%23g)'/%3E%3Ccircle cx='0' cy='11' r='5' fill='%23e3c786'/%3E%3Ccircle cx='240' cy='11' r='5' fill='%23e3c786'/%3E%3C/svg%3E") center top/auto 100% repeat-x;filter:drop-shadow(0 5px 5px rgba(0,0,0,.5))}
+.pil{position:absolute;top:0;bottom:0;width:var(--pil);z-index:6;background:#0c1120 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='120' viewBox='0 0 40 120'%3E%3Crect width='40' height='120' fill='%230c1120'/%3E%3Cg fill='none' stroke='%23c8a55e'%3E%3Cpath d='M6 0V120M34 0V120' stroke-width='1.4'/%3E%3Cpath d='M11 0V120M29 0V120' stroke-width='.7' stroke-opacity='.6'/%3E%3Cpath d='M11 14L20 26L29 14M11 24L20 36L29 24M20 48L28 60L20 72L12 60ZM11 106L20 94L29 106M11 96L20 84L29 96' stroke-width='1.1'/%3E%3C/g%3E%3Cpath d='M20 55L23.500 60L20 65L16.500 60Z' fill='%23f1dfae'/%3E%3C/svg%3E") center top/100% auto repeat-y}
+.pil.l{left:0;border-right:1px solid var(--gold)}
+.pil.r{right:0;border-left:1px solid var(--gold)}
+.drape{position:absolute;top:0;bottom:0;width:calc(50% - var(--pil) + 1px);z-index:5;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 80%,rgba(0,0,0,.4)),repeating-linear-gradient(90deg,#0a0f1e 0,#25355e 18px,#121a34 34px,#2b3c69 50px,#0e152b 66px,#0a0f1e 80px);transform:scaleX(0);animation:part 1.9s cubic-bezier(.62,.02,.2,1) .45s both}
+.drape.l{left:var(--pil);transform-origin:left center;border-right:5px solid var(--gold)}
+.drape.r{right:var(--pil);transform-origin:right center;border-left:5px solid var(--gold)}
+.drape::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--gold-lo) 0 2px,var(--gold-hi) 2px 4px,var(--gold) 4px 6px)}
+@keyframes part{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.seen .drape{animation:none}
+.stage-in{position:relative;z-index:4;text-align:center;padding:clamp(60px,10vw,118px) max(14px,calc(var(--pil) + 8px)) clamp(88px,15.5vw,176px)}
+.call{font-size:clamp(1.55rem,4.8vw,2.7rem);line-height:1.1;color:var(--gold-hi);text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 22px rgba(10,14,25,.95)}
+.find{color-scheme:light;display:flex;max-width:660px;margin:14px auto 0;background:#fbf6e8;border:2px solid var(--gold);border-radius:6px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.55)}
+.find input,.find select{font:inherit;font-size:1rem;color:var(--ink);background:transparent;border:0;border-radius:0;padding:12px;min-width:0}
+.find input{flex:1 1 200px}
+.find select{flex:0 1 auto;border-left:1px solid #cdbf9c;cursor:pointer}
+.find ::placeholder{color:#5f5a4c;opacity:1}
+.find input:focus-visible,.find select:focus-visible,.find button:focus-visible{outline:3px solid #7a5a1c;outline-offset:-3px}
+.go{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-left:1px solid var(--gold-lo);background:var(--metal);color:var(--ink);padding:0 16px;cursor:pointer;font:inherit;font-weight:700}
+.go svg{width:20px;height:20px}
+.go span{display:none}
+
+/* Kinds of show */
+.band{background:linear-gradient(180deg,#2e2e31,#232326);padding:26px 16px 32px;border-bottom:3px double var(--gold)}
+.band .rule-head{max-width:900px;margin:0 auto}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,2.4vw,26px);max-width:900px;margin:18px auto 0}
+.tile{position:relative;flex:0 0 clamp(98px,15vw,150px);aspect-ratio:5/6;display:flex;flex-direction:column;align-items:center;padding:0;border:2px solid var(--gold);border-radius:50% 50% 5px 5px/38% 38% 5px 5px;background:linear-gradient(180deg,#1d2848,#111830);color:var(--ivory);cursor:pointer;overflow:hidden;font:inherit;box-shadow:0 8px 18px rgba(0,0,0,.45);transition:transform .18s ease,box-shadow .18s ease}
+.tile::before{content:"";position:absolute;inset:4px;border:1px solid var(--line);border-radius:inherit;pointer-events:none}
+.tile:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(0,0,0,.55),0 0 0 2px var(--gold-hi)}
+.tile .art{flex:1 1 auto;min-height:0;width:60%;margin-top:13%}
+.tile .lab{flex:none;width:100%;border-top:2px solid var(--gold);background:#0c1120;font-family:var(--display);font-weight:var(--dw);text-transform:uppercase;letter-spacing:.06em;font-size:clamp(.98rem,1.9vw,1.28rem);line-height:1.2;padding:5px 2px 7px}
+.tile[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold-hi),0 10px 22px rgba(0,0,0,.5)}
+.tile[aria-pressed=true] .lab{background:var(--metal);color:var(--ink)}
+
+/* Section headings */
+.rule-head{display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(1.45rem,3.6vw,2rem);line-height:1.15;color:var(--gold-hi);text-align:center}
+.rule-head::before,.rule-head::after{content:"";flex:1 1 20px;height:14px;min-width:20px}
+.rule-head::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14' viewBox='0 0 22 14'%3E%3Cpath d='M11 1L17 7L11 13L5 7Z' fill='none' stroke='%23c8a55e' stroke-width='1.2'/%3E%3Cpath d='M11 4L14 7L11 10L8 7Z' fill='%23f1dfae'/%3E%3Cpath d='M1 7L3.500 4.500L6 7L3.500 9.500ZM16 7L18.500 4.500L21 7L18.500 9.500Z' fill='%23c8a55e'/%3E%3C/svg%3E") right center/22px 14px no-repeat,linear-gradient(90deg,rgba(200,165,94,0),var(--gold)) right 26px center/calc(100% - 26px) 1px no-repeat}
+.rule-head::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14' viewBox='0 0 22 14'%3E%3Cpath d='M11 1L17 7L11 13L5 7Z' fill='none' stroke='%23c8a55e' stroke-width='1.2'/%3E%3Cpath d='M11 4L14 7L11 10L8 7Z' fill='%23f1dfae'/%3E%3Cpath d='M1 7L3.500 4.500L6 7L3.500 9.500ZM16 7L18.500 4.500L21 7L18.500 9.500Z' fill='%23c8a55e'/%3E%3C/svg%3E") left center/22px 14px no-repeat,linear-gradient(270deg,rgba(200,165,94,0),var(--gold)) left 26px center/calc(100% - 26px) 1px no-repeat}
+.lede{margin:10px auto 16px;color:var(--muted);max-width:65ch;text-align:center}
+
+/* On this week */
+.week{padding:28px 0 6px}
+.frame{padding:22px 20px 20px;background:linear-gradient(180deg,#121a33,#0c1120)}
+.bill-range{display:block;margin-top:4px;text-align:center;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--gold)}
+#boardlist{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.slot{display:flex;min-width:0;background:rgba(27,37,67,.55);transition:background .18s ease}
+.slot:hover{background:rgba(200,165,94,.16)}
+.bill-row{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;text-align:center;font:inherit;color:inherit;background:none;border:0;padding:17px 13px 16px;cursor:pointer}
+.bill-row>span{display:block;min-width:0;max-width:100%}
+.bill-row>span:first-child{order:2}
+.bt{display:block;font-family:var(--display);font-weight:var(--dw);text-transform:uppercase;letter-spacing:.03em;font-size:1.14rem;line-height:1.16;color:var(--ivory);overflow-wrap:anywhere}
+.bv{display:block;margin-top:3px;font-size:.88rem;line-height:1.3;color:var(--muted);overflow-wrap:anywhere}
+.bd{font-weight:700;font-size:.92rem;color:var(--gold-hi)}
+.bw{margin-left:7px;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold)}
+.btn.bill-all{display:block;margin:16px auto 0}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin:20px 0 0;color:var(--muted);text-align:center}
+.meta strong{color:var(--gold-hi)}
+
+section{padding:28px 0}
+#q{font:inherit;color:var(--ivory);background:#0a0e1a;border:1.5px solid rgba(200,165,94,.7);border-radius:3px;padding:11px 14px;width:100%}
+::placeholder{color:var(--muted);opacity:1}
+.btn{font-family:var(--display);font-weight:var(--dw);text-transform:uppercase;letter-spacing:.08em;font-size:1rem;line-height:1.3;border:1px solid var(--gold-lo);border-radius:3px;padding:8px 20px;background:var(--metal);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 4px rgba(0,0,0,.35)}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--gold-hi);border:1.5px solid var(--gold);box-shadow:none}
+.btn.ghost:hover{background:rgba(200,165,94,.16);filter:none}
+.fine{font-size:.9rem;color:var(--muted);margin:10px 0 0}
+
+.filters{padding:18px 18px 16px;background:linear-gradient(180deg,#121a33,#0c1120);display:grid;gap:12px}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flabel{min-width:58px;font-family:var(--display);font-weight:var(--dw);text-transform:uppercase;letter-spacing:.12em;font-size:.95rem;color:var(--gold)}
+.chipbtn{font:inherit;font-size:.95rem;font-weight:700;border:1.5px solid rgba(200,165,94,.75);background:rgba(11,15,28,.5);color:var(--ivory);border-radius:999px;padding:8px 15px;min-height:42px;cursor:pointer}
+.chipbtn:hover{border-color:var(--gold-hi);background:rgba(200,165,94,.16)}
+.chipbtn[aria-pressed=true]{background:var(--metal);color:var(--ink);border-color:var(--gold-hi)}
+.count{margin:14px 2px 0;color:var(--muted)}
+
+.month{display:flex;align-items:center;gap:14px;font-size:1.5rem;line-height:1.15;color:var(--gold);margin:30px 0 14px}
+.month::after{content:"";flex:1 1 40px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14' viewBox='0 0 22 14'%3E%3Cpath d='M11 1L17 7L11 13L5 7Z' fill='none' stroke='%23c8a55e' stroke-width='1.2'/%3E%3Cpath d='M11 4L14 7L11 10L8 7Z' fill='%23f1dfae'/%3E%3Cpath d='M1 7L3.500 4.500L6 7L3.500 9.500ZM16 7L18.500 4.500L21 7L18.500 9.500Z' fill='%23c8a55e'/%3E%3C/svg%3E") left center/22px 14px no-repeat,linear-gradient(90deg,var(--gold),rgba(200,165,94,0)) left 26px center/calc(100% - 26px) 1px no-repeat}
+.list{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.pg{display:flex;flex-direction:column;min-width:0;background:linear-gradient(180deg,#161f3b,#0e1426);padding:20px 20px 16px;box-shadow:0 10px 22px rgba(0,0,0,.45);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.pg:hover{transform:translateY(-3px);border-color:var(--gold-hi);box-shadow:0 16px 30px rgba(0,0,0,.55),0 0 0 1px var(--gold-hi)}
+.pg.hit{animation:hit 1.8s ease}
+@keyframes hit{0%,55%{box-shadow:0 0 0 4px var(--gold-hi),0 10px 22px rgba(0,0,0,.45)}100%{box-shadow:0 0 0 0 rgba(241,223,174,0),0 10px 22px rgba(0,0,0,.45)}}
+.pg-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:11px}
+.pg-date{flex:1 1 auto;min-width:0}
+.pg-date .d{display:block;font-family:var(--display);font-weight:var(--dw);text-transform:uppercase;letter-spacing:.03em;font-size:1.85rem;line-height:1.1;color:var(--gold-hi);overflow-wrap:anywhere}
+.pg-date .d.sm{font-size:1.42rem;line-height:1.2}
+.pg-date .w{display:block;margin-top:3px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.cat{flex:none;display:inline-flex;align-items:center;gap:6px;margin-top:4px;border:1px solid var(--gold);border-radius:999px;padding:3px 11px 3px 6px;background:rgba(200,165,94,.1);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-hi);white-space:nowrap}
+.cat .em{width:20px;height:20px;flex:none}
+.pg-body{flex:1 1 auto;min-width:0;padding-bottom:14px}
+.pg h3{font-size:1.36rem;line-height:1.16;color:var(--ivory);overflow-wrap:anywhere}
+.pg p{margin:5px 0 0;overflow-wrap:anywhere}
+.pg .org{color:var(--gold);font-weight:700}
+.pg .desc{color:var(--muted)}
+.pg .price{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:.76rem;font-weight:700;border-radius:999px;padding:2px 10px;border:1.5px solid var(--muted);color:var(--muted)}
+.chip.now{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.pg .flag{background:var(--note-bg);border-left:3px solid var(--note-edge);color:var(--note-ink);padding:8px 11px;font-size:.93rem;margin-top:10px}
+.pg-foot{position:relative;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border-top:1px solid var(--line);padding-top:12px;font-size:.92rem}
+.pg-foot a{color:var(--gold-hi);font-weight:700}
+.pg-foot a.btn{color:var(--ink);padding:6px 18px}
+.pg-foot .chk{color:var(--muted);margin-left:auto}
+.empty{border:1px dashed var(--gold);padding:22px;text-align:center;background:rgba(18,25,48,.6)}
+
+.mini{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));padding:0;margin:0;list-style:none}
+.mini li{background:linear-gradient(180deg,#141c36,#0e1426);border:1px solid var(--line);padding:12px 14px;overflow-wrap:anywhere}
+.mini .n{font-weight:700;display:block}
+.mini .s{color:var(--muted);font-size:.93rem;display:block}
+.dot{display:inline-block;width:9px;height:9px;transform:rotate(45deg);background:var(--gold);margin:0 9px 1px 2px}
+.dot.w{background:transparent;border:1.5px solid var(--muted)}
+.addcard{padding:26px 22px 22px;background:linear-gradient(180deg,#121a33,#0c1120);text-align:center;display:grid;justify-items:center;gap:14px}
+.addcard p{margin:0;max-width:52ch}
+.addcard .btn{font-size:1.15rem;padding:11px 30px}
+footer{margin-top:20px;padding:22px 0 46px;background:linear-gradient(180deg,#2e2e31,#232326);border-top:3px double var(--gold);color:var(--muted);font-size:.93rem;text-align:center}
+@media (prefers-reduced-motion:reduce){.drape,.beams i,.plaque h1{animation:none}.pg,.tile,.slot{transition:none}.pg:hover,.tile:hover{transform:none}.pg.hit{animation:none}}
+@media (max-width:640px){
+  body{font-size:16px}
+  .top{padding:16px 12px 0}
+  .mid{padding:16px 10px 28px}
+  .bar{display:grid;grid-template-columns:1fr 1fr}
+  .bar a{text-align:center;font-size:1.05rem;padding:10px 6px}
+  .bar a+a::before{display:none}
+  .bar a:nth-child(n+3){border-top:1px solid var(--line)}
+  .bar a:nth-child(even){border-left:1px solid var(--line)}
+  .find{flex-wrap:wrap}
+  .find input{flex:1 1 100%;border-bottom:1px solid #cdbf9c}
+  .find select{flex:1 1 50%}
+  .find #h-town{border-left:0}
+  .go{flex:1 1 100%;padding:11px;border-left:0;border-top:1px solid var(--gold-lo)}
+  .go span{display:inline}
+  .frame{padding:20px 14px 16px}
+  .pg{padding:18px 18px 14px}
+  .rule-head{gap:8px}
+}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="60"><stop offset="0" stop-color="#f7ebc4"/><stop offset=".5" stop-color="#d6b66c"/><stop offset="1" stop-color="#9f7a36"/></linearGradient>
+    <g id="s-dancer">
+      <circle cx="22" cy="12.5" r="3.7" stroke="none"/>
+      <circle cx="25.3" cy="10.2" r="1.7" stroke="none"/>
+      <path d="M22.4 15.4L26.4 17.4 25 20.4 21.8 18.8Z" stroke="none"/>
+      <path d="M22.8 18.8Q26 17.5 29.6 19L33.8 31.6 28.6 32.8Z" stroke="none"/>
+      <ellipse cx="31.5" cy="33" rx="11.5" ry="2.9" transform="rotate(-10 31.5 33)" stroke="none"/>
+      <path d="M29.5 34.4h3.2L31.6 52 31.9 60.6h-1.3L30.1 52Z" stroke="none"/>
+      <path d="M31 31.6L32.6 35.3 57.6 24.5 56.9 23Z" stroke="none"/>
+      <path d="M25 20.2Q17 15.6 9.6 9.6M28.6 19.6Q37 19.6 45 14" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <symbol id="i-th" viewBox="0 0 64 64">
+      <g transform="rotate(10 42 34)"><path fill="url(#g)" fill-rule="evenodd" d="M27 16Q42 9 57 16V34Q57 52 42 58 27 52 27 34ZM32 27Q37 33 42 27 37 30 32 27ZM44 27Q49 33 54 27 49 30 44 27ZM33 48Q42 37 51 48 42 43 33 48Z"/></g>
+      <g transform="rotate(-8 24 30)"><path fill="url(#g)" stroke="#131a30" stroke-width="2.2" paint-order="stroke" fill-rule="evenodd" d="M8 12Q24 5 40 12V30Q40 48 24 54 8 48 8 30ZM13 25Q18 17 23 25 18 21 13 25ZM25 25Q30 17 35 25 30 21 25 25ZM14 34Q24 38 34 34 24 50 14 34Z"/></g>
+    </symbol>
+    <symbol id="i-op" viewBox="0 0 64 64">
+      <path fill="url(#g)" d="M14 12h12v10H14zM38 12h12v10H38zM12.5 23h15l4 12h-23zM36.500 23h15l4 12h-23zM27 27h10v5H27z"/>
+      <circle cx="32" cy="21" r="3.6" fill="url(#g)"/>
+      <path fill="url(#g)" stroke="#131a30" stroke-width="1.6" paint-order="stroke" fill-rule="evenodd" d="M20 30a12.500 12.500 0 1 0 .01 0ZM20 35.500a7 7 0 1 0 .01 0ZM44 30a12.500 12.500 0 1 0 .01 0ZM44 35.500a7 7 0 1 0 .01 0Z"/>
+    </symbol>
+    <symbol id="i-da" viewBox="0 0 64 64"><use href="#s-dancer" fill="url(#g)" stroke="url(#g)"/></symbol>
+    <symbol id="i-cl" viewBox="0 0 64 64">
+      <g transform="rotate(-24 32 34)">
+        <path fill="url(#g)" d="M30.500 8h3v20h-3zM27 10.500h10v1.700H27zM27 14h10v1.700H27z"/>
+        <circle cx="32" cy="6.500" r="3" fill="url(#g)"/>
+        <path fill="url(#g)" d="M32 26C26 26 22 29 22 34 22 37 24 39 25.500 40.500 24 42 23.500 43 23.500 44.500 21 46 19 49 19 53 19 59 25 62 32 62 39 62 45 59 45 53 45 49 43 46 40.500 44.500 40.500 43 40 42 38.500 40.500 40 39 42 37 42 34 42 29 38 26 32 26Z"/>
+        <path fill="#131a30" d="M30.300 28h3.400L33.300 50h-2.600zM28.500 45.500h7v1.500h-7zM30.800 52h2.400l.8 6.500h-4z"/>
+      </g>
+      <path d="M9 57L57 15" stroke="url(#g)" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+      <path fill="url(#g)" d="M8 59.500l5.500-4.800 1.800 2-5.500 4.800z"/>
+    </symbol>
+    <symbol id="i-co" viewBox="0 0 64 64">
+      <path fill="url(#g)" fill-rule="evenodd" d="M32 5c6 0 10.500 4.500 10.500 10.500V26c0 6-4.500 10.500-10.500 10.500S21.500 32 21.500 26V15.500C21.500 9.500 26 5 32 5ZM25 13.500h14v2H25ZM25 18.500h14v2H25ZM25 23.500h14v2H25ZM25 28.500h14v2H25Z"/>
+      <path d="M16.500 24v3.500C16.500 36 23 42 32 42s15.500-6 15.500-14.500V24" fill="none" stroke="url(#g)" stroke-width="2.6" stroke-linecap="round"/>
+      <path fill="url(#g)" d="M30.500 42h3v12h-3zM20 54h24a2 2 0 0 1 2 2v3H18v-3a2 2 0 0 1 2-2z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="top">
+    <div class="plaque">
+      <span class="fan l" aria-hidden="true"></span>
+      <div class="mid">
+        <h1>Places, Please!</h1>
+        <p class="strap"><span>Your free guide to theatre <i>•</i></span> <span>opera <i>•</i></span> <span>ballet <i>•</i></span> <span>symphony <i>•</i></span> <span>concerts</span></p>
+      </div>
+      <span class="fan r" aria-hidden="true"></span>
+    </div>
+    <p class="ribbon"><span><span>Across north Louisiana &amp; El Dorado, Arkansas</span></span></p>
+  </div>
+  <nav class="bar" aria-label="Sections"><a href="#shows">What's on</a><a href="#soon">Coming soon</a><a href="#sources">Who we watch</a><a href="#add">Add your show</a></nav>
+  <div class="stage">
+    <div class="beams" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="floor" aria-hidden="true"></div>
+    <svg class="cast l" viewBox="0 0 150 110" aria-hidden="true" focusable="false">
+      <g fill="#070a13" stroke="none"><circle cx="40" cy="14" r="6"/><path d="M38 19h4v5h-4z"/><path d="M33 23.500Q40 21.500 47 23.500L49 46Q58 84 63 108H17Q22 84 31 46Z"/></g>
+      <g fill="none" stroke="#070a13" stroke-width="4.2" stroke-linecap="round"><path d="M46 26.500L58 8"/><path d="M34 26.500L25 43"/></g>
+      <use href="#s-dancer" fill="#070a13" stroke="#070a13" transform="translate(50 9) scale(1.660)"/>
+    </svg>
+    <svg class="cast r" viewBox="0 0 150 110" aria-hidden="true" focusable="false">
+      <g fill="#070a13" stroke="none"><circle cx="45" cy="15" r="6"/><path d="M43 20h4v5h-4z"/><path d="M38 24.500H52L54 62 50 108H46L45 70 44 108H40L36 62Z"/><ellipse cx="59" cy="27" rx="7.500" ry="3.300" transform="rotate(-20 59 27)"/>
+        <circle cx="105" cy="14" r="6"/><path d="M103 19h4v5h-4z"/><path d="M97 23.500H113L116 64 111 108H106.500L105 72 103.500 108H99L94 64Z"/></g>
+      <g fill="none" stroke="#070a13" stroke-linecap="round"><path stroke-width="4" d="M51 27.500L60 30M39 28L34 41 51 37"/><path stroke-width="1.500" d="M50 41L73 15M65 25L71 22"/><path stroke-width="4.200" d="M98 26.500L84 12M112 26.500L126 10"/><path stroke-width="1.600" d="M126 10L139 2"/></g>
+    </svg>
+    <div class="tie l" aria-hidden="true"></div>
+    <div class="tie r" aria-hidden="true"></div>
+    <div class="swag" aria-hidden="true"></div>
+    <div class="pil l" aria-hidden="true"></div>
+    <div class="pil r" aria-hidden="true"></div>
+    <div class="drape l" aria-hidden="true"></div>
+    <div class="drape r" aria-hidden="true"></div>
+    <div class="stage-in">
+      <h2 class="call">Step inside the performance</h2>
+      <form class="find" id="find" role="search">
+        <input type="search" id="h-q" placeholder="Search shows, venues or towns" aria-label="Search shows, venues or towns" autocomplete="off">
+        <select id="h-town" aria-label="Town"></select>
+        <select id="h-when" aria-label="When"></select>
+        <button class="go" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.500" cy="10.500" r="6.500" fill="none" stroke="currentColor" stroke-width="2.400"/><path d="M15.500 15.500L21 21" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg><span>Search</span></button>
+      </form>
+    </div>
+  </div>
+  <div class="band">
+    <h2 class="rule-head">What would you like to see?</h2>
+    <div class="tiles">
+      <button class="tile" type="button" data-cat="th" aria-pressed="false"><svg class="art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#i-th"/></svg><span class="lab">Theatre</span></button>
+      <button class="tile" type="button" data-cat="op" aria-pressed="false"><svg class="art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#i-op"/></svg><span class="lab">Opera</span></button>
+      <button class="tile" type="button" data-cat="da" aria-pressed="false"><svg class="art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#i-da"/></svg><span class="lab">Dance</span></button>
+      <button class="tile" type="button" data-cat="cl" aria-pressed="false"><svg class="art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#i-cl"/></svg><span class="lab">Classical</span></button>
+      <button class="tile" type="button" data-cat="co" aria-pressed="false"><svg class="art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#i-co"/></svg><span class="lab">Concerts</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="week" id="board" hidden>
+    <div class="frame deco">
+      <h2 class="rule-head" id="billhead">On this week</h2>
+      <span class="bill-range" id="billrange"></span>
+      <ul id="boardlist"></ul>
+      <button class="btn ghost bill-all" id="billall" type="button" hidden></button>
+    </div>
+  </div>
+  <p class="meta"><span id="sum"></span><span>Last checked <strong id="chk"></strong></span></p>
+
+  <section id="shows">
+    <h2 class="rule-head">What's on</h2>
+    <p class="lede">"Places, please" is the stage manager's call just before the curtain goes up. Every listing links to where we found it and says when we last checked.</p>
+    <div class="filters deco">
+      <div class="frow"><span class="flabel">Quick</span><span class="frow" id="quick"></span></div>
+      <div class="frow"><span class="flabel">Type</span><span class="frow" id="f-cat"></span></div>
+      <div class="frow"><span class="flabel">Town</span><span class="frow" id="f-town"></span></div>
+      <div class="frow"><span class="flabel">When</span><span class="frow" id="f-when"></span></div>
+      <div class="frow"><span class="flabel">Show</span><span class="frow" id="f-tag"></span></div>
+      <div class="frow"><input type="search" id="q" placeholder="Search a title, company or venue" aria-label="Search listings"></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div id="list"></div>
+  </section>
+
+  <section id="soon">
+    <h2 class="rule-head">Announced, dates to come</h2>
+    <p class="lede">These have been announced without dates. They move up to the list as soon as dates are posted.</p>
+    <ul class="mini" id="soonlist"></ul>
+  </section>
+
+  <section id="sources">
+    <h2 class="rule-head">Who we watch</h2>
+    <p class="lede">A filled diamond means the group has dated performances on the list. An open one means we are watching and nothing with a date is posted yet.</p>
+    <ul class="mini" id="srclist"></ul>
+  </section>
+
+  <section id="add">
+    <h2 class="rule-head">Add your show</h2>
+    <p class="lede">School plays, church pageants, studio recitals and anything else on a stage are welcome. Tell us about your show and we'll check the details and add it, usually within a week.</p>
+    <div class="addcard deco">
+      <p>The form takes about two minutes. You don't need a Google account to fill it in.</p>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScDEjoMTrkpz_Gs8d5dC5ShsN2J2ZLhi0F-uvKcSG43AwY0eQ/viewform" target="_blank" rel="noopener">Add your show</a>
+      <p class="fine">Your name and contact details are only for questions about your listing. They are never shown on the site.</p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Places, Please! is a free community guide. It sells nothing: ticket links go to the venue or its box office. Dates and times change, so confirm with the source before you travel.</div></footer>
+
+<script type="application/json" id="listings">
+{"checked":"2026-12-01",
+"notes":{"sso":"The venue is not printed on the Symphony's listing. It names RiverView Theater as its show-day box office. Confirm on the ticket page.","fb":"Found on Facebook, not on the group's own website. Confirm the details on the event page."},
+"orgs":{
+"slt":{"n":"Shreveport Little Theatre","town":"Shreveport","v":"Shreveport Little Theatre","a":"812 Margaret Place","u":"https://www.shreveportlittletheatre.com"},
+"sc":{"n":"Stage Center","town":"Shreveport","v":"Marjorie Lyons Playhouse, Centenary College","a":"2700 Woodlawn Ave","u":"https://www.stagecenterla.com/2027-2/"},
+"strand":{"n":"The Strand Theatre","town":"Shreveport","v":"The Strand Theatre","a":"619 Louisiana Ave","u":"https://www.thestrandtheatre.com"},
+"sso":{"n":"Shreveport Symphony Orchestra","town":"Shreveport","v":"RiverView Theater","u":"https://www.shreveportsymphony.com/upcoming-events"},
+"so":{"n":"Shreveport Opera","town":"Shreveport","v":"RiverView Theater","u":"https://www.shreveportopera.org"},
+"smb":{"n":"Shreveport Metropolitan Ballet","town":"Shreveport","v":"RiverView Theater","u":"https://www.shreveportmetroballet.org/tickets"},
+"hurley":{"n":"Hurley School of Music, Centenary College","town":"Shreveport","v":"Anderson Auditorium, Centenary College","u":"https://www.centenary.edu/academics/departments-schools/hurley-school-of-music/events/"},
+"noel":{"n":"Noel Memorial United Methodist Church","town":"Shreveport","v":"Noel Memorial United Methodist Church","a":"520 Herndon St","u":"https://www.redriverradio.org/community-calendar"},
+"asbury":{"n":"Asbury, Broadmoor and First United Methodist churches","town":"Bossier City","v":"Asbury United Methodist Church","a":"3200 Airline Dr","u":"https://www.redriverradio.org/community-calendar"},
+"rct":{"n":"Ruston Community Theatre","town":"Ruston","v":"Dixie Center for the Arts","a":"212 N Vienna St","u":"https://www.rctruston.org"},
+"ltu":{"n":"Louisiana Tech School of Theatre","town":"Ruston","v":"Louisiana Tech University","u":"https://www.louisianatechtheatre.com/current-season.php"},
+"dixie":{"n":"Dixie Center for the Arts","town":"Ruston","v":"Dixie Center for the Arts","a":"212 N Vienna St","u":"https://dixiecenter.org"},
+"stc":{"n":"Strauss Theatre Center","town":"Monroe","v":"Strauss Theatre Center","a":"1300 Lamy Lane","u":"https://strausstc.com"},
+"tcb":{"n":"Twin City Ballet Company","town":"Monroe","v":"Jack Howard Theatre, Monroe Civic Center","u":"https://www.twincityballet.org/performances"},
+"mso":{"n":"Monroe Symphony Orchestra","town":"Monroe","v":"","u":"https://www.mymso.org"},
+"ulm":{"n":"ULM School of Visual and Performing Arts","town":"Monroe","v":"Biedenharn Recital Hall, ULM","u":"https://www.ulm.edu/vapa/events.html"},
+"nsu":{"n":"NSU School of Creative and Performing Arts","town":"Natchitoches","v":"Northwestern State University","u":"https://www.nsula.edu/capa/"},
+"saac":{"n":"South Arkansas Arts Center","town":"El Dorado","v":"South Arkansas Arts Center","a":"110 E 5th St","u":"https://saac-arts.org/performance/now-showing/"},
+"saso":{"n":"South Arkansas Symphony Orchestra","town":"El Dorado","v":"South Arkansas Arts Center","u":"https://www.southarkansassymphony.org"},
+"mad":{"n":"Murphy Arts District","town":"El Dorado","v":"Murphy Arts District","u":"https://eldomad.com/calendar"},
+"bpcc":{"n":"Bossier Parish Community College","town":"Bossier City","v":"Stephen W. Slaughter Theatre, Building C, Bossier Campus","a":"6220 E Texas St","u":"https://www.instagram.com/p/Df8WwVyhAUD/"},
+"bacfb":{"n":"Presenter not named on the listing","town":"Bossier City","v":"Bossier Arts Council, as listed","a":"355 Boardwalk Blvd","u":"https://www.facebook.com/events/1128791446738028/"},
+"minfb":{"n":"Chris Broussard, Artist (Facebook host)","town":"Minden","v":"","a":"711 Gladney St","u":"https://www.facebook.com/events/1667381711635281/"},
+"jmp":{"n":"Josh Madden Productions","town":"Monroe","v":"Brown Auditorium","u":"https://www.facebook.com/events/1895025901856231/"},
+"wmpr":{"n":"West Monroe Parks & Recreation","town":"West Monroe","v":"Christmas at Kiroli","a":"401 Kiroli Rd","u":"https://www.facebook.com/events/1841620083724531/"},
+"nchs":{"n":"Natchitoches Central High School Band","town":"Natchitoches","v":"Magale Recital Hall","u":"https://www.facebook.com/events/1389721543120202/"},
+"flash":{"n":"FLASH - Friends of La Sports and History","town":"Natchitoches","v":"","a":"800 Front Street","u":"https://www.facebook.com/events/2373828850047898/"},
+"roseland":{"n":"Christmas in Roseland","town":"Shreveport","v":"","a":"8877 Jefferson Paige Road","u":"https://www.facebook.com/events/1665867381841099/"},
+"fmcm":{"n":"First Methodist Church Minden","town":"Minden","v":"Minden Historic District","a":"511 Main St","u":"https://www.facebook.com/events/1930840357592777/"},
+"scc":{"n":"Shreveport Community Church","town":"Shreveport","v":"Shreveport Community Church","a":"5720 Buncombe Rd","u":"https://scchurch.com/sos"},
+"srac":{"n":"Shreveport Regional Arts Council","town":"Shreveport","v":"Shreveport Municipal Auditorium steps","a":"Grand Ave./Elvis Presley Blvd.","u":"https://www.shrevearts.org/tuba"},
+"dbk":{"n":"DBK Dance and Performing Arts","town":"West Monroe","v":"West Monroe Convention Center","u":"https://www.instagram.com/p/DgZAtUtjuhY/"}
+},
+"shows":[
+{"t":"Anastasia","c":"th","sub":"Musical","o":"slt","s":"2026-12-03","e":"2026-12-20","w":"Dec 3, 4, 11, 18, 19 at 7:30 PM · Dec 5, 6, 12, 13, 20 at 2:00 PM","x":"https://shreveportlittletheatre.ludus.com/200530020"},
+{"t":"Lady Day","c":"th","sub":"Lagniappe series","o":"slt","s":"2027-01-14","e":"2027-01-17","w":"Jan 14, 15, 16 at 7:30 PM · Jan 16, 17 at 2:00 PM","x":"https://shreveportlittletheatre.ludus.com/200530025"},
+{"t":"Shakes in Love","c":"th","sub":"Mainstage","o":"slt","s":"2027-02-11","e":"2027-02-21","w":"Feb 11, 12, 19, 20 at 7:30 PM · Feb 13, 14, 21 at 2:00 PM","x":"https://shreveportlittletheatre.ludus.com/200530026","n":"Title shown exactly as the theatre lists it. The full title may be longer."},
+{"t":"Disney's Descendants: The Musical","c":"th","sub":"Musical · Academy","o":"slt","s":"2027-03-11","e":"2027-03-14","w":"Mar 11, 12 at 6:00 PM · Mar 13 at 11:00 AM and 3:00 PM · Mar 14 at 2:00 PM","x":"https://shreveportlittletheatre.ludus.com/200530029","g":["youth"]},
+{"t":"The Diary of Anne Frank","c":"th","sub":"Play · Mainstage","o":"slt","s":"2027-04-08","e":"2027-04-18","w":"Apr 8, 9, 16, 17 at 7:30 PM · Apr 10, 11, 18 at 2:00 PM","x":"https://shreveportlittletheatre.ludus.com/200530030","d":"Adapted by Wendy Kesselman."},
+{"t":"Little Women","c":"th","sub":"Academy","o":"slt","s":"2027-05-21","e":"2027-05-23","w":"May 21 at 7:30 PM · May 22 at 2:00 PM and 7:30 PM · May 23 at 2:00 PM","x":"https://shreveportlittletheatre.ludus.com/200530031","g":["youth"]},
+{"t":"Disney's Finding Nemo JR.","c":"th","sub":"Musical · Academy","o":"slt","s":"2027-06-04","e":"2027-06-13","w":"Jun 4, 11 at 6:00 PM · Jun 5, 12 at 11:00 AM, 2:00 PM, 5:00 PM · Jun 6, 13 at 2:00 PM","x":"https://shreveportlittletheatre.ludus.com/200530033","g":["youth"],"n":"The theatre's page prints 2025 beside one date. The season is 2026-27, so we list 2027."},
+{"t":"Something Rotten! JR.","c":"th","sub":"Musical","o":"sc","s":"2027-01-01","e":"2027-01-03","w":"Fri at 6:00 PM · Sat at 2:00 PM and 6:00 PM · Sun at 2:00 PM","p":"$20","u":"http://www.stagecenterla.com/rotten","g":["youth"],"d":"Public ticket sales open Dec 14."},
+{"t":"Roald Dahl's Charlie and the Chocolate Factory","c":"th","sub":"Spring production class","o":"sc","s":"2027-06-04","e":"2027-06-06","w":"Fri at 7:00 PM · Sat at 2:00 PM and 7:00 PM · Sun at 2:00 PM","p":"$20 to $25","u":"http://www.stagecenterla.com/charlie","g":["youth"],"d":"Public ticket sales open May 17, 2027."},
+{"t":"A Chorus Line","c":"th","sub":"Musical","o":"sc","s":"2027-07-15","e":"2027-07-18","w":"Thu to Sat at 7:00 PM · Sun at 2:00 PM","p":"$22 to $30","x":"https://www.tix.com/ticket-sales/stagecenterla/4931","u":"http://www.stagecenterla.com/acl"},
+{"t":"Theatre School of Dance: Our Christmas Carol","c":"da","sub":"Dance studio","o":"strand","s":"2026-12-05","w":"5:00 PM","u":"https://thestrandtheatre.com/shows/theatre-school-of-dance-our-christmas-carol/","g":["comm"]},
+{"t":"A Christmas Carol","c":"th","sub":"Stage adaptation with carols","o":"strand","s":"2026-12-06","w":"3:00 PM","p":"$41 to $61","x":"https://thestrandtheatre.app.getcuebox.com/o/9YRQZ2F9/shows/XL02YL27","u":"https://thestrandtheatre.com/shows/season-42-a-christmas-carol/","g":["tour"]},
+{"t":"World Ballet Company: The Nutcracker with a Live Orchestra","c":"da","sub":"Ballet","o":"strand","s":"2026-12-08","w":"7:00 PM","u":"https://thestrandtheatre.com/shows/world-ballet-company-nutcracker-with-a-live-orchestra/"},
+{"t":"Swan Lake: Symphony of Lights","c":"da","sub":"Ballet","o":"strand","s":"2027-01-22","w":"7:00 PM","u":"https://thestrandtheatre.com/shows/swan-lake-symphony-of-lights/"},
+{"t":"3 Redneck Tenors: Broadway Bound","c":"co","o":"strand","s":"2027-02-26","w":"7:30 PM","u":"https://thestrandtheatre.com/shows/season-42-3-redneck-tenors/"},
+{"t":"World Ballet Company: The Sleeping Beauty with Live Orchestra","c":"da","sub":"Ballet","o":"strand","s":"2027-03-13","w":"7:00 PM","u":"https://thestrandtheatre.com/shows/world-ballet-company-the-sleeping-beauty-with-live-orchestra/"},
+{"t":"The Black Jacket Symphony: Black Sabbath's Paranoid","c":"co","o":"strand","s":"2027-04-17","w":"7:30 PM","u":"https://thestrandtheatre.com/shows/season-42-black-jacket-symphony-black-sabbath-paranoid/"},
+{"t":"TUSK: The Classic Fleetwood Mac Tribute","c":"co","sub":"Tribute","o":"strand","s":"2027-04-28","w":"7:30 PM","u":"https://thestrandtheatre.com/shows/tusk-the-classic-fleetwood-mac-tribute/"},
+{"t":"Legally Blonde: The Musical","c":"th","sub":"Musical","o":"strand","s":"2027-05-01","w":"8:00 PM","u":"https://thestrandtheatre.com/shows/season-42-legally-blonde-the-musical/"},
+{"t":"An Evening with Kristin Chenoweth","c":"cl","sub":"Symphony","o":"sso","s":"2026-12-05","w":"7:30 PM","x":"https://shreveportsymphony.app.getcuebox.com/o/ZMGVC75K/shows","n":"@sso"},
+{"t":"Infinity Rising: The Music of Journey","c":"cl","sub":"Symphony","o":"sso","s":"2027-01-09","w":"7:30 PM","x":"https://shreveportsymphony.app.getcuebox.com/o/ZMGVC75K/shows/RN60KC0J","n":"@sso"},
+{"t":"Sci-Fi Film Favorites","c":"cl","sub":"Symphony","o":"sso","s":"2027-01-23","w":"7:30 PM","u":"http://shreveportsymphony.com/sci-fifilmfavorites","n":"@sso"},
+{"t":"Carnival of the Animals","c":"cl","sub":"Symphony","o":"sso","s":"2027-02-20","w":"7:30 PM","u":"http://shreveportsymphony.com/carnival-of-the-animals","n":"@sso"},
+{"t":"Piano À Deux","c":"cl","o":"sso","v":"Anderson Auditorium, Centenary College","s":"2027-02-21","w":"3:00 PM"},
+{"t":"Spirit of Beethoven","c":"cl","sub":"Piano trio","o":"sso","v":"Anderson Auditorium, Centenary College","s":"2027-03-14","w":"3:00 PM"},
+{"t":"Beethoven's Brilliance","c":"cl","sub":"Symphony","o":"sso","s":"2027-03-20","w":"7:30 PM","x":"https://shreveportsymphony.app.getcuebox.com/o/ZMGVC75K/shows/H7GQ9CXN","u":"http://shreveportsymphony.com/beethovensbrilliance","d":"Beethoven's Piano Concerto in D, Op. 61a, and Symphony No. 7, with pianist Claire Huangci.","n":"@sso"},
+{"t":"Eternal Echoes: Verdi Requiem","c":"cl","sub":"Symphony","o":"sso","s":"2027-04-24","w":"7:30 PM","u":"http://shreveportsymphony.com/eternal-echoes","n":"@sso"},
+{"t":"Two by Two","c":"cl","sub":"Chamber concert","o":"sso","v":"Anderson Auditorium, Centenary College","s":"2027-05-01","w":"3:00 PM"},
+{"t":"Spring Opera Night","c":"op","sub":"Preview of Susannah","o":"so","v":"East Ridge Country Club","s":"2027-03-18","w":"Time on the ticket page","x":"https://www.tix.com/ticket-sales/shreveopera/1844"},
+{"t":"Susannah","c":"op","sub":"Carlisle Floyd","o":"so","s":"2027-04-03","w":"7:30 PM","u":"https://www.shreveportopera.org/spring1","d":"Sung in English."},
+{"t":"Viva la Mamma!","c":"op","sub":"Donizetti","o":"so","v":"Shreveport Little Theatre","a":"812 Margaret Place","s":"2027-05-07","w":"7:30 PM","u":"https://www.shreveportopera.org/spring2","d":"Sung in English, Italian and Spanish."},
+{"t":"The Nutcracker","c":"da","sub":"Ballet","o":"smb","s":"2026-12-12","e":"2026-12-13","w":"Sat at 6:30 PM · Sun at 2:30 PM","x":"https://www.tix.com/ticket-sales/shreveportmetroballet/1852/"},
+{"t":"Cinderella","c":"da","sub":"Ballet","o":"smb","v":"Venue to be announced","s":"2027-04-10","e":"2027-04-11","w":"Sat and Sun at 2:30 PM","d":"Tickets go on sale in February 2027."},
+{"t":"Wideman Piano Competition","c":"cl","sub":"Competition","o":"hurley","s":"2026-12-04","e":"2026-12-06","w":"Preliminaries Fri 1:00 to 5:00 PM and Sat 10:00 AM to 5:15 PM · Final round Sun","p":"Preliminaries free · Final $10","u":"https://www.redriverradio.org/community-calendar/event/wideman-piano-competition-final-round-17-11-2026-14-48-42","g":["univ"],"n":"The final-round start time on the source listing looks like a typo. Confirm it before you go."},
+{"t":"Noel Masterworks Concert","c":"cl","sub":"Church concert","o":"noel","s":"2026-12-06","w":"4:00 PM","p":"Free","u":"https://www.redriverradio.org/community-calendar/event/noel-masterworks-concert-11-11-2026-17-17-38","g":["free","comm"],"d":"Airline High School announces the same date, time and church as Sing Noel!, with its choirs joining the Noel choir and a chamber orchestra."},
+{"t":"NCAP Student Music Recital","c":"cl","sub":"Student recital","o":"noel","v":"Dave Fortuna Worship Center, Noel UMC","a":"520 Herndon St","s":"2026-12-06","w":"2:00 PM","u":"https://www.redriverradio.org/community-calendar/event/ncap-student-music-recital-11-11-2026-17-28-04","g":["comm"]},
+{"t":"A Carol Mosaic","c":"cl","sub":"Church concert","o":"asbury","s":"2026-12-13","w":"6:00 PM","p":"Free, with a love offering for Louisiana Children's Home","u":"https://www.redriverradio.org/community-calendar/event/a-carol-mosaic-05-11-2026-12-10-32","g":["free","comm"]},
+{"t":"It's a Wonderful Life","c":"th","sub":"Play","o":"rct","s":"2026-12-10","e":"2026-12-13","w":"Thu to Sat at 7:00 PM · Sun at 2:00 PM","x":"https://app.arts-people.com/index.php?ticketing=rust","u":"https://www.rctruston.org/2627-its-a-wonderful-life","d":"Stage adaptation by James W. Rodgers.","n":"Thursday at 7:00 PM is confirmed by the theatre's Facebook event. The other times come from its home page, so confirm your night on the ticket page."},
+{"t":"Treasure Island: A New Adventure","c":"th","sub":"Junior show","o":"rct","s":"2027-02-18","e":"2027-02-21","w":"Thu to Sat at 7:00 PM · Sun at 2:00 PM","u":"https://www.rctruston.org/2026-27-season","g":["youth"]},
+{"t":"Wait Until Dark","c":"th","sub":"Play","o":"rct","s":"2027-04-08","e":"2027-04-11","w":"Thu to Sat at 7:00 PM · Sun at 2:00 PM","u":"https://www.rctruston.org/shows/204/Wait-Until-Dark"},
+{"t":"High School Musical: On Stage","c":"th","sub":"Musical · Junior show","o":"rct","s":"2027-06-24","e":"2027-06-27","w":"Thu to Sat at 7:00 PM · Sun at 2:00 PM","u":"https://www.rctruston.org/shows/208/High-School-Musical-On-Stage","g":["youth"]},
+{"t":"Meet Me in St. Louis","c":"th","sub":"Musical","o":"rct","s":"2027-07-22","e":"2027-07-25","w":"Thu to Sat at 7:00 PM · Sun at 2:00 PM","u":"https://www.rctruston.org/shows/212/Meet-Me-in-St-Louis"},
+{"t":"One Day Only!!!","c":"th","sub":"24-hour play festival","o":"ltu","s":"2026-12-05","w":"7:30 PM","p":"One canned good","u":"https://www.louisianatechtheatre.com/shows.php?id=78","g":["univ"],"d":"Students write, rehearse and perform original short plays inside 24 hours. Presented by Alpha Psi Omega."},
+{"t":"Winter Play Festival","c":"th","sub":"Original short works","o":"ltu","s":"2027-01-27","e":"2027-01-31","w":"Times on the theatre's site","g":["univ"]},
+{"t":"The Three Musketeers","c":"th","sub":"Play","o":"ltu","s":"2027-04-20","e":"2027-04-25","w":"Times on the theatre's site","g":["univ"],"d":"Adapted by Catherine Bush."},
+{"t":"Russ-Town Band","c":"co","sub":"Community band","o":"dixie","s":"2026-12-17","w":"7:00 PM","p":"Free benefit show, donations encouraged","g":["free"]},
+{"t":"Matt Stone as ELVIS: In Person","c":"co","sub":"Tribute","o":"dixie","s":"2027-01-09","w":"7:00 PM"},
+{"t":"A Man Named Cash","c":"co","sub":"Tribute","o":"dixie","s":"2027-01-22","w":"7:00 PM"},
+{"t":"A Foreigner's Journey to Boston","c":"co","sub":"Tribute","o":"dixie","s":"2027-02-25","w":"7:00 PM"},
+{"t":"Lost in Paradise: Jimmy Buffett Tribute","c":"co","sub":"Tribute","o":"dixie","s":"2027-03-06","w":"7:00 PM"},
+{"t":"The Rocketmen: Elton John Experience","c":"co","sub":"Tribute","o":"dixie","s":"2027-03-20","w":"7:00 PM"},
+{"t":"Jovin Webb","c":"co","o":"dixie","s":"2027-04-24","w":"7:00 PM"},
+{"t":"Joe Woods Country Music Show","c":"co","o":"dixie","s":"2027-05-01","w":"6:00 PM","d":"With special guest Linda Davis."},
+{"t":"Merry Christmas. Allegedly.","c":"th","sub":"Dinner theatre","o":"stc","s":"2026-12-03","e":"2026-12-05","w":"Thu and Fri at 6:30 PM · Sat at 12:00 PM and 6:30 PM","x":"https://app.arts-people.com/index.php?ticketing=stc","d":"Doors open at 6:00 PM for the evening shows."},
+{"t":"Deathtrap","c":"th","sub":"Play","o":"stc","s":"2027-02-06","e":"2027-02-14","w":"Feb 6, 7, 11, 12, 13, 14 · times from the box office","u":"https://strausstc.com/deathtrap/","d":"By Ira Levin. Feb 4 and 5 are patron nights."},
+{"t":"Almost, Maine","c":"th","sub":"Play","o":"stc","s":"2027-03-11","e":"2027-03-21","w":"Mar 11 to 14 and 18 to 21 · times from the box office","u":"https://strausstc.com/almost-maine/","d":"Mar 11 and 12 are patron nights."},
+{"t":"The Sound of Music","c":"th","sub":"Musical","o":"stc","s":"2027-04-29","e":"2027-05-09","w":"Apr 29 to May 2 and May 6 to 9 · times from the box office","u":"https://strausstc.com/the-sound-of-music/","d":"Apr 29 and 30 are patron nights."},
+{"t":"Where Are You, Christmas?","c":"da","sub":"Ballet","o":"tcb","s":"2026-12-05","w":"Gala at 6:30 PM · a 9:30 AM matinee with breakfast is also listed","n":"The source does not give the matinee's date separately. School performances run Dec 2 to 4."},
+{"t":"Silver Bells & Brass","c":"cl","sub":"Symphony","o":"mso","v":"Grace Episcopal Church","s":"2026-12-08","w":"7:00 PM","u":"https://mymso.org/concerts/silver-bells-and-brass/"},
+{"t":"Once Upon a Tune","c":"cl","sub":"Symphony","o":"mso","v":"Neville High School Auditorium","s":"2027-02-19","w":"7:00 PM","u":"https://mymso.org/concerts/once-upon-a-tune/"},
+{"t":"American Landscapes","c":"cl","sub":"Symphony","o":"mso","v":"Grace Episcopal Church","s":"2027-03-13","w":"7:00 PM","u":"https://mymso.org/concerts/american-landscapes/"},
+{"t":"Pictures at an Exhibition","c":"cl","sub":"Symphony","o":"mso","v":"Church of the Redeemer","s":"2027-04-24","w":"7:00 PM","u":"https://mymso.org/concerts/pictures-at-an-exhibition/"},
+{"t":"Senior Recital: Trombone","c":"cl","sub":"Student recital","o":"ulm","s":"2026-12-01","w":"7:00 PM","g":["univ"]},
+{"t":"Senior Recital: Trombone","c":"cl","sub":"Student recital","o":"ulm","s":"2026-12-06","w":"7:00 PM","g":["univ"]},
+{"t":"Northeast Louisiana Homeschool Band","c":"cl","sub":"School band","o":"ulm","s":"2026-12-14","w":"6:30 PM","g":["comm"]},
+{"t":"38th Annual Christmas Gala","c":"co","sub":"Holiday gala","o":"nsu","s":"2026-12-02","e":"2026-12-04","v":"A. A. Fredericks Fine Arts Center","a":"150 Central Ave","w":"Opens Wed Dec 2 at 7:00 PM · four performances in all · other times on the ticket page","x":"https://www.eventbrite.com/e/christmas-gala-2026-tickets-2002065810734","g":["univ"]},
+{"t":"The Nutcracker","c":"da","sub":"SAAC Ballet students","o":"saac","s":"2026-12-04","e":"2026-12-06","w":"Fri at 6:00 PM · Sat at 2:00 PM and 6:00 PM · Sun afternoon","x":"https://buy.ticketstothecity.com/venue.php?org_id=610","u":"https://saac-arts.org/event/nutcracker-performance-saac-ballet-students/","g":["comm","youth"],"n":"Sunday's time is cut off on the source. Confirm it on the ticket page."},
+{"t":"The Importance of Being Earnest","c":"th","sub":"Play","o":"saac","s":"2027-03-11","e":"2027-03-20","w":"Times on the ticket page","x":"https://buy.ticketstothecity.com/venue.php?org_id=610","u":"https://buy.ticketstothecity.com/venue.php?org_id=610"},
+{"t":"Hello, Dolly!","c":"th","sub":"Musical","o":"saac","s":"2027-07-15","e":"2027-07-25","w":"Times on the ticket page","x":"https://buy.ticketstothecity.com/venue.php?org_id=610","u":"https://buy.ticketstothecity.com/venue.php?org_id=610"},
+{"t":"Noël at Nightfall: A Duet","c":"cl","sub":"Symphony","o":"saso","s":"2026-12-11","w":"Time on the ticket page","x":"https://buy.ticketstothecity.com/venue.php?org_id=610"},
+{"t":"Voyages Francophiles","c":"cl","sub":"Symphony","o":"saso","v":"El Dorado Municipal Auditorium","s":"2027-01-16","w":"Time on the ticket page","x":"https://buy.ticketstothecity.com/venue.php?org_id=610"},
+{"t":"Valentine Candlelight: A Duet","c":"cl","sub":"Symphony","o":"saso","s":"2027-02-06","w":"Time on the ticket page","x":"https://buy.ticketstothecity.com/venue.php?org_id=610"},
+{"t":"Broadway Showstoppers","c":"cl","sub":"Symphony","o":"saso","v":"El Dorado Municipal Auditorium","s":"2027-03-13","w":"Time on the ticket page","x":"https://buy.ticketstothecity.com/venue.php?org_id=610"},
+{"t":"El Dorado Cares Benefit Show","c":"co","sub":"Benefit","o":"mad","s":"2026-12-10","w":"Time on the event page","u":"https://www.eldomad.com/benefit-show"},
+{"t":"Christmas with Elvis","c":"co","sub":"Tribute","o":"mad","s":"2026-12-19","w":"Time on the venue's calendar"},
+{"t":"Chasin' U: Morgan Wallen Tribute","c":"co","sub":"Tribute","o":"mad","s":"2027-01-23","w":"Time on the ticket page","x":"https://chasinueldorado.eventbrite.com"},
+{"t":"Chris Janson","c":"co","o":"mad","s":"2027-02-19","w":"Time on the ticket page","x":"https://chrisjansoneldorado.eventbrite.com"},
+{"t":"Handsome Devils: A Tribute to the Eagles","c":"co","sub":"Tribute","o":"mad","s":"2027-04-03","w":"Time on the ticket page","x":"https://handsomedevilseldorado.eventbrite.com"},
+{"t":"Creed Fisher","c":"co","o":"mad","s":"2027-04-10","w":"Time on the ticket page","x":"https://creedfishereldorado2027.eventbrite.com"},
+{"t":"BPCC Christmas Show: Santa's Christmas Vacation","c":"th","sub":"Holiday show","o":"bpcc","s":"2026-12-04","e":"2026-12-06","w":"Fri at 6:30 PM · Sat at 1:00 PM · Sun at 2:00 PM","g":["univ"],"p":"$2, online or at the door","d":"The college's annual Christmas show. Doors open 30 minutes before each performance."},
+{"t":"The Christmas Cookie Caper","c":"th","sub":"Holiday performance","o":"bacfb","s":"2026-12-14","w":"2:30 to 3:00 PM","n":"@fb"},
+{"t":"Patchwork & Punchlines Comedy Dinner Theatre","c":"th","sub":"Dinner theatre","o":"minfb","s":"2026-12-03","w":"6:30 PM","n":"@fb"},
+{"t":"A Christmas Story - Live on Stage!","c":"th","sub":"Stage show","o":"jmp","s":"2026-12-10","e":"2026-12-13","w":"Opens Thu Dec 10 at 7:00 PM · runs through Sun Dec 13 · other times on the event page","n":"@fb"},
+{"t":"Christmas Concert featuring the ULM Brass Choir","c":"cl","sub":"University ensemble","o":"wmpr","s":"2026-12-03","w":"4:00 to 5:00 PM","g":["univ"],"n":"@fb"},
+{"t":"18th Annual Multicultural Christmas Concert","c":"co","sub":"Holiday concert","o":"flash","s":"2026-12-01","w":"6:00 PM","p":"Free and open to the public","d":"The Natchitoches NSU Multicultural Christmas Concert, sponsored by the Louisiana Folklife Center.","g":["free"],"n":"@fb"},
+{"t":"Natchitoches Central HS Band Christmas Concert","c":"co","sub":"School band","o":"nchs","s":"2026-12-11","w":"7:00 PM","g":["comm"],"n":"Found on Facebook only, and the event has no description yet. Confirm with the school before you go."},
+{"t":"Shreveport Regional Jazz Ensemble","c":"co","sub":"Community ensemble","o":"roseland","s":"2026-12-19","w":"6:00 to 7:00 PM","p":"Tickets through Christmas in Roseland · see the ticket page","x":"https://tickets.christmasinroseland.org","d":"Christmas tunes before the Mardi Gras in Roseland parade and the fireworks.","n":"@fb"},
+{"t":"Christmas Live Nativity","c":"th","sub":"Live nativity","o":"fmcm","s":"2026-12-19","w":"6:00 to 8:00 PM","d":"Third annual community-wide live and interactive nativity, hosted by multiple local churches with the City of Minden and Minden Main Street District.","g":["comm"],"n":"@fb"},
+{"t":"Songs of the Season","c":"th","sub":"Christmas production","o":"scc","s":"2026-12-02","e":"2026-12-06","w":"Dec 2 to 6 at 7:00 PM · also 2:00 PM on Sat Dec 5","p":"$25, $30 or $50","x":"https://events.ticketleap.com/tickets/scchurch/songs-of-the-season-2026","d":"The church's Christmas stage show, billed as toys coming to life with Broadway-style numbers.","g":["comm"],"n":"The show page lists the church's address but does not name the room. Confirm on the ticket page."},
+{"t":"A Merry TubaChristmas","c":"co","sub":"Outdoor holiday concert","o":"srac","s":"2026-12-19","w":"Noon to 1:00 PM","d":"Tubas, sousaphones, baritones and euphoniums play holiday carols. Players can register to join in.","n":"The Arts Council's page also carries an older paragraph that says December 20. Its Instagram posts from Nov 24 and Dec 1 say Saturday, December 19. Confirm before you go."},
+{"t":"Jingle Bell Jubilee: DBK Christmas Showcase","c":"da","sub":"Dance studio","o":"dbk","s":"2026-12-13","w":"1:30 PM and 3:00 PM","g":["comm"],"n":"From the studio's Instagram post, which is written for its dancers' families and gives no admission details. Confirm with the studio before you go."}
+],
+"soon":[
+{"t":"You're a Good Man, Charlie Brown","o":"Emmett Hook Center, Shreveport","d":"2026-27 season. Tickets on sale soon.","u":"https://www.emmetthookcenter.org/shows/"},
+{"t":"Les Misérables","o":"Emmett Hook Center, Shreveport","d":"Summer 2027.","u":"https://www.emmetthookcenter.org/shows/"},
+{"t":"Every Brilliant Thing","o":"Stage Center, Shreveport","d":"Fall 2027 at Marjorie Lyons Playhouse.","u":"http://www.stagecenterla.com/list"}
+],
+"watch":[
+{"n":"Emmett Hook Center","town":"Shreveport","d":"Two shows announced. Les Misérables held auditions in November. No show dates posted yet.","u":"https://www.emmetthookcenter.org/shows/"},
+{"n":"Mahogany Ensemble Theatre","town":"Shreveport area","d":"No current dates on its site, or in Facebook and Instagram searches.","u":"https://www.mahoganyensembletheatre.org"},
+{"n":"Bossier Arts Council","town":"Bossier City","d":"No performances posted on its site right now.","u":"https://www.bossierarts.org"},
+{"n":"Marjorie Lyons Playhouse, Centenary College","town":"Shreveport","d":"Its productions page still shows 2025-26.","u":"https://www.centenary.edu/campus-community/marjorie-lyons-playhouse/"},
+{"n":"Red River Radio community calendar","town":"Region","d":"Cross-check for church and community concerts.","u":"https://www.redriverradio.org/community-calendar"},
+{"n":"KEDM community calendar","town":"Region","d":"Cross-check for the Monroe area.","u":"https://www.kedm.org/community-calendar"}
+]}
+</script>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var D;try{D=JSON.parse($("#listings").textContent)}catch(e){var LB=$("#list");if(LB)LB.textContent="The listings are being updated. Please check back in a little while.";return}
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var WDL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var CATS={th:"Theatre",op:"Opera",da:"Ballet & Dance",cl:"Symphony & Classical",co:"Concerts"};
+var CATS_SHORT={th:"Theatre",op:"Opera",da:"Dance",cl:"Classical",co:"Concert"};
+var TAGS={free:"Free",youth:"Youth cast",comm:"School, church or studio",tour:"National tour",univ:"University"};
+function pd(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function link(href,text,cls){var a=el("a",cls,text);a.href=href;a.target="_blank";a.rel="noopener";return a}
+function icon(c){var NS="http://www.w3.org/2000/svg",s=document.createElementNS(NS,"svg"),u=document.createElementNS(NS,"use");s.setAttribute("viewBox","0 0 64 64");s.setAttribute("class","em");s.setAttribute("aria-hidden","true");s.setAttribute("focusable","false");u.setAttribute("href","#i-"+c);s.appendChild(u);return s}
+var n=new Date(), today=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+function plus(d){return new Date(today.getFullYear(),today.getMonth(),today.getDate()+d)}
+function md(d){return MON[d.getMonth()]+" "+d.getDate()}
+function span(S,E){return Math.round((E-S)/864e5)}
+function rangeText(S,E){return S.getMonth()===E.getMonth()&&S.getFullYear()===E.getFullYear()?md(S)+"–"+E.getDate():md(S)+" – "+md(E)}
+var calm=false;try{calm=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+function glide(node,block){node.scrollIntoView({behavior:calm?"auto":"smooth",block:block||"start"})}
+
+var shows=D.shows.filter(function(x){return x&&x.s&&D.orgs[x.o]}).map(function(x,i){
+  var o=D.orgs[x.o], S=pd(x.s), E=pd(x.e||x.s);
+  return {id:"s"+i,t:x.t,c:x.c,sub:x.sub||"",org:o,S:S,E:E,
+    venue:x.v!==undefined?x.v:o.v, addr:x.a!==undefined?x.a:(x.v!==undefined?"":(o.a||"")),
+    town:o.town,w:x.w||"",p:x.p||"",x:x.x||"",src:x.u||o.u,d:x.d||"",
+    note:x.n?(x.n.charAt(0)==="@"?D.notes[x.n.slice(1)]:x.n):"",tags:x.g||[],okey:x.o,ck:x.ck?pd(x.ck):null};
+}).filter(function(x){return x.E>=today}).sort(function(a,b){
+  return Math.max(a.S,today)-Math.max(b.S,today)||a.E-b.E||a.t.localeCompare(b.t)});
+
+var towns=[];shows.forEach(function(x){if(towns.indexOf(x.town)<0)towns.push(x.town)});
+var ORDER=["Shreveport","Bossier City","Minden","Ruston","Monroe","West Monroe","Natchitoches","El Dorado"];
+towns.sort(function(a,b){var i=ORDER.indexOf(a),j=ORDER.indexOf(b);return (i<0?99:i)-(j<0?99:j)||a.localeCompare(b)});
+var orgsOn={};shows.forEach(function(x){orgsOn[x.okey]=(orgsOn[x.okey]||0)+1});
+var chk=pd(D.checked);
+$("#chk").textContent=MONL[chk.getMonth()]+" "+chk.getDate()+", "+chk.getFullYear();
+$("#sum").textContent=shows.length+" upcoming performances from "+Object.keys(orgsOn).length+" companies and venues in "+towns.length+" towns.";
+
+var st={cat:"all",town:"all",when:"all",free:false,comm:false,q:""};
+function clearFilters(){st.cat="all";st.town="all";st.when="all";st.free=false;st.comm=false;st.q="";$("#q").value=""}
+
+/* The search on stage and the tiles under it drive the same filters as the chips further down. */
+var HQ=$("#h-q"),HT=$("#h-town"),HW=$("#h-when"),TILES=document.querySelectorAll(".tile");
+function opt(sel,v,t){var o=el("option",null,t);o.value=v;sel.appendChild(o)}
+opt(HT,"all","All towns");towns.forEach(function(t){opt(HT,t,t)});
+[["all","Any date"],["7","Next 7 days"],["30","Next 30 days"]].forEach(function(o){opt(HW,o[0],o[1])});
+function sync(){
+  HT.value=st.town;HW.value=st.when;if(document.activeElement!==HQ)HQ.value=$("#q").value;
+  Array.prototype.forEach.call(TILES,function(b){b.setAttribute("aria-pressed",st.cat===b.dataset.cat?"true":"false")});
+}
+
+function chips(host,key,opts){
+  opts.forEach(function(o){
+    var b=el("button","chipbtn",o[1]);b.type="button";b.setAttribute("aria-pressed",st[key]===o[0]?"true":"false");
+    b.addEventListener("click",function(){st[key]=o[0];
+      Array.prototype.forEach.call(host.children,function(c){c.setAttribute("aria-pressed","false")});
+      b.setAttribute("aria-pressed","true");render()});
+    host.appendChild(b)});
+}
+function buildFilters(){
+  ["#f-cat","#f-town","#f-when","#f-tag"].forEach(function(s){$(s).textContent=""});
+  chips($("#f-cat"),"cat",[["all","Everything"]].concat(Object.keys(CATS).map(function(k){return [k,CATS[k]]})));
+  chips($("#f-town"),"town",[["all","All towns"]].concat(towns.map(function(t){return [t,t]})));
+  chips($("#f-when"),"when",[["all","Everything ahead"],["7","Next 7 days"],["30","Next 30 days"]]);
+  [["free","Free"],["comm","School, church and studio"]].forEach(function(o){
+    var b=el("button","chipbtn",o[1]);b.type="button";b.setAttribute("aria-pressed",st[o[0]]?"true":"false");
+    b.addEventListener("click",function(){st[o[0]]=!st[o[0]];b.setAttribute("aria-pressed",st[o[0]]?"true":"false");render()});
+    $("#f-tag").appendChild(b)});
+}
+buildFilters();
+$("#q").addEventListener("input",function(e){st.q=e.target.value.trim().toLowerCase();render()});
+
+function match(x){
+  if(st.cat!=="all"&&x.c!==st.cat)return false;
+  if(st.town!=="all"&&x.town!==st.town)return false;
+  if(st.when!=="all"&&x.S>plus(+st.when-1))return false;
+  if(st.free&&x.tags.indexOf("free")<0)return false;
+  if(st.comm&&x.tags.indexOf("comm")<0&&x.tags.indexOf("youth")<0)return false;
+  if(st.q){var hay=(x.t+" "+x.org.n+" "+x.venue+" "+x.town+" "+x.sub).toLowerCase();if(hay.indexOf(st.q)<0)return false}
+  return true;
+}
+/* The date line of a card: the dates large, the weekdays small beneath. */
+function dateBlock(x){
+  var b=el("div","pg-date"),S=x.S,E=x.E,days=span(S,E);
+  if(!days){b.appendChild(el("span","d",md(S)));b.appendChild(el("span","w",WDL[S.getDay()]))}
+  else{
+    var same=S.getMonth()===E.getMonth()&&S.getFullYear()===E.getFullYear();
+    b.appendChild(el("span",same?"d":"d sm",rangeText(S,E)));
+    b.appendChild(el("span","w",days<=6?WD[S.getDay()]+" to "+WD[E.getDay()]:(S>today?"Opens "+WDL[S.getDay()]:"Closes "+WDL[E.getDay()])));
+  }
+  return b;
+}
+function card(x){
+  var a=el("article","pg deco");a.dataset.cat=x.c;a.id=x.id;
+  var top=el("div","pg-top"),cb=el("span","cat");top.appendChild(dateBlock(x));cb.appendChild(icon(x.c));cb.appendChild(el("span",null,CATS_SHORT[x.c]));top.appendChild(cb);a.appendChild(top);
+  var body=el("div","pg-body");
+  body.appendChild(el("h3",null,x.t));
+  body.appendChild(el("p","org",x.org.n));
+  var where=[];if(x.venue&&x.venue!==x.org.n)where.push(x.venue);if(x.addr)where.push(x.addr);where.push(x.town);
+  body.appendChild(el("p","where",where.join(", ")));
+  if(x.w)body.appendChild(el("p","when",x.w));
+  if(x.d)body.appendChild(el("p","desc",x.d));
+  if(x.p)body.appendChild(el("p","price",x.p));
+  var ch=el("div","chips");
+  if(x.S<=today&&x.E>=today)ch.appendChild(el("span","chip now",+x.S===+x.E?"Today":"On now"));
+  if(x.sub)ch.appendChild(el("span","chip",x.sub));
+  x.tags.forEach(function(t){ch.appendChild(el("span","chip",TAGS[t]))});
+  if(ch.children.length)body.appendChild(ch);
+  if(x.note){var fl=el("p","flag");fl.appendChild(el("strong",null,"Check before you go: "));fl.appendChild(document.createTextNode(x.note));body.appendChild(fl)}
+  a.appendChild(body);
+  var f=el("div","pg-foot");
+  if(x.x)f.appendChild(link(x.x,"Tickets","btn"));
+  f.appendChild(link(x.src,"Source"));
+  var ck=x.ck||chk;f.appendChild(el("span","chk","Checked "+md(ck)));
+  a.appendChild(f);return a;
+}
+function render(){
+  sync();
+  var host=$("#list");host.textContent="";
+  var rows=shows.filter(match),cur="",grid=null;
+  $("#count").textContent="Showing "+rows.length+" of "+shows.length+" upcoming listings.";
+  if(!rows.length){var e=el("div","empty","Nothing matches those filters yet. Try another town or a longer time window.");host.appendChild(e);return}
+  rows.forEach(function(x){
+    var k=new Date(Math.max(x.S,today)),key=MONL[k.getMonth()]+" "+k.getFullYear();
+    if(key!==cur){cur=key;host.appendChild(el("h3","month",key));grid=el("div","list");host.appendChild(grid)}
+    grid.appendChild(card(x));
+  });
+}
+render();
+
+$("#find").addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=HQ.value.trim(),t=HT.value,w=HW.value;
+  clearFilters();st.q=v.toLowerCase();$("#q").value=v;st.town=t;st.when=w;
+  buildFilters();render();glide($("#shows"));
+});
+Array.prototype.forEach.call(TILES,function(b){
+  b.addEventListener("click",function(){var c=b.dataset.cat;clearFilters();st.cat=c;buildFilters();render();glide($("#shows"))});
+});
+
+/* Tap a frame on the bill to go to that card. */
+function jump(id){
+  var c=document.getElementById(id);
+  if(!c){clearFilters();buildFilters();render();c=document.getElementById(id)}
+  if(!c)return;
+  glide(c,"center");c.classList.remove("hit");void c.offsetWidth;c.classList.add("hit");
+}
+
+/* On this week: the next few curtains */
+(function(){
+  var end=plus(6),all=shows.filter(function(x){return x.S<=end}),week=all.length>0,soon=(week?all:shows).slice(0,4);
+  $("#billhead").textContent=week?"On this week":"Coming up next";
+  if(week)$("#billrange").textContent=today.getMonth()===end.getMonth()?md(today)+"–"+end.getDate():md(today)+" – "+md(end);
+  soon.forEach(function(x){
+    var li=el("li","slot deco"),b=el("button","bill-row"),when=el("span"),what=el("span"),open=x.S<=today,days=span(x.S,x.E);
+    b.type="button";
+    if(open&&!days){when.appendChild(el("span","bd","Today"));when.appendChild(el("span","bw",WD[x.S.getDay()]))}
+    else if(open){when.appendChild(el("span","bd","On now"));when.appendChild(el("span","bw","to "+md(x.E)))}
+    else if(!days){when.appendChild(el("span","bd",md(x.S)));when.appendChild(el("span","bw",WD[x.S.getDay()]))}
+    else{when.appendChild(el("span","bd",rangeText(x.S,x.E)));when.appendChild(el("span","bw",days<=6?WD[x.S.getDay()]+"–"+WD[x.E.getDay()]:"Opens "+WD[x.S.getDay()]))}
+    what.appendChild(el("span","bt",x.t));
+    what.appendChild(el("span","bv",(x.venue&&x.venue!==x.org.n?x.venue:x.org.n)+", "+x.town));
+    b.appendChild(when);b.appendChild(what);
+    b.addEventListener("click",function(){jump(x.id)});
+    li.appendChild(b);$("#boardlist").appendChild(li)});
+  if(week&&all.length>soon.length){
+    var more=$("#billall");more.hidden=false;more.textContent="See all "+all.length+" on this week";
+    more.addEventListener("click",function(){clearFilters();st.when="7";buildFilters();render();glide($("#shows"))});
+  }
+  if(soon.length)$("#board").hidden=false;
+})();
+
+/* Quick picks: one tap */
+[["This week",{when:"7"}],["Free",{free:true}],["Kids, school and church",{comm:true}]].forEach(function(q){
+  var b=el("button","chipbtn",q[0]);b.type="button";
+  b.addEventListener("click",function(){
+    clearFilters();
+    Object.keys(q[1]).forEach(function(k){st[k]=q[1][k]});
+    buildFilters();render();glide($("#shows"))});
+  $("#quick").appendChild(b)});
+
+D.soon.forEach(function(s){var li=el("li");li.appendChild(el("span","n",s.t));li.appendChild(el("span","s",s.o+". "+s.d));li.appendChild(link(s.u,"Source"));$("#soonlist").appendChild(li)});
+Object.keys(D.orgs).sort(function(a,b){var A=D.orgs[a],B=D.orgs[b];return ORDER.indexOf(A.town)-ORDER.indexOf(B.town)||A.n.localeCompare(B.n)}).forEach(function(k){
+  var o=D.orgs[k],li=el("li"),nm=el("span","n");nm.appendChild(el("span","dot"+(orgsOn[k]?"":" w")));nm.appendChild(document.createTextNode(o.n));
+  li.appendChild(nm);li.appendChild(el("span","s",o.town+" · "+(orgsOn[k]?orgsOn[k]+" on the list":"nothing dated right now")));li.appendChild(link(o.u,"Their site"));$("#srclist").appendChild(li)});
+D.watch.forEach(function(w){var li=el("li"),nm=el("span","n");nm.appendChild(el("span","dot w"));nm.appendChild(document.createTextNode(w.n));
+  li.appendChild(nm);li.appendChild(el("span","s",w.town+" · "+w.d));li.appendChild(link(w.u,"Their site"));$("#srclist").appendChild(li)});
+
+
+})();
+</script>
+</body>
+</html>
