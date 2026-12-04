@@ -157,6 +157,19 @@ section{padding:28px 0}
 .chipbtn:hover{border-color:var(--gold-hi);background:rgba(200,165,94,.16)}
 .chipbtn[aria-pressed=true]{background:var(--metal);color:var(--ink);border-color:var(--gold-hi)}
 .count{margin:14px 2px 0;color:var(--muted)}
+.viewtog{display:flex;gap:8px;margin:12px 2px 0}
+#map{height:clamp(380px,62vh,620px);margin-top:14px;border:1px solid var(--gold);background:#0b1020;box-shadow:0 0 0 2px var(--night),0 0 0 3px var(--line)}
+.mapnote{margin:10px 2px 0;color:var(--muted);font-size:.95rem}
+#map .leaflet-popup-content-wrapper,#map .leaflet-popup-tip{background:#121a33;color:var(--ivory);border:1px solid var(--gold);box-shadow:0 8px 20px rgba(0,0,0,.6)}
+#map .leaflet-popup-content{margin:12px 14px;font:inherit;font-size:.95rem;line-height:1.4}
+#map .leaflet-popup-close-button{color:var(--gold-hi)}
+.pop-v{display:block;font-weight:700;color:var(--gold-hi)}.pop-t{display:block;color:var(--muted);font-size:.88rem;margin-bottom:6px}
+.pop-l{list-style:none;margin:0;padding:0 10px 0 0;max-height:220px;overflow-y:auto}.pop-l li{margin:0;border-top:1px solid rgba(200,165,94,.3)}
+.pop-l button{all:unset;cursor:pointer;display:block;padding:7px 0;color:var(--ivory);overflow-wrap:anywhere}.pop-l button:hover,.pop-l button:focus-visible{color:var(--gold-hi);text-decoration:underline}
+.pop-l small{display:block;color:var(--muted)}
+#map .leaflet-control-attribution{background:rgba(11,16,32,.85);color:var(--muted)}#map .leaflet-control-attribution a{color:var(--gold-hi)}
+#map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.7)}
+#map .leaflet-bar a{background:#121a33;color:var(--gold-hi);border-color:var(--gold-lo)}
 
 .month{display:flex;align-items:center;gap:14px;font-size:1.5rem;line-height:1.15;color:var(--gold);margin:30px 0 14px}
 .month::after{content:"";flex:1 1 40px;height:14px;background:url("__DIA__") left center/22px 14px no-repeat,linear-gradient(90deg,var(--gold),rgba(200,165,94,0)) left 26px center/calc(100% - 26px) 1px no-repeat}
@@ -352,7 +365,10 @@ footer{margin-top:20px;padding:22px 0 46px;background:linear-gradient(180deg,#2e
       <div class="frow"><span class="flabel">Show</span><span class="frow" id="f-tag"></span></div>
       <div class="frow"><input type="search" id="q" placeholder="Search a title, company or venue" aria-label="Search listings"></div>
     </div>
+    <div class="viewtog" role="group" aria-label="Show results as"><button class="chipbtn" id="v-list" type="button" aria-pressed="true">List</button><button class="chipbtn" id="v-map" type="button" aria-pressed="false">Map</button></div>
     <p class="count" id="count" aria-live="polite"></p>
+    <div id="map" hidden></div>
+    <p class="mapnote" id="mapnote" hidden></p>
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
     <div id="list"></div>
   </section>
@@ -413,7 +429,8 @@ var shows=D.shows.filter(function(x){return x&&x.s&&D.orgs[x.o]}).map(function(x
   return {id:"",t:x.t,c:x.c,sub:x.sub||"",org:o,S:S,E:E,
     venue:x.v!==undefined?x.v:o.v, addr:x.a!==undefined?x.a:(x.v!==undefined?"":(o.a||"")),
     town:o.town,w:x.w||"",p:x.p||"",x:x.x||"",src:x.u||o.u,d:x.d||"",
-    note:x.n?(x.n.charAt(0)==="@"?D.notes[x.n.slice(1)]:x.n):"",tags:x.g||[],okey:x.o,ck:x.ck?pd(x.ck):null};
+    note:x.n?(x.n.charAt(0)==="@"?D.notes[x.n.slice(1)]:x.n):"",tags:x.g||[],okey:x.o,ck:x.ck?pd(x.ck):null,
+    lo:typeof x.lo==="number"?x.lo:null,ll:x.v!==undefined?(x.ll||null):(x.ll||o.ll||null)};
 }).filter(function(x){return x.E>=today}).sort(function(a,b){
   return Math.max(a.S,today)-Math.max(b.S,today)||a.E-b.E||a.t.localeCompare(b.t)});
 
@@ -429,8 +446,8 @@ var chk=pd(D.checked);
 $("#chk").textContent=MONL[chk.getMonth()]+" "+chk.getDate()+", "+chk.getFullYear();
 $("#sum").textContent=shows.length+" upcoming performances from "+Object.keys(orgsOn).length+" companies and venues in "+towns.length+" towns.";
 
-var st={cat:"all",town:"all",when:"all",free:false,comm:false,mine:false,q:""};
-function clearFilters(){st.cat="all";st.town="all";st.when="all";st.free=false;st.comm=false;st.mine=false;st.q="";$("#q").value=""}
+var st={cat:"all",town:"all",when:"all",free:false,cheap:false,comm:false,mine:false,q:"",view:"list"};
+function clearFilters(){st.cat="all";st.town="all";st.when="all";st.free=false;st.cheap=false;st.comm=false;st.mine=false;st.q="";$("#q").value=""}
 
 /* My Playbill: saved shows live only in this browser; nothing is sent anywhere. */
 var saved={};try{(JSON.parse(localStorage.getItem("pp-playbill")||"[]")||[]).forEach(function(k){saved[k]=1})}catch(e){}
@@ -464,7 +481,7 @@ function buildFilters(){
   chips($("#f-cat"),"cat",[["all","Everything"]].concat(Object.keys(CATS).map(function(k){return [k,CATS[k]]})));
   chips($("#f-town"),"town",[["all","All towns"]].concat(towns.map(function(t){return [t,t]})));
   chips($("#f-when"),"when",WHEN);
-  [["free","Free"],["comm","School, church and studio"],["mine","My Playbill"]].forEach(function(o){
+  [["free","Free"],["cheap","$25 and under"],["comm","School, church and studio"],["mine","My Playbill"]].forEach(function(o){
     var b=el("button","chipbtn",o[0]==="mine"?"My Playbill ("+savedCount()+")":o[1]);if(o[0]==="mine")b.id="f-mine";b.type="button";b.setAttribute("aria-pressed",st[o[0]]?"true":"false");
     b.addEventListener("click",function(){st[o[0]]=!st[o[0]];b.setAttribute("aria-pressed",st[o[0]]?"true":"false");render()});
     $("#f-tag").appendChild(b)});
@@ -480,6 +497,7 @@ function match(x){
   if(/^[0-9]+$/.test(st.when)&&x.S>plus(+st.when-1))return false;
   if(st.mine&&!saved[x.id])return false;
   if(st.free&&x.tags.indexOf("free")<0)return false;
+  if(st.cheap&&(x.lo===null||x.lo>25))return false;
   if(st.comm&&x.tags.indexOf("comm")<0&&x.tags.indexOf("youth")<0)return false;
   if(st.q){var hay=(x.t+" "+x.org.n+" "+x.venue+" "+x.town+" "+x.sub).toLowerCase();if(hay.indexOf(st.q)<0)return false}
   return true;
@@ -579,11 +597,55 @@ function actions(x){
   cw.appendChild(cb);cw.appendChild(menu);
   r.appendChild(sv);r.appendChild(sh);r.appendChild(cw);return r;
 }
+/* Map view: one gold dot per venue for the shows the filters leave. The map library is served from this site. */
+var LMAP=null,LLAYER=null,LLOAD=null;
+function loadLeaflet(done){
+  if(window.L){done();return}
+  if(LLOAD){LLOAD.push(done);return}LLOAD=[done];
+  var c=el("link");c.rel="stylesheet";c.href="vendor/leaflet/leaflet.css";document.head.appendChild(c);
+  var s=el("script");s.src="vendor/leaflet/leaflet.js";
+  s.onload=function(){var q=LLOAD;LLOAD=null;q.forEach(function(f){f()})};
+  s.onerror=function(){LLOAD=null;$("#mapnote").textContent="The map couldn't load just now. The list has every show."};
+  document.head.appendChild(s);
+}
+function drawMap(rows){
+  loadLeaflet(function(){
+    if(!LMAP){
+      LMAP=L.map("map",{scrollWheelZoom:false,worldCopyJump:false,attributionControl:false}).setView([32.5,-92.7],8);
+      L.control.attribution({prefix:'<a href="https://leafletjs.com">Leaflet</a>'}).addTo(LMAP);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,
+        attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(LMAP);
+      LLAYER=L.layerGroup().addTo(LMAP);
+    }
+    LMAP.invalidateSize();LLAYER.clearLayers();
+    var by={},keys=[],none=0;
+    rows.forEach(function(x){if(!x.ll){none++;return}var k=x.ll[0]+","+x.ll[1]+"|"+(x.venue||x.org.n);if(!by[k]){by[k]=[];keys.push(k)}by[k].push(x)});
+    var pts=[];
+    keys.forEach(function(k){
+      var g=by[k],x0=g[0],ll=[x0.ll[0],x0.ll[1]];pts.push(ll);
+      var mk=L.circleMarker(ll,{radius:7+Math.min(g.length,8),color:"#f1dfae",weight:2,fillColor:"#c8a55e",fillOpacity:.85});
+      var box=el("div");box.appendChild(el("span","pop-v",x0.venue||x0.org.n));
+      box.appendChild(el("span","pop-t",x0.town+(x0.ll[2]?" · the dot marks the campus":"")));
+      var ul=el("ul","pop-l");
+      g.forEach(function(x){var li=el("li"),b=el("button");b.type="button";b.appendChild(document.createTextNode(x.t));
+        b.appendChild(el("small",null,(span(x.S,x.E)?rangeText(x.S,x.E):WDL[x.S.getDay()]+", "+md(x.S))+(x.lo===0?" · Free":"")));
+        b.addEventListener("click",function(){st.view="list";render();jump(x.id)});li.appendChild(b);ul.appendChild(li)});
+      box.appendChild(ul);mk.bindPopup(box,{maxWidth:Math.max(180,Math.min(260,$("#map").clientWidth-104)),autoPanPaddingTopLeft:[58,12],autoPanPaddingBottomRight:[12,28]});
+      mk.bindTooltip((x0.venue||x0.org.n)+" · "+g.length+(g.length===1?" show":" shows"));
+      LLAYER.addLayer(mk)});
+    if(pts.length>1)LMAP.fitBounds(pts,{padding:[30,30],maxZoom:13});else if(pts.length===1)LMAP.setView(pts[0],13);
+    var n=$("#mapnote");
+    n.textContent=(pts.length?"Tap a dot to see what's playing there. ":"Nothing to map for these filters. ")+(none?none+(none===1?" listing has":" listings have")+" no venue yet, so "+(none===1?"it is":"they are")+" only in the list.":"");
+  });
+}
 function render(){
   sync();
   var host=$("#list");host.textContent="";
   var rows=shows.filter(match),cur="",grid=null;
-  $("#count").textContent="Showing "+rows.length+" of "+shows.length+" upcoming listings."+(st.when==="tonight"||st.when==="weekend"?" Shows that run over several dates are included, so check each card for its performance times.":"");
+  $("#count").textContent="Showing "+rows.length+" of "+shows.length+" upcoming listings."+(st.when==="tonight"||st.when==="weekend"?" Shows that run over several dates are included, so check each card for its performance times.":"")+(st.cheap?" Shows without a published price aren't included.":"");
+  var mapOn=st.view==="map";$("#map").hidden=!mapOn;$("#mapnote").hidden=!mapOn;host.hidden=mapOn;
+  $("#v-list").setAttribute("aria-pressed",mapOn?"false":"true");$("#v-map").setAttribute("aria-pressed",mapOn?"true":"false");
+  if(mapOn){drawMap(rows);return}
   if(!rows.length){var e=el("div","empty",st.mine?"Your Playbill is empty. Tap ☆ Save on any show to keep it here. Saved shows stay on this device.":"Nothing matches those filters yet. Try another town or a longer time window.");host.appendChild(e);return}
   rows.forEach(function(x){
     var k=new Date(Math.max(x.S,today)),key=MONL[k.getMonth()]+" "+k.getFullYear();
@@ -592,6 +654,8 @@ function render(){
   });
 }
 render();
+$("#v-list").addEventListener("click",function(){st.view="list";render()});
+$("#v-map").addEventListener("click",function(){st.view="map";render()});
 
 $("#find").addEventListener("submit",function(e){
   e.preventDefault();
@@ -605,6 +669,7 @@ Array.prototype.forEach.call(TILES,function(b){
 
 /* Tap a frame on the bill to go to that card. */
 function jump(id){
+  if(st.view==="map"){st.view="list";render()}
   var c=document.getElementById(id);
   if(!c){clearFilters();buildFilters();render();c=document.getElementById(id)}
   if(!c)return;
@@ -636,7 +701,7 @@ function jump(id){
 })();
 
 /* Quick picks: one tap */
-[["Tonight",{when:"tonight"}],["This weekend",{when:"weekend"}],["This week",{when:"7"}],["Free",{free:true}],["Kids, school and church",{comm:true}],["My Playbill",{mine:true}]].forEach(function(q){
+[["Tonight",{when:"tonight"}],["This weekend",{when:"weekend"}],["This week",{when:"7"}],["Free",{free:true}],["$25 and under",{cheap:true}],["Kids, school and church",{comm:true}],["My Playbill",{mine:true}]].forEach(function(q){
   var b=el("button","chipbtn",q[0]);b.type="button";
   b.addEventListener("click",function(){
     clearFilters();
