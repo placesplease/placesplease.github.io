@@ -186,6 +186,19 @@ section{padding:28px 0}
 .pg-foot a{color:var(--gold-hi);font-weight:700}
 .pg-foot a.btn{color:var(--ink);padding:6px 18px}
 .pg-foot .chk{color:var(--muted);margin-left:auto}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px;position:relative}
+.act{font:inherit;font-size:.86rem;font-weight:700;color:var(--ivory);background:rgba(11,15,28,.45);border:1.5px solid rgba(200,165,94,.55);border-radius:999px;padding:6px 13px;min-height:38px;cursor:pointer;line-height:1.2}
+.act:hover,.act:focus-visible{border-color:var(--gold-hi);background:rgba(200,165,94,.16)}
+.act[aria-pressed=true]{color:var(--gold-hi);border-color:var(--gold-hi)}
+.calwrap{position:static}
+.calmenu{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 6px);background:#0c1120;border:1px solid var(--gold);border-radius:6px;padding:8px;box-shadow:0 10px 24px rgba(0,0,0,.55);display:grid;gap:2px}
+.calmenu[hidden]{display:none}
+.calmenu a{display:block;padding:9px 10px;border-radius:4px;color:var(--gold-hi);font-weight:700;text-decoration:none;font-size:.92rem}
+.calmenu a:hover,.calmenu a:focus-visible{background:rgba(200,165,94,.16)}
+.calnote{font-size:.8rem;color:var(--muted);padding:4px 10px 2px;margin:0;overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:50;max-width:min(92vw,520px);background:#0c1120;color:var(--ivory);border:1px solid var(--gold);border-radius:6px;padding:11px 16px;box-shadow:0 10px 24px rgba(0,0,0,.6);font-size:.95rem;text-align:center;overflow-wrap:anywhere}
+.toast[hidden]{display:none}
+.pg{scroll-margin-top:20px}
 .empty{border:1px dashed var(--gold);padding:22px;text-align:center;background:rgba(18,25,48,.6)}
 
 .mini{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));padding:0;margin:0;list-style:none}
@@ -340,6 +353,7 @@ footer{margin-top:20px;padding:22px 0 46px;background:linear-gradient(180deg,#2e
       <div class="frow"><input type="search" id="q" placeholder="Search a title, company or venue" aria-label="Search listings"></div>
     </div>
     <p class="count" id="count" aria-live="polite"></p>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
     <div id="list"></div>
   </section>
 
@@ -396,13 +410,17 @@ function glide(node,block){node.scrollIntoView({behavior:calm?"auto":"smooth",bl
 
 var shows=D.shows.filter(function(x){return x&&x.s&&D.orgs[x.o]}).map(function(x,i){
   var o=D.orgs[x.o], S=pd(x.s), E=pd(x.e||x.s);
-  return {id:"s"+i,t:x.t,c:x.c,sub:x.sub||"",org:o,S:S,E:E,
+  return {id:"",t:x.t,c:x.c,sub:x.sub||"",org:o,S:S,E:E,
     venue:x.v!==undefined?x.v:o.v, addr:x.a!==undefined?x.a:(x.v!==undefined?"":(o.a||"")),
     town:o.town,w:x.w||"",p:x.p||"",x:x.x||"",src:x.u||o.u,d:x.d||"",
     note:x.n?(x.n.charAt(0)==="@"?D.notes[x.n.slice(1)]:x.n):"",tags:x.g||[],okey:x.o,ck:x.ck?pd(x.ck):null};
 }).filter(function(x){return x.E>=today}).sort(function(a,b){
   return Math.max(a.S,today)-Math.max(b.S,today)||a.E-b.E||a.t.localeCompare(b.t)});
 
+/* Stable ids, so a shared link or a saved show still finds its card after the weekly update. */
+var seen={};shows.forEach(function(x){
+  var b="show-"+(x.t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48)||"x")+"-"+x.S.getFullYear()+("0"+(x.S.getMonth()+1)).slice(-2)+("0"+x.S.getDate()).slice(-2);
+  var id=b,k=2;while(seen[id])id=b+"-"+(k++);seen[id]=1;x.id=id});
 var towns=[];shows.forEach(function(x){if(towns.indexOf(x.town)<0)towns.push(x.town)});
 var ORDER=["Shreveport","Bossier City","Minden","Ruston","Monroe","West Monroe","Natchitoches","El Dorado"];
 towns.sort(function(a,b){var i=ORDER.indexOf(a),j=ORDER.indexOf(b);return (i<0?99:i)-(j<0?99:j)||a.localeCompare(b)});
@@ -411,14 +429,23 @@ var chk=pd(D.checked);
 $("#chk").textContent=MONL[chk.getMonth()]+" "+chk.getDate()+", "+chk.getFullYear();
 $("#sum").textContent=shows.length+" upcoming performances from "+Object.keys(orgsOn).length+" companies and venues in "+towns.length+" towns.";
 
-var st={cat:"all",town:"all",when:"all",free:false,comm:false,q:""};
-function clearFilters(){st.cat="all";st.town="all";st.when="all";st.free=false;st.comm=false;st.q="";$("#q").value=""}
+var st={cat:"all",town:"all",when:"all",free:false,comm:false,mine:false,q:""};
+function clearFilters(){st.cat="all";st.town="all";st.when="all";st.free=false;st.comm=false;st.mine=false;st.q="";$("#q").value=""}
+
+/* My Playbill: saved shows live only in this browser; nothing is sent anywhere. */
+var saved={};try{(JSON.parse(localStorage.getItem("pp-playbill")||"[]")||[]).forEach(function(k){saved[k]=1})}catch(e){}
+function keep(){try{localStorage.setItem("pp-playbill",JSON.stringify(Object.keys(saved)))}catch(e){}}
+function savedCount(){return shows.filter(function(x){return saved[x.id]}).length}
+
+/* Tonight and this weekend, worked out from today's date. */
+function weekend(){var d=today.getDay(),a=d===5||d===6||d===0?0:5-d,b=d===0?0:7-d;return [plus(a),plus(b)]}
+var WHEN=[["all","Everything ahead"],["tonight","Tonight"],["weekend","This weekend"],["7","Next 7 days"],["30","Next 30 days"]];
 
 /* The search on stage and the tiles under it drive the same filters as the chips further down. */
 var HQ=$("#h-q"),HT=$("#h-town"),HW=$("#h-when"),TILES=document.querySelectorAll(".tile");
 function opt(sel,v,t){var o=el("option",null,t);o.value=v;sel.appendChild(o)}
 opt(HT,"all","All towns");towns.forEach(function(t){opt(HT,t,t)});
-[["all","Any date"],["7","Next 7 days"],["30","Next 30 days"]].forEach(function(o){opt(HW,o[0],o[1])});
+[["all","Any date"]].concat(WHEN.slice(1)).forEach(function(o){opt(HW,o[0],o[1])});
 function sync(){
   HT.value=st.town;HW.value=st.when;if(document.activeElement!==HQ)HQ.value=$("#q").value;
   Array.prototype.forEach.call(TILES,function(b){b.setAttribute("aria-pressed",st.cat===b.dataset.cat?"true":"false")});
@@ -436,9 +463,9 @@ function buildFilters(){
   ["#f-cat","#f-town","#f-when","#f-tag"].forEach(function(s){$(s).textContent=""});
   chips($("#f-cat"),"cat",[["all","Everything"]].concat(Object.keys(CATS).map(function(k){return [k,CATS[k]]})));
   chips($("#f-town"),"town",[["all","All towns"]].concat(towns.map(function(t){return [t,t]})));
-  chips($("#f-when"),"when",[["all","Everything ahead"],["7","Next 7 days"],["30","Next 30 days"]]);
-  [["free","Free"],["comm","School, church and studio"]].forEach(function(o){
-    var b=el("button","chipbtn",o[1]);b.type="button";b.setAttribute("aria-pressed",st[o[0]]?"true":"false");
+  chips($("#f-when"),"when",WHEN);
+  [["free","Free"],["comm","School, church and studio"],["mine","My Playbill"]].forEach(function(o){
+    var b=el("button","chipbtn",o[0]==="mine"?"My Playbill ("+savedCount()+")":o[1]);if(o[0]==="mine")b.id="f-mine";b.type="button";b.setAttribute("aria-pressed",st[o[0]]?"true":"false");
     b.addEventListener("click",function(){st[o[0]]=!st[o[0]];b.setAttribute("aria-pressed",st[o[0]]?"true":"false");render()});
     $("#f-tag").appendChild(b)});
 }
@@ -448,7 +475,10 @@ $("#q").addEventListener("input",function(e){st.q=e.target.value.trim().toLowerC
 function match(x){
   if(st.cat!=="all"&&x.c!==st.cat)return false;
   if(st.town!=="all"&&x.town!==st.town)return false;
-  if(st.when!=="all"&&x.S>plus(+st.when-1))return false;
+  if(st.when==="tonight"&&(x.S>today||x.E<today))return false;
+  if(st.when==="weekend"){var W=weekend();if(x.S>W[1]||x.E<W[0])return false}
+  if(/^[0-9]+$/.test(st.when)&&x.S>plus(+st.when-1))return false;
+  if(st.mine&&!saved[x.id])return false;
   if(st.free&&x.tags.indexOf("free")<0)return false;
   if(st.comm&&x.tags.indexOf("comm")<0&&x.tags.indexOf("youth")<0)return false;
   if(st.q){var hay=(x.t+" "+x.org.n+" "+x.venue+" "+x.town+" "+x.sub).toLowerCase();if(hay.indexOf(st.q)<0)return false}
@@ -483,18 +513,78 @@ function card(x){
   if(ch.children.length)body.appendChild(ch);
   if(x.note){var fl=el("p","flag");fl.appendChild(el("strong",null,"Check before you go: "));fl.appendChild(document.createTextNode(x.note));body.appendChild(fl)}
   a.appendChild(body);
+  a.appendChild(actions(x));
   var f=el("div","pg-foot");
   if(x.x)f.appendChild(link(x.x,"Tickets","btn"));
   f.appendChild(link(x.src,"Source"));
   var ck=x.ck||chk;f.appendChild(el("span","chk","Checked "+md(ck)));
   a.appendChild(f);return a;
 }
+/* Save, share and add-to-calendar under each card. */
+function state(x){return x.town==="El Dorado"?"AR":"LA"}
+function whereFull(x){var w=[];if(x.venue)w.push(x.venue);if(x.addr&&x.addr!==x.venue)w.push(x.addr);w.push(x.town+", "+state(x));return w.join(", ")}
+function ymd(d){return d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2)}
+/* A clock time is used only for a one-day show whose listing gives exactly one start time; otherwise the calendar gets an all-day entry with the times written out. */
+function startTime(x){
+  if(span(x.S,x.E))return null;
+  var t=[],re=/(doors\s*(?:open\s*)?(?:at\s*)?)?\b(\d{1,2}):(\d{2})\s*([AP])M\b/gi,m;
+  while((m=re.exec(x.w))){if(!m[1]){var h=+m[2]%12+(m[4].toUpperCase()==="P"?12:0),v=("0"+h).slice(-2)+m[3];if(t.indexOf(v)<0)t.push(v)}}
+  return t.length===1?t[0]:null;
+}
+function calDetails(x){var d=[];if(x.w)d.push("When: "+x.w);if(x.p)d.push("Price: "+x.p);if(x.note)d.push("Check before you go: "+x.note);d.push("Source: "+x.src);if(x.x)d.push("Tickets: "+x.x);d.push("Listed on Places, Please! "+shareUrl(x));return d}
+function gcal(x){
+  var t=startTime(x),dates=t?ymd(x.S)+"T"+t+"00/"+ymd(x.S)+"T"+t+"00":ymd(x.S)+"/"+ymd(new Date(x.E.getFullYear(),x.E.getMonth(),x.E.getDate()+1));
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(x.t)+"&dates="+dates+"&ctz=America/Chicago&location="+encodeURIComponent(whereFull(x))+"&details="+encodeURIComponent(calDetails(x).join("\n"));
+}
+function icsEsc(v){return String(v).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n")}
+function ics(x){
+  var t=startTime(x),n=new Date(),stamp=n.getUTCFullYear()+("0"+(n.getUTCMonth()+1)).slice(-2)+("0"+n.getUTCDate()).slice(-2)+"T"+("0"+n.getUTCHours()).slice(-2)+("0"+n.getUTCMinutes()).slice(-2)+"00Z";
+  var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Places Please//placesplease.github.io//EN","CALSCALE:GREGORIAN","BEGIN:VTIMEZONE","TZID:America/Chicago","BEGIN:DAYLIGHT","TZOFFSETFROM:-0600","TZOFFSETTO:-0500","TZNAME:CDT","DTSTART:19700308T020000","RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU","END:DAYLIGHT","BEGIN:STANDARD","TZOFFSETFROM:-0500","TZOFFSETTO:-0600","TZNAME:CST","DTSTART:19701101T020000","RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU","END:STANDARD","END:VTIMEZONE","BEGIN:VEVENT","UID:"+x.id+"@placesplease.github.io","DTSTAMP:"+stamp];
+  if(t)L.push("DTSTART;TZID=America/Chicago:"+ymd(x.S)+"T"+t+"00");
+  else{L.push("DTSTART;VALUE=DATE:"+ymd(x.S));L.push("DTEND;VALUE=DATE:"+ymd(new Date(x.E.getFullYear(),x.E.getMonth(),x.E.getDate()+1)))}
+  L.push("SUMMARY:"+icsEsc(x.t),"LOCATION:"+icsEsc(whereFull(x)),"DESCRIPTION:"+icsEsc(calDetails(x).join("\n")),"URL:"+shareUrl(x),"END:VEVENT","END:VCALENDAR");
+  return L.join("\r\n")+"\r\n";
+}
+function shareUrl(x){return location.origin+location.pathname+"#"+x.id}
+function whenLine(x){return (span(x.S,x.E)?rangeText(x.S,x.E):WDL[x.S.getDay()]+", "+md(x.S))+(x.w?" · "+x.w:"")}
+var toastT;function toast(msg){var t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},2600)}
+function copyText(v,done){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done,function(){fallbackCopy(v,done)})}else fallbackCopy(v,done);
+}
+function fallbackCopy(v,done){var ta=el("textarea");ta.value=v;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(ta);if(ok)done();else toast("Copy this link: "+v)}
+function actions(x){
+  var r=el("div","acts");
+  var sv=el("button","act");sv.type="button";
+  function paint(){var on=!!saved[x.id];sv.setAttribute("aria-pressed",on?"true":"false");sv.textContent=on?"★ Saved":"☆ Save";sv.setAttribute("aria-label",(on?"Remove from":"Save to")+" My Playbill: "+x.t)}
+  paint();
+  sv.addEventListener("click",function(){if(saved[x.id])delete saved[x.id];else saved[x.id]=1;keep();paint();
+    var m=$("#f-mine");if(m)m.textContent="My Playbill ("+savedCount()+")";
+    toast(saved[x.id]?"Saved to My Playbill on this device.":"Removed from My Playbill.");if(st.mine)render()});
+  var sh=el("button","act","Share");sh.type="button";sh.setAttribute("aria-label","Share "+x.t);
+  sh.addEventListener("click",function(){
+    var url=shareUrl(x),text=x.t+" — "+whenLine(x)+", "+(x.venue||x.org.n)+", "+x.town;
+    if(navigator.share){navigator.share({title:x.t,text:text,url:url}).catch(function(){})}
+    else copyText(text+"\n"+url,function(){toast("Link copied. Paste it into a text, email or post.")});
+  });
+  var cw=el("div","calwrap"),cb=el("button","act","Add to calendar");cb.type="button";cb.setAttribute("aria-expanded","false");cb.setAttribute("aria-label","Add "+x.t+" to your calendar");
+  var menu=el("div","calmenu");menu.hidden=true;
+  var g=link(gcal(x),"Google Calendar");
+  var ia=el("a",null,"Apple, Outlook and others");ia.href="#";
+  ia.addEventListener("click",function(e){e.preventDefault();
+    var blob=new Blob([ics(x)],{type:"text/calendar;charset=utf-8"}),u=URL.createObjectURL(blob),d=el("a");
+    d.href=u;d.download=x.id.replace(/^show-/,"")+".ics";document.body.appendChild(d);d.click();document.body.removeChild(d);setTimeout(function(){URL.revokeObjectURL(u)},4000)});
+  menu.appendChild(g);menu.appendChild(ia);
+  if(!startTime(x))menu.appendChild(el("p","calnote","Added as an all-day reminder"+(span(x.S,x.E)?" for the run":"")+"; the times are in the notes."));
+  cb.addEventListener("click",function(){var o=menu.hidden;menu.hidden=!o;cb.setAttribute("aria-expanded",o?"true":"false")});
+  cw.appendChild(cb);cw.appendChild(menu);
+  r.appendChild(sv);r.appendChild(sh);r.appendChild(cw);return r;
+}
 function render(){
   sync();
   var host=$("#list");host.textContent="";
   var rows=shows.filter(match),cur="",grid=null;
-  $("#count").textContent="Showing "+rows.length+" of "+shows.length+" upcoming listings.";
-  if(!rows.length){var e=el("div","empty","Nothing matches those filters yet. Try another town or a longer time window.");host.appendChild(e);return}
+  $("#count").textContent="Showing "+rows.length+" of "+shows.length+" upcoming listings."+(st.when==="tonight"||st.when==="weekend"?" Shows that run over several dates are included, so check each card for its performance times.":"");
+  if(!rows.length){var e=el("div","empty",st.mine?"Your Playbill is empty. Tap ☆ Save on any show to keep it here. Saved shows stay on this device.":"Nothing matches those filters yet. Try another town or a longer time window.");host.appendChild(e);return}
   rows.forEach(function(x){
     var k=new Date(Math.max(x.S,today)),key=MONL[k.getMonth()]+" "+k.getFullYear();
     if(key!==cur){cur=key;host.appendChild(el("h3","month",key));grid=el("div","list");host.appendChild(grid)}
@@ -546,7 +636,7 @@ function jump(id){
 })();
 
 /* Quick picks: one tap */
-[["This week",{when:"7"}],["Free",{free:true}],["Kids, school and church",{comm:true}]].forEach(function(q){
+[["Tonight",{when:"tonight"}],["This weekend",{when:"weekend"}],["This week",{when:"7"}],["Free",{free:true}],["Kids, school and church",{comm:true}],["My Playbill",{mine:true}]].forEach(function(q){
   var b=el("button","chipbtn",q[0]);b.type="button";
   b.addEventListener("click",function(){
     clearFilters();
@@ -561,6 +651,13 @@ Object.keys(D.orgs).sort(function(a,b){var A=D.orgs[a],B=D.orgs[b];return ORDER.
 D.watch.forEach(function(w){var li=el("li"),nm=el("span","n");nm.appendChild(el("span","dot w"));nm.appendChild(document.createTextNode(w.n));
   li.appendChild(nm);li.appendChild(el("span","s",w.town+" · "+w.d));li.appendChild(link(w.u,"Their site"));$("#srclist").appendChild(li)});
 
+/* Close an open calendar menu when tapping elsewhere or pressing Escape. */
+function closeMenus(except){Array.prototype.forEach.call(document.querySelectorAll(".calmenu"),function(m){if(m!==except&&!m.hidden){m.hidden=true;var b=m.previousSibling;if(b)b.setAttribute("aria-expanded","false")}})}
+document.addEventListener("click",function(e){var w=e.target.closest&&e.target.closest(".calwrap");closeMenus(w?w.querySelector(".calmenu"):null)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenus(null)});
+/* A shared link (#show-...) opens on that show. */
+function fromHash(){var h=decodeURIComponent((location.hash||"").slice(1));if(h.indexOf("show-")===0)setTimeout(function(){jump(h)},calm?0:400)}
+fromHash();window.addEventListener("hashchange",fromHash);
 
 })();
 </script>
