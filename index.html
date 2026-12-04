@@ -188,10 +188,10 @@ section{padding:28px 0}
 #map{height:clamp(380px,62vh,620px);margin-top:14px;border:1px solid var(--gold);background:#0b1020;box-shadow:0 0 0 2px var(--night),0 0 0 3px var(--line)}
 .mapnote{margin:10px 2px 0;color:var(--muted);font-size:.95rem}
 #map .leaflet-popup-content-wrapper,#map .leaflet-popup-tip{background:#121a33;color:var(--ivory);border:1px solid var(--gold);box-shadow:0 8px 20px rgba(0,0,0,.6)}
-#map .leaflet-popup-content{margin:12px 14px;font:inherit;font-size:.95rem;line-height:1.4;max-width:260px}
+#map .leaflet-popup-content{margin:12px 14px;font:inherit;font-size:.95rem;line-height:1.4}
 #map .leaflet-popup-close-button{color:var(--gold-hi)}
 .pop-v{display:block;font-weight:700;color:var(--gold-hi)}.pop-t{display:block;color:var(--muted);font-size:.88rem;margin-bottom:6px}
-.pop-l{list-style:none;margin:0;padding:0;max-height:220px;overflow-y:auto}.pop-l li{margin:0;border-top:1px solid rgba(200,165,94,.3)}
+.pop-l{list-style:none;margin:0;padding:0 10px 0 0;max-height:220px;overflow-y:auto}.pop-l li{margin:0;border-top:1px solid rgba(200,165,94,.3)}
 .pop-l button{all:unset;cursor:pointer;display:block;padding:7px 0;color:var(--ivory);overflow-wrap:anywhere}.pop-l button:hover,.pop-l button:focus-visible{color:var(--gold-hi);text-decoration:underline}
 .pop-l small{display:block;color:var(--muted)}
 #map .leaflet-control-attribution{background:rgba(11,16,32,.85);color:var(--muted)}#map .leaflet-control-attribution a{color:var(--gold-hi)}
@@ -844,7 +844,7 @@ function drawMap(rows){
       g.forEach(function(x){var li=el("li"),b=el("button");b.type="button";b.appendChild(document.createTextNode(x.t));
         b.appendChild(el("small",null,(span(x.S,x.E)?rangeText(x.S,x.E):WDL[x.S.getDay()]+", "+md(x.S))+(x.lo===0?" · Free":"")));
         b.addEventListener("click",function(){st.view="list";render();jump(x.id)});li.appendChild(b);ul.appendChild(li)});
-      box.appendChild(ul);mk.bindPopup(box,{maxWidth:280});
+      box.appendChild(ul);mk.bindPopup(box,{maxWidth:Math.max(180,Math.min(260,$("#map").clientWidth-104)),autoPanPaddingTopLeft:[58,12],autoPanPaddingBottomRight:[12,28]});
       mk.bindTooltip((x0.venue||x0.org.n)+" · "+g.length+(g.length===1?" show":" shows"));
       LLAYER.addLayer(mk)});
     if(pts.length>1)LMAP.fitBounds(pts,{padding:[30,30],maxZoom:13});else if(pts.length===1)LMAP.setView(pts[0],13);
