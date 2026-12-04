@@ -184,6 +184,18 @@ section{padding:28px 0}
 .chipbtn:hover{border-color:var(--gold-hi);background:rgba(200,165,94,.16)}
 .chipbtn[aria-pressed=true]{background:var(--metal);color:var(--ink);border-color:var(--gold-hi)}
 .count{margin:14px 2px 0;color:var(--muted)}
+.viewtog{display:flex;gap:8px;margin:12px 2px 0}
+#map{height:clamp(380px,62vh,620px);margin-top:14px;border:1px solid var(--gold);background:#0b1020;box-shadow:0 0 0 2px var(--night),0 0 0 3px var(--line)}
+.mapnote{margin:10px 2px 0;color:var(--muted);font-size:.95rem}
+#map .leaflet-popup-content-wrapper,#map .leaflet-popup-tip{background:#121a33;color:var(--ivory);border:1px solid var(--gold);box-shadow:0 8px 20px rgba(0,0,0,.6)}
+#map .leaflet-popup-content{margin:12px 14px;font:inherit;font-size:.95rem;line-height:1.4;max-width:260px}
+#map .leaflet-popup-close-button{color:var(--gold-hi)}
+.pop-v{display:block;font-weight:700;color:var(--gold-hi)}.pop-t{display:block;color:var(--muted);font-size:.88rem;margin-bottom:6px}
+.pop-l{list-style:none;margin:0;padding:0;max-height:220px;overflow-y:auto}.pop-l li{margin:0;border-top:1px solid rgba(200,165,94,.3)}
+.pop-l button{all:unset;cursor:pointer;display:block;padding:7px 0;color:var(--ivory);overflow-wrap:anywhere}.pop-l button:hover,.pop-l button:focus-visible{color:var(--gold-hi);text-decoration:underline}
+.pop-l small{display:block;color:var(--muted)}
+#map .leaflet-control-attribution{background:rgba(11,16,32,.85);color:var(--muted)}#map .leaflet-control-attribution a{color:var(--gold-hi)}
+#map .leaflet-bar a{background:#121a33;color:var(--gold-hi);border-color:var(--gold-lo)}
 
 .month{display:flex;align-items:center;gap:14px;font-size:1.5rem;line-height:1.15;color:var(--gold);margin:30px 0 14px}
 .month::after{content:"";flex:1 1 40px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14' viewBox='0 0 22 14'%3E%3Cpath d='M11 1L17 7L11 13L5 7Z' fill='none' stroke='%23c8a55e' stroke-width='1.2'/%3E%3Cpath d='M11 4L14 7L11 10L8 7Z' fill='%23f1dfae'/%3E%3Cpath d='M1 7L3.500 4.500L6 7L3.500 9.500ZM16 7L18.500 4.500L21 7L18.500 9.500Z' fill='%23c8a55e'/%3E%3C/svg%3E") left center/22px 14px no-repeat,linear-gradient(90deg,var(--gold),rgba(200,165,94,0)) left 26px center/calc(100% - 26px) 1px no-repeat}
@@ -379,7 +391,10 @@ footer{margin-top:20px;padding:22px 0 46px;background:linear-gradient(180deg,#2e
       <div class="frow"><span class="flabel">Show</span><span class="frow" id="f-tag"></span></div>
       <div class="frow"><input type="search" id="q" placeholder="Search a title, company or venue" aria-label="Search listings"></div>
     </div>
+    <div class="viewtog" role="group" aria-label="Show results as"><button class="chipbtn" id="v-list" type="button" aria-pressed="true">List</button><button class="chipbtn" id="v-map" type="button" aria-pressed="false">Map</button></div>
     <p class="count" id="count" aria-live="polite"></p>
+    <div id="map" hidden></div>
+    <p class="mapnote" id="mapnote" hidden></p>
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
     <div id="list"></div>
   </section>
@@ -413,53 +428,53 @@ footer{margin-top:20px;padding:22px 0 46px;background:linear-gradient(180deg,#2e
 {"checked":"2026-12-02",
 "notes":{"sso":"The venue is not printed on the Symphony's listing. It names RiverView Theater as its show-day box office. Confirm on the ticket page.","fb":"Found on Facebook, not on the group's own website. Confirm the details on the event page."},
 "orgs":{
-"slt":{"n":"Shreveport Little Theatre","town":"Shreveport","v":"Shreveport Little Theatre","a":"812 Margaret Place","u":"https://www.shreveportlittletheatre.com"},
-"sc":{"n":"Stage Center","town":"Shreveport","v":"Marjorie Lyons Playhouse, Centenary College","a":"2700 Woodlawn Ave","u":"https://www.stagecenterla.com/2027-2/"},
-"strand":{"n":"The Strand Theatre","town":"Shreveport","v":"The Strand Theatre","a":"619 Louisiana Ave","u":"https://www.thestrandtheatre.com"},
-"sso":{"n":"Shreveport Symphony Orchestra","town":"Shreveport","v":"RiverView Theater","u":"https://www.shreveportsymphony.com/upcoming-events"},
-"so":{"n":"Shreveport Opera","town":"Shreveport","v":"RiverView Theater","u":"https://www.shreveportopera.org"},
-"smb":{"n":"Shreveport Metropolitan Ballet","town":"Shreveport","v":"RiverView Theater","u":"https://www.shreveportmetroballet.org/tickets"},
-"hurley":{"n":"Hurley School of Music, Centenary College","town":"Shreveport","v":"Anderson Auditorium, Centenary College","u":"https://www.centenary.edu/academics/departments-schools/hurley-school-of-music/events/"},
-"noel":{"n":"Noel Memorial United Methodist Church","town":"Shreveport","v":"Noel Memorial United Methodist Church","a":"520 Herndon St","u":"https://www.redriverradio.org/community-calendar"},
-"asbury":{"n":"Asbury, Broadmoor and First United Methodist churches","town":"Bossier City","v":"Asbury United Methodist Church","a":"3200 Airline Dr","u":"https://www.redriverradio.org/community-calendar"},
-"rct":{"n":"Ruston Community Theatre","town":"Ruston","v":"Dixie Center for the Arts","a":"212 N Vienna St","u":"https://www.rctruston.org"},
-"ltu":{"n":"Louisiana Tech School of Theatre","town":"Ruston","v":"Louisiana Tech University","u":"https://www.louisianatechtheatre.com/current-season.php"},
-"dixie":{"n":"Dixie Center for the Arts","town":"Ruston","v":"Dixie Center for the Arts","a":"212 N Vienna St","u":"https://dixiecenter.org"},
-"stc":{"n":"Strauss Theatre Center","town":"Monroe","v":"Strauss Theatre Center","a":"1300 Lamy Lane","u":"https://strausstc.com"},
-"tcb":{"n":"Twin City Ballet Company","town":"Monroe","v":"Jack Howard Theatre, Monroe Civic Center","u":"https://www.twincityballet.org/performances"},
+"slt":{"n":"Shreveport Little Theatre","town":"Shreveport","v":"Shreveport Little Theatre","a":"812 Margaret Place","u":"https://www.shreveportlittletheatre.com","ll":[32.49617,-93.74649]},
+"sc":{"n":"Stage Center","town":"Shreveport","v":"Marjorie Lyons Playhouse, Centenary College","a":"2700 Woodlawn Ave","u":"https://www.stagecenterla.com/2027-2/","ll":[32.48577,-93.72961]},
+"strand":{"n":"The Strand Theatre","town":"Shreveport","v":"The Strand Theatre","a":"619 Louisiana Ave","u":"https://www.thestrandtheatre.com","ll":[32.51048,-93.75054]},
+"sso":{"n":"Shreveport Symphony Orchestra","town":"Shreveport","v":"RiverView Theater","u":"https://www.shreveportsymphony.com/upcoming-events","ll":[32.51566,-93.74365]},
+"so":{"n":"Shreveport Opera","town":"Shreveport","v":"RiverView Theater","u":"https://www.shreveportopera.org","ll":[32.51566,-93.74365]},
+"smb":{"n":"Shreveport Metropolitan Ballet","town":"Shreveport","v":"RiverView Theater","u":"https://www.shreveportmetroballet.org/tickets","ll":[32.51566,-93.74365]},
+"hurley":{"n":"Hurley School of Music, Centenary College","town":"Shreveport","v":"Anderson Auditorium, Centenary College","u":"https://www.centenary.edu/academics/departments-schools/hurley-school-of-music/events/","ll":[32.48547,-93.72961]},
+"noel":{"n":"Noel Memorial United Methodist Church","town":"Shreveport","v":"Noel Memorial United Methodist Church","a":"520 Herndon St","u":"https://www.redriverradio.org/community-calendar","ll":[32.49637,-93.73987]},
+"asbury":{"n":"Asbury, Broadmoor and First United Methodist churches","town":"Bossier City","v":"Asbury United Methodist Church","a":"3200 Airline Dr","u":"https://www.redriverradio.org/community-calendar","ll":[32.56025,-93.71088]},
+"rct":{"n":"Ruston Community Theatre","town":"Ruston","v":"Dixie Center for the Arts","a":"212 N Vienna St","u":"https://www.rctruston.org","ll":[32.52984,-92.63794]},
+"ltu":{"n":"Louisiana Tech School of Theatre","town":"Ruston","v":"Louisiana Tech University","u":"https://www.louisianatechtheatre.com/current-season.php","ll":[32.52665,-92.64705,1]},
+"dixie":{"n":"Dixie Center for the Arts","town":"Ruston","v":"Dixie Center for the Arts","a":"212 N Vienna St","u":"https://dixiecenter.org","ll":[32.52984,-92.63794]},
+"stc":{"n":"Strauss Theatre Center","town":"Monroe","v":"Strauss Theatre Center","a":"1300 Lamy Lane","u":"https://strausstc.com","ll":[32.52779,-92.09424]},
+"tcb":{"n":"Twin City Ballet Company","town":"Monroe","v":"Jack Howard Theatre, Monroe Civic Center","u":"https://www.twincityballet.org/performances","ll":[32.50275,-92.10725]},
 "mso":{"n":"Monroe Symphony Orchestra","town":"Monroe","v":"","u":"https://www.mymso.org"},
-"ulm":{"n":"ULM School of Visual and Performing Arts","town":"Monroe","v":"Biedenharn Recital Hall, ULM","u":"https://www.ulm.edu/vapa/events.html"},
+"ulm":{"n":"ULM School of Visual and Performing Arts","town":"Monroe","v":"Biedenharn Recital Hall, ULM","u":"https://www.ulm.edu/vapa/events.html","ll":[32.52574,-92.07609]},
 "nsu":{"n":"NSU School of Creative and Performing Arts","town":"Natchitoches","v":"Northwestern State University","u":"https://www.nsula.edu/capa/"},
-"saac":{"n":"South Arkansas Arts Center","town":"El Dorado","v":"South Arkansas Arts Center","a":"110 E 5th St","u":"https://saac-arts.org/performance/now-showing/"},
-"saso":{"n":"South Arkansas Symphony Orchestra","town":"El Dorado","v":"South Arkansas Arts Center","u":"https://www.southarkansassymphony.org"},
-"mad":{"n":"Murphy Arts District","town":"El Dorado","v":"Murphy Arts District","u":"https://eldomad.com/calendar"},
-"bpcc":{"n":"Bossier Parish Community College","town":"Bossier City","v":"Stephen W. Slaughter Theatre, Building C, Bossier Campus","a":"6220 E Texas St","u":"https://www.instagram.com/p/Df8WwVyhAUD/"},
-"bacfb":{"n":"Presenter not named on the listing","town":"Bossier City","v":"Bossier Arts Council, as listed","a":"355 Boardwalk Blvd","u":"https://www.facebook.com/events/1128791446738028/"},
-"minfb":{"n":"Chris Broussard, Artist (Facebook host)","town":"Minden","v":"","a":"711 Gladney St","u":"https://www.facebook.com/events/1667381711635281/"},
-"jmp":{"n":"Josh Madden Productions","town":"Monroe","v":"Brown Auditorium","u":"https://www.facebook.com/events/1895025901856231/"},
-"wmpr":{"n":"West Monroe Parks & Recreation","town":"West Monroe","v":"Christmas at Kiroli","a":"401 Kiroli Rd","u":"https://www.facebook.com/events/1841620083724531/"},
-"nchs":{"n":"Natchitoches Central High School Band","town":"Natchitoches","v":"Magale Recital Hall","u":"https://www.facebook.com/events/1389721543120202/"},
+"saac":{"n":"South Arkansas Arts Center","town":"El Dorado","v":"South Arkansas Arts Center","a":"110 E 5th St","u":"https://saac-arts.org/performance/now-showing/","ll":[33.22205,-92.6633]},
+"saso":{"n":"South Arkansas Symphony Orchestra","town":"El Dorado","v":"South Arkansas Arts Center","u":"https://www.southarkansassymphony.org","ll":[33.22205,-92.6633]},
+"mad":{"n":"Murphy Arts District","town":"El Dorado","v":"Murphy Arts District","u":"https://eldomad.com/calendar","ll":[33.21051,-92.66365]},
+"bpcc":{"n":"Bossier Parish Community College","town":"Bossier City","v":"Stephen W. Slaughter Theatre, Building C, Bossier Campus","a":"6220 E Texas St","u":"https://www.instagram.com/p/Df8WwVyhAUD/","ll":[32.54096,-93.64851]},
+"bacfb":{"n":"Presenter not named on the listing","town":"Bossier City","v":"Bossier Arts Council, as listed","a":"355 Boardwalk Blvd","u":"https://www.facebook.com/events/1128791446738028/","ll":[32.519,-93.7407,1]},
+"minfb":{"n":"Chris Broussard, Artist (Facebook host)","town":"Minden","v":"","a":"711 Gladney St","u":"https://www.facebook.com/events/1667381711635281/","ll":[32.62343,-93.27585]},
+"jmp":{"n":"Josh Madden Productions","town":"Monroe","v":"Brown Auditorium","u":"https://www.facebook.com/events/1895025901856231/","ll":[32.52574,-92.07609,1]},
+"wmpr":{"n":"West Monroe Parks & Recreation","town":"West Monroe","v":"Christmas at Kiroli","a":"401 Kiroli Rd","u":"https://www.facebook.com/events/1841620083724531/","ll":[32.53641,-92.1633]},
+"nchs":{"n":"Natchitoches Central High School Band","town":"Natchitoches","v":"Magale Recital Hall","u":"https://www.facebook.com/events/1389721543120202/","ll":[31.75388,-93.0995,1]},
 "flash":{"n":"FLASH - Friends of La Sports and History","town":"Natchitoches","v":"","a":"800 Front Street","u":"https://www.facebook.com/events/2373828850047898/"},
-"roseland":{"n":"Christmas in Roseland","town":"Shreveport","v":"","a":"8877 Jefferson Paige Road","u":"https://www.facebook.com/events/1665867381841099/"},
-"fmcm":{"n":"First Methodist Church Minden","town":"Minden","v":"Minden Historic District","a":"511 Main St","u":"https://www.facebook.com/events/1930840357592777/"},
-"scc":{"n":"Shreveport Community Church","town":"Shreveport","v":"Shreveport Community Church","a":"5720 Buncombe Rd","u":"https://scchurch.com/sos"},
-"srac":{"n":"Shreveport Regional Arts Council","town":"Shreveport","v":"Shreveport Municipal Auditorium steps","a":"Grand Ave./Elvis Presley Blvd.","u":"https://www.shrevearts.org/tuba"},
+"roseland":{"n":"Christmas in Roseland","town":"Shreveport","v":"","a":"8877 Jefferson Paige Road","u":"https://www.facebook.com/events/1665867381841099/","ll":[32.47373,-93.9465]},
+"fmcm":{"n":"First Methodist Church Minden","town":"Minden","v":"Minden Historic District","a":"511 Main St","u":"https://www.facebook.com/events/1930840357592777/","ll":[32.61482,-93.28757]},
+"scc":{"n":"Shreveport Community Church","town":"Shreveport","v":"Shreveport Community Church","a":"5720 Buncombe Rd","u":"https://scchurch.com/sos","ll":[32.44025,-93.84612]},
+"srac":{"n":"Shreveport Regional Arts Council","town":"Shreveport","v":"Shreveport Municipal Auditorium steps","a":"Grand Ave./Elvis Presley Blvd.","u":"https://www.shrevearts.org/tuba","ll":[32.50787,-93.75346]},
 "fwest":{"n":"First West","town":"West Monroe","v":"First West, West Monroe Campus","a":"311 Mill St","u":"https://nelachristmas.com/"},
 "gsu":{"n":"Grambling State University","town":"Grambling","v":"Conrad Hutchinson Jr. Performing Arts Center","a":"Ballock St","u":"https://calendar.gram.edu/"},
-"rose":{"n":"Rose Theatre","town":"Bastrop","v":"Rose Theatre","a":"102 E Jefferson Ave","u":"https://www.facebook.com/bastroprosetheatre/"},
-"smaud":{"n":"Shreveport Municipal Auditorium","town":"Shreveport","v":"Shreveport Municipal Auditorium","u":"https://downtownshreveport.com/event/mannheim-steamroller-christmas-by-chip-davis/"},
-"basil":{"n":"Minor Basilica of the Immaculate Conception","town":"Natchitoches","v":"Minor Basilica of the Immaculate Conception","a":"145 Church St","u":"https://natchitoches.com/event/lessons-carols-at-the-minor-basilica/"},
-"trin":{"n":"Trinity Episcopal Church","town":"Natchitoches","v":"Trinity Episcopal Church","a":"533 Second St","u":"https://trinitynatchla.org/"},
-"fbced":{"n":"First Baptist Church El Dorado","town":"El Dorado","v":"First Baptist Church","a":"200 W Main St","u":"https://fbceldorado.org"},
-"fumced":{"n":"First United Methodist Church El Dorado","town":"El Dorado","v":"First United Methodist Church, Fellowship Hall","a":"201 S Hill Ave","u":"https://www.goeldorado.com/series/acoustic-cafe-first-united-methodist-church/"},
-"princess":{"n":"Princess Theatre","town":"Winnsboro","v":"Princess Theatre","a":"714 Prairie St","u":"https://www.princesstheatreinc.com"},
-"fiske":{"n":"Fiske Theatre","town":"Oak Grove","v":"Fiske Theatre","a":"306 E Main St","u":"https://www.fisketheatre.com/"},
-"fbcray":{"n":"First Baptist Church Rayville","town":"Rayville","v":"Richland Performing Arts Center","a":"46 Trisler Rd","u":"https://allevents.in/rayville/christmas-extravaganza-2026/200031079823231"},
-"fbcwin":{"n":"First Baptist Church of Winnsboro","town":"Winnsboro","v":"First Baptist Church","a":"502 Highland St","u":"https://allevents.in/winnsboro/jon-and-friends-what-the-world-needs-now/200031140555450"},
-"mplib":{"n":"Morehouse Parish Library","town":"Bastrop","v":"Morehouse Parish Library","a":"524 E Madison Ave","u":"https://allevents.in/bastrop/an-evening-with-charles-dickens-a-dramatic-reading-of-a-christmas-carol/200030974315707"},
-"manycc":{"n":"Events in Many","town":"Many","v":"Many Community Center (the former Sabine Theater)","u":"https://sabineparishjournal.com/2026/11/25/willie-stewart-family-friends-christmas-concert-set-for-december-5-in-many/"},
-"pwj":{"n":"Springhill's Piney Woods Jamboree","town":"Springhill","v":"Community Activities Center","a":"301 W Church St","u":"https://www.visitwebster.net/events/springhills-piney-woods-jamboree/"},
-"dbk":{"n":"DBK Dance and Performing Arts","town":"West Monroe","v":"West Monroe Convention Center","u":"https://www.instagram.com/p/DgZAtUtjuhY/"}
+"rose":{"n":"Rose Theatre","town":"Bastrop","v":"Rose Theatre","a":"102 E Jefferson Ave","u":"https://www.facebook.com/bastroprosetheatre/","ll":[32.77722,-91.91433]},
+"smaud":{"n":"Shreveport Municipal Auditorium","town":"Shreveport","v":"Shreveport Municipal Auditorium","u":"https://downtownshreveport.com/event/mannheim-steamroller-christmas-by-chip-davis/","ll":[32.50787,-93.75346]},
+"basil":{"n":"Minor Basilica of the Immaculate Conception","town":"Natchitoches","v":"Minor Basilica of the Immaculate Conception","a":"145 Church St","u":"https://natchitoches.com/event/lessons-carols-at-the-minor-basilica/","ll":[31.76088,-93.08691]},
+"trin":{"n":"Trinity Episcopal Church","town":"Natchitoches","v":"Trinity Episcopal Church","a":"533 Second St","u":"https://trinitynatchla.org/","ll":[31.75978,-93.08795]},
+"fbced":{"n":"First Baptist Church El Dorado","town":"El Dorado","v":"First Baptist Church","a":"200 W Main St","u":"https://fbceldorado.org","ll":[33.21192,-92.66467]},
+"fumced":{"n":"First United Methodist Church El Dorado","town":"El Dorado","v":"First United Methodist Church, Fellowship Hall","a":"201 S Hill Ave","u":"https://www.goeldorado.com/series/acoustic-cafe-first-united-methodist-church/","ll":[33.21107,-92.66196]},
+"princess":{"n":"Princess Theatre","town":"Winnsboro","v":"Princess Theatre","a":"714 Prairie St","u":"https://www.princesstheatreinc.com","ll":[32.16442,-91.71875]},
+"fiske":{"n":"Fiske Theatre","town":"Oak Grove","v":"Fiske Theatre","a":"306 E Main St","u":"https://www.fisketheatre.com/","ll":[32.86101,-91.38701]},
+"fbcray":{"n":"First Baptist Church Rayville","town":"Rayville","v":"Richland Performing Arts Center","a":"46 Trisler Rd","u":"https://allevents.in/rayville/christmas-extravaganza-2026/200031079823231","ll":[32.48845,-91.86584]},
+"fbcwin":{"n":"First Baptist Church of Winnsboro","town":"Winnsboro","v":"First Baptist Church","a":"502 Highland St","u":"https://allevents.in/winnsboro/jon-and-friends-what-the-world-needs-now/200031140555450","ll":[32.16224,-91.7167]},
+"mplib":{"n":"Morehouse Parish Library","town":"Bastrop","v":"Morehouse Parish Library","a":"524 E Madison Ave","u":"https://allevents.in/bastrop/an-evening-with-charles-dickens-a-dramatic-reading-of-a-christmas-carol/200030974315707","ll":[32.77823,-91.90925]},
+"manycc":{"n":"Events in Many","town":"Many","v":"Many Community Center (the former Sabine Theater)","u":"https://sabineparishjournal.com/2026/11/25/willie-stewart-family-friends-christmas-concert-set-for-december-5-in-many/","ll":[31.56841,-93.48441]},
+"pwj":{"n":"Springhill's Piney Woods Jamboree","town":"Springhill","v":"Community Activities Center","a":"301 W Church St","u":"https://www.visitwebster.net/events/springhills-piney-woods-jamboree/","ll":[33.00349,-93.46454]},
+"dbk":{"n":"DBK Dance and Performing Arts","town":"West Monroe","v":"West Monroe Convention Center","u":"https://www.instagram.com/p/DgZAtUtjuhY/","ll":[32.52131,-92.14904]}
 },
 "shows":[
 {"t":"Anastasia","c":"th","sub":"Musical","o":"slt","s":"2026-12-03","e":"2026-12-20","w":"Dec 3, 4, 11, 18, 19 at 7:30 PM · Dec 5, 6, 12, 13, 20 at 2:00 PM","x":"https://shreveportlittletheatre.ludus.com/200530020"},
@@ -469,78 +484,78 @@ footer{margin-top:20px;padding:22px 0 46px;background:linear-gradient(180deg,#2e
 {"t":"The Diary of Anne Frank","c":"th","sub":"Play · Mainstage","o":"slt","s":"2027-04-08","e":"2027-04-18","w":"Apr 8, 9, 16, 17 at 7:30 PM · Apr 10, 11, 18 at 2:00 PM","x":"https://shreveportlittletheatre.ludus.com/200530030","d":"Adapted by Wendy Kesselman."},
 {"t":"Little Women","c":"th","sub":"Academy","o":"slt","s":"2027-05-21","e":"2027-05-23","w":"May 21 at 7:30 PM · May 22 at 2:00 PM and 7:30 PM · May 23 at 2:00 PM","x":"https://shreveportlittletheatre.ludus.com/200530031","g":["youth"]},
 {"t":"Disney's Finding Nemo JR.","c":"th","sub":"Musical · Academy","o":"slt","s":"2027-06-04","e":"2027-06-13","w":"Jun 4, 11 at 6:00 PM · Jun 5, 12 at 11:00 AM, 2:00 PM, 5:00 PM · Jun 6, 13 at 2:00 PM","x":"https://shreveportlittletheatre.ludus.com/200530033","g":["youth"],"n":"The theatre's page prints 2025 beside one date. The season is 2026-27, so we list 2027."},
-{"t":"Something Rotten! JR.","c":"th","sub":"Musical","o":"sc","s":"2027-01-01","e":"2027-01-03","w":"Fri at 6:00 PM · Sat at 2:00 PM and 6:00 PM · Sun at 2:00 PM","p":"$20","u":"http://www.stagecenterla.com/rotten","g":["youth"],"d":"Public ticket sales open Dec 14."},
-{"t":"Roald Dahl's Charlie and the Chocolate Factory","c":"th","sub":"Spring production class","o":"sc","s":"2027-06-04","e":"2027-06-06","w":"Fri at 7:00 PM · Sat at 2:00 PM and 7:00 PM · Sun at 2:00 PM","p":"$20 to $25","u":"http://www.stagecenterla.com/charlie","g":["youth"],"d":"Public ticket sales open May 17, 2027."},
-{"t":"A Chorus Line","c":"th","sub":"Musical","o":"sc","s":"2027-07-15","e":"2027-07-18","w":"Thu to Sat at 7:00 PM · Sun at 2:00 PM","p":"$22 to $30","x":"https://www.tix.com/ticket-sales/stagecenterla/4931","u":"http://www.stagecenterla.com/acl"},
-{"t":"Theatre School of Dance: Our Christmas Carol","c":"da","sub":"Dance studio","o":"strand","s":"2026-12-05","w":"5:00 PM","u":"https://thestrandtheatre.com/shows/theatre-school-of-dance-our-christmas-carol/","g":["comm"]},
-{"t":"A Christmas Carol","c":"th","sub":"Stage adaptation with carols","o":"strand","s":"2026-12-06","w":"3:00 PM","p":"$41 to $61","x":"https://thestrandtheatre.app.getcuebox.com/o/9YRQZ2F9/shows/XL02YL27","u":"https://thestrandtheatre.com/shows/season-42-a-christmas-carol/","g":["tour"]},
-{"t":"World Ballet Company: The Nutcracker with a Live Orchestra","c":"da","sub":"Ballet","o":"strand","s":"2026-12-08","w":"7:00 PM","u":"https://thestrandtheatre.com/shows/world-ballet-company-nutcracker-with-a-live-orchestra/","p":"$62.47 to $134.81, fees and taxes included","x":"https://thestrandtheatre.app.getcuebox.com/o/9YRQZ2F9/shows/71Y2NWX2"},
-{"t":"Swan Lake: Symphony of Lights","c":"da","sub":"Ballet","o":"strand","s":"2027-01-22","w":"7:00 PM","u":"https://thestrandtheatre.com/shows/swan-lake-symphony-of-lights/","p":"$62.47 to $84.39, fees and taxes included","x":"https://thestrandtheatre.app.getcuebox.com/o/9YRQZ2F9/shows/XJ4NY6P3"},
-{"t":"3 Redneck Tenors: Broadway Bound","c":"co","o":"strand","s":"2027-02-26","w":"7:30 PM","u":"https://thestrandtheatre.com/shows/season-42-3-redneck-tenors/"},
-{"t":"World Ballet Company: The Sleeping Beauty with Live Orchestra","c":"da","sub":"Ballet","o":"strand","s":"2027-03-13","w":"7:00 PM","u":"https://thestrandtheatre.com/shows/world-ballet-company-the-sleeping-beauty-with-live-orchestra/"},
-{"t":"The Black Jacket Symphony: Black Sabbath's Paranoid","c":"co","o":"strand","s":"2027-04-17","w":"7:30 PM","u":"https://thestrandtheatre.com/shows/season-42-black-jacket-symphony-black-sabbath-paranoid/"},
-{"t":"TUSK: The Classic Fleetwood Mac Tribute","c":"co","sub":"Tribute","o":"strand","s":"2027-04-28","w":"7:30 PM","u":"https://thestrandtheatre.com/shows/tusk-the-classic-fleetwood-mac-tribute/"},
-{"t":"Legally Blonde: The Musical","c":"th","sub":"Musical","o":"strand","s":"2027-05-01","w":"8:00 PM","u":"https://thestrandtheatre.com/shows/season-42-legally-blonde-the-musical/"},
-{"t":"An Evening with Kristin Chenoweth","c":"cl","sub":"Symphony","o":"sso","s":"2026-12-05","w":"7:30 PM","x":"https://shreveportsymphony.app.getcuebox.com/o/ZMGVC75K/shows","n":"@sso"},
-{"t":"Infinity Rising: The Music of Journey","c":"cl","sub":"Symphony","o":"sso","s":"2027-01-09","w":"7:30 PM","x":"https://shreveportsymphony.app.getcuebox.com/o/ZMGVC75K/shows/RN60KC0J","n":"@sso"},
-{"t":"Sci-Fi Film Favorites","c":"cl","sub":"Symphony","o":"sso","s":"2027-01-23","w":"7:30 PM","u":"http://shreveportsymphony.com/sci-fifilmfavorites","n":"@sso"},
-{"t":"Carnival of the Animals","c":"cl","sub":"Symphony","o":"sso","s":"2027-02-20","w":"7:30 PM","u":"http://shreveportsymphony.com/carnival-of-the-animals","n":"@sso"},
-{"t":"Piano À Deux","c":"cl","o":"sso","v":"Anderson Auditorium, Centenary College","s":"2027-02-21","w":"3:00 PM"},
-{"t":"Spirit of Beethoven","c":"cl","sub":"Piano trio","o":"sso","v":"Anderson Auditorium, Centenary College","s":"2027-03-14","w":"3:00 PM"},
-{"t":"Beethoven's Brilliance","c":"cl","sub":"Symphony","o":"sso","s":"2027-03-20","w":"7:30 PM","x":"https://shreveportsymphony.app.getcuebox.com/o/ZMGVC75K/shows/H7GQ9CXN","u":"http://shreveportsymphony.com/beethovensbrilliance","d":"Beethoven's Piano Concerto in D, Op. 61a, and Symphony No. 7, with pianist Claire Huangci.","n":"@sso"},
-{"t":"Eternal Echoes: Verdi Requiem","c":"cl","sub":"Symphony","o":"sso","s":"2027-04-24","w":"7:30 PM","u":"http://shreveportsymphony.com/eternal-echoes","n":"@sso"},
-{"t":"Two by Two","c":"cl","sub":"Chamber concert","o":"sso","v":"Anderson Auditorium, Centenary College","s":"2027-05-01","w":"3:00 PM"},
-{"t":"Spring Opera Night","c":"op","sub":"Preview of Susannah","o":"so","v":"East Ridge Country Club","s":"2027-03-18","w":"Time on the ticket page","x":"https://www.tix.com/ticket-sales/shreveopera/1844","ck":"2026-12-01"},
-{"t":"Susannah","c":"op","sub":"Carlisle Floyd","o":"so","s":"2027-04-03","w":"7:30 PM","u":"https://www.shreveportopera.org/spring1","d":"Sung in English."},
-{"t":"Viva la Mamma!","c":"op","sub":"Donizetti","o":"so","v":"Shreveport Little Theatre","a":"812 Margaret Place","s":"2027-05-07","w":"7:30 PM","u":"https://www.shreveportopera.org/spring2","d":"Sung in English, Italian and Spanish."},
-{"t":"The Nutcracker","c":"da","sub":"Ballet","o":"smb","s":"2026-12-12","e":"2026-12-13","w":"Sat at 6:30 PM · Sun at 2:30 PM","x":"https://www.tix.com/ticket-sales/shreveportmetroballet/1852/"},
+{"t":"Something Rotten! JR.","c":"th","sub":"Musical","o":"sc","s":"2027-01-01","e":"2027-01-03","w":"Fri at 6:00 PM · Sat at 2:00 PM and 6:00 PM · Sun at 2:00 PM","p":"$20","u":"http://www.stagecenterla.com/rotten","g":["youth"],"d":"Public ticket sales open Dec 14.","lo":20},
+{"t":"Roald Dahl's Charlie and the Chocolate Factory","c":"th","sub":"Spring production class","o":"sc","s":"2027-06-04","e":"2027-06-06","w":"Fri at 7:00 PM · Sat at 2:00 PM and 7:00 PM · Sun at 2:00 PM","p":"$20 to $25","u":"http://www.stagecenterla.com/charlie","g":["youth"],"d":"Public ticket sales open May 17, 2027.","lo":20},
+{"t":"A Chorus Line","c":"th","sub":"Musical","o":"sc","s":"2027-07-15","e":"2027-07-18","w":"Thu to Sat at 7:00 PM · Sun at 2:00 PM","p":"$22 to $30","x":"https://www.tix.com/ticket-sales/stagecenterla/4931","u":"http://www.stagecenterla.com/acl","lo":22},
+{"t":"Theatre School of Dance: Our Christmas Carol","c":"da","sub":"Dance studio","o":"strand","s":"2026-12-05","w":"5:00 PM","u":"https://thestrandtheatre.com/shows/theatre-school-of-dance-our-christmas-carol/","g":["comm"],"lo":22},
+{"t":"A Christmas Carol","c":"th","sub":"Stage adaptation with carols","o":"strand","s":"2026-12-06","w":"3:00 PM","p":"$41 to $61","x":"https://thestrandtheatre.app.getcuebox.com/o/9YRQZ2F9/shows/XL02YL27","u":"https://thestrandtheatre.com/shows/season-42-a-christmas-carol/","g":["tour"],"lo":41},
+{"t":"World Ballet Company: The Nutcracker with a Live Orchestra","c":"da","sub":"Ballet","o":"strand","s":"2026-12-08","w":"7:00 PM","u":"https://thestrandtheatre.com/shows/world-ballet-company-nutcracker-with-a-live-orchestra/","p":"$62.47 to $134.81, fees and taxes included","x":"https://thestrandtheatre.app.getcuebox.com/o/9YRQZ2F9/shows/71Y2NWX2","lo":62.47},
+{"t":"Swan Lake: Symphony of Lights","c":"da","sub":"Ballet","o":"strand","s":"2027-01-22","w":"7:00 PM","u":"https://thestrandtheatre.com/shows/swan-lake-symphony-of-lights/","p":"$62.47 to $84.39, fees and taxes included","x":"https://thestrandtheatre.app.getcuebox.com/o/9YRQZ2F9/shows/XJ4NY6P3","lo":62.47},
+{"t":"3 Redneck Tenors: Broadway Bound","c":"co","o":"strand","s":"2027-02-26","w":"7:30 PM","u":"https://thestrandtheatre.com/shows/season-42-3-redneck-tenors/","lo":36},
+{"t":"World Ballet Company: The Sleeping Beauty with Live Orchestra","c":"da","sub":"Ballet","o":"strand","s":"2027-03-13","w":"7:00 PM","u":"https://thestrandtheatre.com/shows/world-ballet-company-the-sleeping-beauty-with-live-orchestra/","lo":80.01},
+{"t":"The Black Jacket Symphony: Black Sabbath's Paranoid","c":"co","o":"strand","s":"2027-04-17","w":"7:30 PM","u":"https://thestrandtheatre.com/shows/season-42-black-jacket-symphony-black-sabbath-paranoid/","lo":41},
+{"t":"TUSK: The Classic Fleetwood Mac Tribute","c":"co","sub":"Tribute","o":"strand","s":"2027-04-28","w":"7:30 PM","u":"https://thestrandtheatre.com/shows/tusk-the-classic-fleetwood-mac-tribute/","lo":45},
+{"t":"Legally Blonde: The Musical","c":"th","sub":"Musical","o":"strand","s":"2027-05-01","w":"8:00 PM","u":"https://thestrandtheatre.com/shows/season-42-legally-blonde-the-musical/","lo":74},
+{"t":"An Evening with Kristin Chenoweth","c":"cl","sub":"Symphony","o":"sso","s":"2026-12-05","w":"7:30 PM","x":"https://shreveportsymphony.app.getcuebox.com/o/ZMGVC75K/shows","n":"Sold out. The Symphony's ticket page offers a waitlist only. The venue is not printed on the Symphony's listing. It names RiverView Theater as its show-day box office. Confirm on the ticket page."},
+{"t":"Infinity Rising: The Music of Journey","c":"cl","sub":"Symphony","o":"sso","s":"2027-01-09","w":"7:30 PM","x":"https://shreveportsymphony.app.getcuebox.com/o/ZMGVC75K/shows/RN60KC0J","n":"@sso","lo":38.5},
+{"t":"Sci-Fi Film Favorites","c":"cl","sub":"Symphony","o":"sso","s":"2027-01-23","w":"7:30 PM","u":"http://shreveportsymphony.com/sci-fifilmfavorites","n":"@sso","lo":29.5},
+{"t":"Carnival of the Animals","c":"cl","sub":"Symphony","o":"sso","s":"2027-02-20","w":"7:30 PM","u":"http://shreveportsymphony.com/carnival-of-the-animals","n":"@sso","lo":29.5},
+{"t":"Piano À Deux","c":"cl","o":"sso","v":"Anderson Auditorium, Centenary College","s":"2027-02-21","w":"3:00 PM","ll":[32.48547,-93.72961]},
+{"t":"Spirit of Beethoven","c":"cl","sub":"Piano trio","o":"sso","v":"Anderson Auditorium, Centenary College","s":"2027-03-14","w":"3:00 PM","ll":[32.48547,-93.72961]},
+{"t":"Beethoven's Brilliance","c":"cl","sub":"Symphony","o":"sso","s":"2027-03-20","w":"7:30 PM","x":"https://shreveportsymphony.app.getcuebox.com/o/ZMGVC75K/shows/H7GQ9CXN","u":"http://shreveportsymphony.com/beethovensbrilliance","d":"Beethoven's Piano Concerto in D, Op. 61a, and Symphony No. 7, with pianist Claire Huangci.","n":"@sso","lo":29.5},
+{"t":"Eternal Echoes: Verdi Requiem","c":"cl","sub":"Symphony","o":"sso","s":"2027-04-24","w":"7:30 PM","u":"http://shreveportsymphony.com/eternal-echoes","n":"@sso","lo":29.5},
+{"t":"Two by Two","c":"cl","sub":"Chamber concert","o":"sso","v":"Anderson Auditorium, Centenary College","s":"2027-05-01","w":"3:00 PM","ll":[32.48547,-93.72961]},
+{"t":"Spring Opera Night","c":"op","sub":"Preview of Susannah","o":"so","v":"East Ridge Country Club","s":"2027-03-18","w":"Time on the ticket page","x":"https://www.tix.com/ticket-sales/shreveopera/1844","ck":"2026-12-01","ll":[32.40128,-93.73409],"lo":100},
+{"t":"Susannah","c":"op","sub":"Carlisle Floyd","o":"so","s":"2027-04-03","w":"7:30 PM","u":"https://www.shreveportopera.org/spring1","d":"Sung in English.","lo":40},
+{"t":"Viva la Mamma!","c":"op","sub":"Donizetti","o":"so","v":"Shreveport Little Theatre","a":"812 Margaret Place","s":"2027-05-07","w":"7:30 PM","u":"https://www.shreveportopera.org/spring2","d":"Sung in English, Italian and Spanish.","ll":[32.49617,-93.74649],"lo":40},
+{"t":"The Nutcracker","c":"da","sub":"Ballet","o":"smb","s":"2026-12-12","e":"2026-12-13","w":"Sat at 6:30 PM · Sun at 2:30 PM","x":"https://www.tix.com/ticket-sales/shreveportmetroballet/1852/","lo":38},
 {"t":"Cinderella","c":"da","sub":"Ballet","o":"smb","v":"Venue to be announced","s":"2027-04-10","e":"2027-04-11","w":"Sat and Sun at 2:30 PM","d":"Tickets go on sale in February 2027."},
-{"t":"Wideman Piano Competition","c":"cl","sub":"Competition","o":"hurley","s":"2026-12-04","e":"2026-12-06","w":"Preliminaries Fri 1:00 to 5:00 PM and Sat 10:00 AM to 5:15 PM · Final round Sun","p":"Preliminaries free · Final $10","u":"https://www.redriverradio.org/community-calendar/event/wideman-piano-competition-final-round-17-11-2026-14-48-42","g":["univ"],"n":"The final-round start time on the source listing looks like a typo. Confirm it before you go."},
-{"t":"Noel Masterworks Concert","c":"cl","sub":"Church concert","o":"noel","s":"2026-12-06","w":"4:00 PM","p":"Free","u":"https://www.redriverradio.org/community-calendar/event/noel-masterworks-concert-11-11-2026-17-17-38","g":["free","comm"],"d":"Airline High School announces the same date, time and church as Sing Noel!, with its choirs joining the Noel choir and a chamber orchestra."},
-{"t":"NCAP Student Music Recital","c":"cl","sub":"Student recital","o":"noel","v":"Dave Fortuna Worship Center, Noel UMC","a":"520 Herndon St","s":"2026-12-06","w":"2:00 PM","u":"https://www.redriverradio.org/community-calendar/event/ncap-student-music-recital-11-11-2026-17-28-04","g":["comm"]},
-{"t":"A Carol Mosaic","c":"cl","sub":"Church concert","o":"asbury","s":"2026-12-13","w":"6:00 PM","p":"Free, with a love offering for Louisiana Children's Home","u":"https://www.redriverradio.org/community-calendar/event/a-carol-mosaic-05-11-2026-12-10-32","g":["free","comm"]},
-{"t":"It's a Wonderful Life","c":"th","sub":"Play","o":"rct","s":"2026-12-10","e":"2026-12-13","w":"Thu to Sat at 7:00 PM · Sun at 2:00 PM","x":"https://app.arts-people.com/?show=328311","u":"https://www.rctruston.org/2627-its-a-wonderful-life","d":"Stage adaptation by James W. Rodgers.","p":"$20, students $10"},
-{"t":"Treasure Island: A New Adventure","c":"th","sub":"Junior show","o":"rct","s":"2027-02-18","e":"2027-02-21","w":"Thu to Sat at 7:00 PM · Sun at 2:00 PM","u":"https://www.rctruston.org/2026-27-season","g":["youth"]},
-{"t":"Wait Until Dark","c":"th","sub":"Play","o":"rct","s":"2027-04-08","e":"2027-04-11","w":"Thu to Sat at 7:00 PM · Sun at 2:00 PM","u":"https://www.rctruston.org/shows/204/Wait-Until-Dark"},
-{"t":"High School Musical: On Stage","c":"th","sub":"Musical · Junior show","o":"rct","s":"2027-06-24","e":"2027-06-27","w":"Thu to Sat at 7:00 PM · Sun at 2:00 PM","u":"https://www.rctruston.org/shows/208/High-School-Musical-On-Stage","g":["youth"]},
-{"t":"Meet Me in St. Louis","c":"th","sub":"Musical","o":"rct","s":"2027-07-22","e":"2027-07-25","w":"Thu to Sat at 7:00 PM · Sun at 2:00 PM","u":"https://www.rctruston.org/shows/212/Meet-Me-in-St-Louis"},
-{"t":"One Day Only!!!","c":"th","sub":"24-hour play festival","o":"ltu","s":"2026-12-05","w":"7:30 PM","p":"One canned good","u":"https://www.louisianatechtheatre.com/shows.php?id=78","g":["univ"],"d":"Students write, rehearse and perform original short plays inside 24 hours. Presented by Alpha Psi Omega."},
-{"t":"Winter Play Festival","c":"th","sub":"Original short works","o":"ltu","s":"2027-01-27","e":"2027-01-31","w":"Times on the theatre's site","g":["univ"]},
-{"t":"The Three Musketeers","c":"th","sub":"Play","o":"ltu","s":"2027-04-20","e":"2027-04-25","w":"Times on the theatre's site","g":["univ"],"d":"Adapted by Catherine Bush."},
-{"t":"Russ-Town Band","c":"co","sub":"Community band","o":"dixie","s":"2026-12-17","w":"7:00 PM","p":"Free benefit show, donations encouraged","g":["free"]},
-{"t":"Matt Stone as ELVIS: In Person","c":"co","sub":"Tribute","o":"dixie","s":"2027-01-09","w":"7:00 PM"},
-{"t":"A Man Named Cash","c":"co","sub":"Tribute","o":"dixie","s":"2027-01-22","w":"7:00 PM"},
-{"t":"A Foreigner's Journey to Boston","c":"co","sub":"Tribute","o":"dixie","s":"2027-02-25","w":"7:00 PM"},
-{"t":"Lost in Paradise: Jimmy Buffett Tribute","c":"co","sub":"Tribute","o":"dixie","s":"2027-03-06","w":"7:00 PM"},
-{"t":"The Rocketmen: Elton John Experience","c":"co","sub":"Tribute","o":"dixie","s":"2027-03-20","w":"7:00 PM"},
-{"t":"Jovin Webb","c":"co","o":"dixie","s":"2027-04-24","w":"7:00 PM"},
-{"t":"Joe Woods Country Music Show","c":"co","o":"dixie","s":"2027-05-01","w":"6:00 PM","d":"With special guest Linda Davis."},
+{"t":"Wideman Piano Competition","c":"cl","sub":"Competition","o":"hurley","s":"2026-12-04","e":"2026-12-06","w":"Preliminaries Fri 1:00 to 5:00 PM and Sat 10:00 AM to 5:15 PM · Final round Sun","p":"Preliminaries free · Final $10","u":"https://www.redriverradio.org/community-calendar/event/wideman-piano-competition-final-round-17-11-2026-14-48-42","g":["univ"],"n":"The final-round start time on the source listing looks like a typo. Confirm it before you go.","lo":0},
+{"t":"Noel Masterworks Concert","c":"cl","sub":"Church concert","o":"noel","s":"2026-12-06","w":"4:00 PM","p":"Free","u":"https://www.redriverradio.org/community-calendar/event/noel-masterworks-concert-11-11-2026-17-17-38","g":["free","comm"],"d":"Airline High School announces the same date, time and church as Sing Noel!, with its choirs joining the Noel choir and a chamber orchestra.","lo":0},
+{"t":"NCAP Student Music Recital","c":"cl","sub":"Student recital","o":"noel","v":"Dave Fortuna Worship Center, Noel UMC","a":"520 Herndon St","s":"2026-12-06","w":"2:00 PM","u":"https://www.redriverradio.org/community-calendar/event/ncap-student-music-recital-11-11-2026-17-28-04","g":["comm"],"ll":[32.49637,-93.73987]},
+{"t":"A Carol Mosaic","c":"cl","sub":"Church concert","o":"asbury","s":"2026-12-13","w":"6:00 PM","p":"Free, with a love offering for Louisiana Children's Home","u":"https://www.redriverradio.org/community-calendar/event/a-carol-mosaic-05-11-2026-12-10-32","g":["free","comm"],"lo":0},
+{"t":"It's a Wonderful Life","c":"th","sub":"Play","o":"rct","s":"2026-12-10","e":"2026-12-13","w":"Thu to Sat at 7:00 PM · Sun at 2:00 PM","x":"https://app.arts-people.com/?show=328311","u":"https://www.rctruston.org/2627-its-a-wonderful-life","d":"Stage adaptation by James W. Rodgers.","p":"$20, students $10","lo":20},
+{"t":"Treasure Island: A New Adventure","c":"th","sub":"Junior show","o":"rct","s":"2027-02-18","e":"2027-02-21","w":"Thu to Sat at 7:00 PM · Sun at 2:00 PM","u":"https://www.rctruston.org/2026-27-season","g":["youth"],"lo":15},
+{"t":"Wait Until Dark","c":"th","sub":"Play","o":"rct","s":"2027-04-08","e":"2027-04-11","w":"Thu to Sat at 7:00 PM · Sun at 2:00 PM","u":"https://www.rctruston.org/shows/204/Wait-Until-Dark","lo":20},
+{"t":"High School Musical: On Stage","c":"th","sub":"Musical · Junior show","o":"rct","s":"2027-06-24","e":"2027-06-27","w":"Thu to Sat at 7:00 PM · Sun at 2:00 PM","u":"https://www.rctruston.org/shows/208/High-School-Musical-On-Stage","g":["youth"],"lo":15},
+{"t":"Meet Me in St. Louis","c":"th","sub":"Musical","o":"rct","s":"2027-07-22","e":"2027-07-25","w":"Thu to Sat at 7:00 PM · Sun at 2:00 PM","u":"https://www.rctruston.org/shows/212/Meet-Me-in-St-Louis","lo":20},
+{"t":"One Day Only!!!","c":"th","sub":"24-hour play festival","o":"ltu","s":"2026-12-05","w":"7:30 PM","p":"One canned good","u":"https://www.louisianatechtheatre.com/shows.php?id=78","g":["univ"],"d":"Students write, rehearse and perform original short plays inside 24 hours. Presented by Alpha Psi Omega.","lo":0},
+{"t":"Winter Play Festival","c":"th","sub":"Original short works","o":"ltu","s":"2027-01-27","e":"2027-01-31","w":"Times on the theatre's site","g":["univ"],"lo":10},
+{"t":"The Three Musketeers","c":"th","sub":"Play","o":"ltu","s":"2027-04-20","e":"2027-04-25","w":"Times on the theatre's site","g":["univ"],"d":"Adapted by Catherine Bush.","lo":10},
+{"t":"Russ-Town Band","c":"co","sub":"Community band","o":"dixie","s":"2026-12-17","w":"7:00 PM","p":"Free benefit show, donations encouraged","g":["free"],"lo":0},
+{"t":"Matt Stone as ELVIS: In Person","c":"co","sub":"Tribute","o":"dixie","s":"2027-01-09","w":"7:00 PM","lo":34},
+{"t":"A Man Named Cash","c":"co","sub":"Tribute","o":"dixie","s":"2027-01-22","w":"7:00 PM","lo":41},
+{"t":"A Foreigner's Journey to Boston","c":"co","sub":"Tribute","o":"dixie","s":"2027-02-25","w":"7:00 PM","lo":33},
+{"t":"Lost in Paradise: Jimmy Buffett Tribute","c":"co","sub":"Tribute","o":"dixie","s":"2027-03-06","w":"7:00 PM","lo":41},
+{"t":"The Rocketmen: Elton John Experience","c":"co","sub":"Tribute","o":"dixie","s":"2027-03-20","w":"7:00 PM","lo":41},
+{"t":"Jovin Webb","c":"co","o":"dixie","s":"2027-04-24","w":"7:00 PM","lo":41},
+{"t":"Joe Woods Country Music Show","c":"co","o":"dixie","s":"2027-05-01","w":"6:00 PM","d":"With special guest Linda Davis.","lo":28},
 {"t":"Merry Christmas. Allegedly.","c":"th","sub":"Dinner theatre","o":"stc","s":"2026-12-03","e":"2026-12-05","w":"Thu and Fri at 6:30 PM · Sat at 12:00 PM and 6:30 PM","x":"https://app.arts-people.com/index.php?ticketing=stc","d":"Doors open at 6:00 PM for the evening shows."},
 {"t":"Deathtrap","c":"th","sub":"Play","o":"stc","s":"2027-02-06","e":"2027-02-14","w":"Feb 6, 7, 11, 12, 13, 14 · times from the box office","u":"https://strausstc.com/deathtrap/","d":"By Ira Levin. Feb 4 and 5 are patron nights."},
 {"t":"Almost, Maine","c":"th","sub":"Play","o":"stc","s":"2027-03-11","e":"2027-03-21","w":"Mar 11 to 14 and 18 to 21 · times from the box office","u":"https://strausstc.com/almost-maine/","d":"Mar 11 and 12 are patron nights."},
 {"t":"The Sound of Music","c":"th","sub":"Musical","o":"stc","s":"2027-04-29","e":"2027-05-09","w":"Apr 29 to May 2 and May 6 to 9 · times from the box office","u":"https://strausstc.com/the-sound-of-music/","d":"Apr 29 and 30 are patron nights."},
-{"t":"Where Are You, Christmas?","c":"da","sub":"Ballet","o":"tcb","s":"2026-12-05","w":"Gala at 6:30 PM · a 9:30 AM matinee with breakfast is also listed","n":"The source does not give the matinee's date separately. School performances run Dec 2 to 4."},
-{"t":"Silver Bells & Brass","c":"cl","sub":"Symphony","o":"mso","v":"Grace Episcopal Church","s":"2026-12-08","w":"7:00 PM","u":"https://mymso.org/concerts/silver-bells-and-brass/"},
-{"t":"Once Upon a Tune","c":"cl","sub":"Symphony","o":"mso","v":"Neville High School Auditorium","s":"2027-02-19","w":"7:00 PM","u":"https://mymso.org/concerts/once-upon-a-tune/"},
-{"t":"American Landscapes","c":"cl","sub":"Symphony","o":"mso","v":"Grace Episcopal Church","s":"2027-03-13","w":"7:00 PM","u":"https://mymso.org/concerts/american-landscapes/"},
-{"t":"Pictures at an Exhibition","c":"cl","sub":"Symphony","o":"mso","v":"Church of the Redeemer, West Monroe","s":"2027-04-24","w":"7:00 PM","u":"https://mymso.org/concerts/pictures-at-an-exhibition/","a":"715 Cypress St","p":"$35, students $10 with ID","x":"https://www.zeffy.com/en-US/ticketing/pictures-at-an-exhibition-msomsyo-spring-finale"},
+{"t":"Where Are You, Christmas?","c":"da","sub":"Ballet","o":"tcb","s":"2026-12-05","w":"Gala at 6:30 PM · a 9:30 AM matinee with breakfast is also listed","n":"The source does not give the matinee's date separately. School performances run Dec 2 to 4.","lo":20},
+{"t":"Silver Bells & Brass","c":"cl","sub":"Symphony","o":"mso","v":"Grace Episcopal Church","s":"2026-12-08","w":"7:00 PM","u":"https://mymso.org/concerts/silver-bells-and-brass/","ll":[32.5149,-92.12439],"lo":35},
+{"t":"Once Upon a Tune","c":"cl","sub":"Symphony","o":"mso","v":"Neville High School Auditorium","s":"2027-02-19","w":"7:00 PM","u":"https://mymso.org/concerts/once-upon-a-tune/","ll":[32.52211,-92.12785],"lo":35},
+{"t":"American Landscapes","c":"cl","sub":"Symphony","o":"mso","v":"Grace Episcopal Church","s":"2027-03-13","w":"7:00 PM","u":"https://mymso.org/concerts/american-landscapes/","ll":[32.5149,-92.12439],"lo":35},
+{"t":"Pictures at an Exhibition","c":"cl","sub":"Symphony","o":"mso","v":"Church of the Redeemer, West Monroe","s":"2027-04-24","w":"7:00 PM","u":"https://mymso.org/concerts/pictures-at-an-exhibition/","a":"715 Cypress St","p":"$35, students $10 with ID","x":"https://www.zeffy.com/en-US/ticketing/pictures-at-an-exhibition-msomsyo-spring-finale","ll":[32.50551,-92.12992],"lo":35},
 {"t":"Senior Recital: Trombone","c":"cl","sub":"Student recital","o":"ulm","s":"2026-12-06","w":"7:00 PM","g":["univ"]},
 {"t":"Northeast Louisiana Homeschool Band","c":"cl","sub":"School band","o":"ulm","s":"2026-12-14","w":"6:30 PM","g":["comm"]},
-{"t":"38th Annual Christmas Gala","c":"co","sub":"Holiday gala","o":"nsu","s":"2026-12-02","e":"2026-12-04","v":"A. A. Fredericks Fine Arts Center","a":"150 Central Ave","w":"Opens Wed Dec 2 at 7:00 PM · four performances in all · other times on the ticket page","x":"https://www.eventbrite.com/e/christmas-gala-2026-tickets-2002065810734","g":["univ"]},
-{"t":"The Nutcracker","c":"da","sub":"SAAC Ballet students","o":"saac","s":"2026-12-04","e":"2026-12-06","w":"Fri at 6:00 PM · Sat at 2:00 PM and 6:00 PM · Sun at 2:00 PM","x":"https://buy.ticketstothecity.com/venue.php?org_id=610","u":"https://saac-arts.org/event/nutcracker-performance-saac-ballet-students/","g":["comm","youth"],"p":"$5"},
-{"t":"The Importance of Being Earnest","c":"th","sub":"Play","o":"saac","s":"2027-03-11","e":"2027-03-20","w":"Times on the ticket page","x":"https://buy.ticketstothecity.com/venue.php?org_id=610","u":"https://buy.ticketstothecity.com/venue.php?org_id=610"},
-{"t":"Hello, Dolly!","c":"th","sub":"Musical","o":"saac","s":"2027-07-15","e":"2027-07-25","w":"Times on the ticket page","x":"https://buy.ticketstothecity.com/venue.php?org_id=610","u":"https://buy.ticketstothecity.com/venue.php?org_id=610"},
-{"t":"Noël at Nightfall: A Duet","c":"cl","sub":"Symphony","o":"saso","s":"2026-12-11","w":"7:00 PM","x":"https://buy.ticketstothecity.com/venue.php?org_id=610","u":"https://www.southarkansassymphony.org/event-details-registration/noel-at-nightfall-a-duet"},
-{"t":"Voyages Francophiles","c":"cl","sub":"Symphony","o":"saso","v":"El Dorado Municipal Auditorium","s":"2027-01-16","w":"7:00 PM","x":"https://buy.ticketstothecity.com/venue.php?org_id=610","u":"https://www.southarkansassymphony.org/event-details-registration/voyages-francophiles","a":"100 W 8th St"},
-{"t":"Valentine Candlelight: A Duet","c":"cl","sub":"Symphony","o":"saso","s":"2027-02-06","w":"7:00 PM","x":"https://buy.ticketstothecity.com/venue.php?org_id=610","u":"https://www.southarkansassymphony.org/event-details-registration/valentine-candlelight-a-duet"},
-{"t":"Broadway Showstoppers","c":"cl","sub":"Symphony","o":"saso","v":"El Dorado Municipal Auditorium","s":"2027-03-13","w":"7:00 PM","x":"https://buy.ticketstothecity.com/venue.php?org_id=610","u":"https://www.southarkansassymphony.org/event-details-registration/broadway-showstoppers","a":"100 W 8th St"},
-{"t":"El Dorado Cares Benefit Show","c":"co","sub":"Benefit","o":"mad","s":"2026-12-10","w":"7:00 PM, per the El Dorado tourism calendar","u":"https://www.eldomad.com/benefit-show","v":"MAD House 101 Restaurant & Bar","n":"MAD's own page gives no time or price; the 7:00 PM time comes from the El Dorado tourism calendar. Check before you go."},
+{"t":"38th Annual Christmas Gala","c":"co","sub":"Holiday gala","o":"nsu","s":"2026-12-02","e":"2026-12-04","v":"A. A. Fredericks Fine Arts Center","a":"150 Central Ave","w":"Opens Wed Dec 2 at 7:00 PM · four performances in all · other times on the ticket page","x":"https://www.eventbrite.com/e/christmas-gala-2026-tickets-2002065810734","g":["univ"],"ll":[31.75388,-93.0995,1],"lo":17.85},
+{"t":"The Nutcracker","c":"da","sub":"SAAC Ballet students","o":"saac","s":"2026-12-04","e":"2026-12-06","w":"Fri at 6:00 PM · Sat at 2:00 PM and 6:00 PM · Sun at 2:00 PM","x":"https://buy.ticketstothecity.com/venue.php?org_id=610","u":"https://saac-arts.org/event/nutcracker-performance-saac-ballet-students/","g":["comm","youth"],"p":"$5","lo":5},
+{"t":"The Importance of Being Earnest","c":"th","sub":"Play","o":"saac","s":"2027-03-11","e":"2027-03-20","w":"Times on the ticket page","x":"https://buy.ticketstothecity.com/venue.php?org_id=610","u":"https://buy.ticketstothecity.com/venue.php?org_id=610","lo":15},
+{"t":"Hello, Dolly!","c":"th","sub":"Musical","o":"saac","s":"2027-07-15","e":"2027-07-25","w":"Times on the ticket page","x":"https://buy.ticketstothecity.com/venue.php?org_id=610","u":"https://buy.ticketstothecity.com/venue.php?org_id=610","lo":25},
+{"t":"Noël at Nightfall: A Duet","c":"cl","sub":"Symphony","o":"saso","s":"2026-12-11","w":"7:00 PM","x":"https://buy.ticketstothecity.com/venue.php?org_id=610","u":"https://www.southarkansassymphony.org/event-details-registration/noel-at-nightfall-a-duet","lo":25},
+{"t":"Voyages Francophiles","c":"cl","sub":"Symphony","o":"saso","v":"El Dorado Municipal Auditorium","s":"2027-01-16","w":"7:00 PM","x":"https://buy.ticketstothecity.com/venue.php?org_id=610","u":"https://www.southarkansassymphony.org/event-details-registration/voyages-francophiles","a":"100 W 8th St","ll":[33.22469,-92.66342],"lo":25},
+{"t":"Valentine Candlelight: A Duet","c":"cl","sub":"Symphony","o":"saso","s":"2027-02-06","w":"7:00 PM","x":"https://buy.ticketstothecity.com/venue.php?org_id=610","u":"https://www.southarkansassymphony.org/event-details-registration/valentine-candlelight-a-duet","lo":25},
+{"t":"Broadway Showstoppers","c":"cl","sub":"Symphony","o":"saso","v":"El Dorado Municipal Auditorium","s":"2027-03-13","w":"7:00 PM","x":"https://buy.ticketstothecity.com/venue.php?org_id=610","u":"https://www.southarkansassymphony.org/event-details-registration/broadway-showstoppers","a":"100 W 8th St","ll":[33.22469,-92.66342],"lo":25},
+{"t":"El Dorado Cares Benefit Show","c":"co","sub":"Benefit","o":"mad","s":"2026-12-10","w":"7:00 PM, per the El Dorado tourism calendar","u":"https://www.eldomad.com/benefit-show","v":"MAD House 101 Restaurant & Bar","n":"MAD's own page gives no time or price; the 7:00 PM time comes from the El Dorado tourism calendar. Check before you go.","ll":[33.21051,-92.66365]},
 {"t":"Christmas with Elvis","c":"co","sub":"Tribute","o":"mad","s":"2026-12-19","w":"Time not yet posted","u":"https://eldomad.com/calendar","n":"The Murphy Arts District calendar gives no time, and its ticket link opens a different show. Check with MAD before you go."},
-{"t":"Chasin' U: Morgan Wallen Tribute","c":"co","sub":"Tribute","o":"mad","s":"2027-01-23","w":"Doors 7:00 PM · show 8:00 PM","x":"https://chasinueldorado.eventbrite.com","v":"First Financial Music Hall","a":"101 E Locust St"},
-{"t":"Chris Janson","c":"co","o":"mad","s":"2027-02-19","w":"Doors 6:30 PM · show 7:30 PM","x":"https://chrisjansoneldorado.eventbrite.com","v":"First Financial Music Hall","a":"101 E Locust St"},
-{"t":"Handsome Devils: A Tribute to the Eagles","c":"co","sub":"Tribute","o":"mad","s":"2027-04-03","w":"Doors 7:00 PM · show 8:00 PM","x":"https://handsomedevilseldorado.eventbrite.com","v":"First Financial Music Hall","a":"101 E Locust St"},
-{"t":"Creed Fisher","c":"co","o":"mad","s":"2027-04-10","w":"Doors 6:30 PM · show 7:30 PM","x":"https://creedfishereldorado2027.eventbrite.com","v":"First Financial Music Hall","a":"101 E Locust St"},
-{"t":"BPCC Christmas Show: Santa's Christmas Vacation","c":"th","sub":"Holiday show","o":"bpcc","s":"2026-12-04","e":"2026-12-06","w":"Fri at 6:30 PM · Sat at 1:00 PM · Sun at 2:00 PM","g":["univ"],"p":"$2, online or at the door","d":"The college's annual Christmas show. Doors open 30 minutes before each performance.","ck":"2026-12-01"},
+{"t":"Chasin' U: Morgan Wallen Tribute","c":"co","sub":"Tribute","o":"mad","s":"2027-01-23","w":"Doors 7:00 PM · show 8:00 PM","x":"https://chasinueldorado.eventbrite.com","v":"First Financial Music Hall","a":"101 E Locust St","ll":[33.21051,-92.66365],"lo":29.91},
+{"t":"Chris Janson","c":"co","o":"mad","s":"2027-02-19","w":"Doors 6:30 PM · show 7:30 PM","x":"https://chrisjansoneldorado.eventbrite.com","v":"First Financial Music Hall","a":"101 E Locust St","ll":[33.21051,-92.66365],"lo":44.03},
+{"t":"Handsome Devils: A Tribute to the Eagles","c":"co","sub":"Tribute","o":"mad","s":"2027-04-03","w":"Doors 7:00 PM · show 8:00 PM","x":"https://handsomedevilseldorado.eventbrite.com","v":"First Financial Music Hall","a":"101 E Locust St","ll":[33.21051,-92.66365],"lo":27.08},
+{"t":"Creed Fisher","c":"co","o":"mad","s":"2027-04-10","w":"Doors 6:30 PM · show 7:30 PM","x":"https://creedfishereldorado2027.eventbrite.com","v":"First Financial Music Hall","a":"101 E Locust St","ll":[33.21051,-92.66365],"lo":32.73},
+{"t":"BPCC Christmas Show: Santa's Christmas Vacation","c":"th","sub":"Holiday show","o":"bpcc","s":"2026-12-04","e":"2026-12-06","w":"Fri at 6:30 PM · Sat at 1:00 PM · Sun at 2:00 PM","g":["univ"],"p":"$2, online or at the door","d":"The college's annual Christmas show. Doors open 30 minutes before each performance.","ck":"2026-12-01","lo":2},
 {"t":"The Christmas Cookie Caper","c":"th","sub":"Holiday performance","o":"bacfb","s":"2026-12-14","w":"2:30 to 3:00 PM","n":"@fb","ck":"2026-12-01"},
 {"t":"Patchwork & Punchlines Comedy Dinner Theatre","c":"th","sub":"Dinner theatre","o":"minfb","s":"2026-12-03","w":"6:30 PM","n":"@fb","ck":"2026-12-01"},
 {"t":"A Christmas Story - Live on Stage!","c":"th","sub":"Stage show","o":"jmp","s":"2026-12-10","e":"2026-12-13","w":"Opens Thu Dec 10 at 7:00 PM · runs through Sun Dec 13 · other times on the event page","n":"@fb","ck":"2026-12-01"},
@@ -548,28 +563,28 @@ footer{margin-top:20px;padding:22px 0 46px;background:linear-gradient(180deg,#2e
 {"t":"Natchitoches Central HS Band Christmas Concert","c":"co","sub":"School band","o":"nchs","s":"2026-12-11","w":"7:00 PM","g":["comm"],"n":"Found on Facebook only, and the event has no description yet. Confirm with the school before you go.","ck":"2026-12-01"},
 {"t":"Shreveport Regional Jazz Ensemble","c":"co","sub":"Community ensemble","o":"roseland","s":"2026-12-19","w":"6:00 to 7:00 PM","p":"Tickets through Christmas in Roseland · see the ticket page","x":"https://tickets.christmasinroseland.org","d":"Christmas tunes before the Mardi Gras in Roseland parade and the fireworks.","n":"@fb","ck":"2026-12-01"},
 {"t":"Christmas Live Nativity","c":"th","sub":"Live nativity","o":"fmcm","s":"2026-12-19","w":"6:00 to 8:00 PM","d":"Third annual community-wide live and interactive nativity, hosted by multiple local churches with the City of Minden and Minden Main Street District.","g":["comm"],"n":"@fb","ck":"2026-12-01"},
-{"t":"Songs of the Season","c":"th","sub":"Christmas production","o":"scc","s":"2026-12-02","e":"2026-12-06","w":"Dec 2 to 6 at 7:00 PM · also 2:00 PM on Sat Dec 5","p":"$25, $30 or $50","x":"https://events.ticketleap.com/tickets/scchurch/songs-of-the-season-2026","d":"The church's Christmas stage show, billed as toys coming to life with Broadway-style numbers.","g":["comm"],"n":"The show page lists the church's address but does not name the room. Confirm on the ticket page."},
-{"t":"Grambling State University Choir: Fall Concert 2026","c":"cl","sub":"University choir","o":"gsu","v":"Recital Hall, Conrad Hutchinson Jr. Performing Arts Center","s":"2026-12-02","w":"6:00 PM · doors 5:30 PM","p":"Free","u":"https://calendar.gram.edu/event/grambling-state-university-choir-presents-fall-concert-2026/","d":"An evening of choral music from the GSU Choir.","g":["free","univ"]},
-{"t":"Christmas Candlelight Service","c":"cl","sub":"Centenary choirs","o":"hurley","v":"Brown Chapel, Centenary College","s":"2026-12-04","w":"6:00 PM","p":"Free","d":"Centenary's annual candlelight Christmas service of music.","g":["free","univ"]},
-{"t":"Jingle Jazz at the Rose","c":"co","sub":"Holiday jazz matinee","o":"rose","s":"2026-12-06","w":"2:00 PM","p":"$20, students $10","u":"https://www.kedm.org/community-calendar/event/jingle-jazz-at-the-rose-theatre-23-11-2026-17-30-16","d":"Holiday and Christmas music from the Flying Jazz Quintet.","n":"Posted by the Rose Theatre on the KEDM community calendar; the theatre has no website of its own."},
-{"t":"NSU Music Academy Christmas Recital","c":"cl","sub":"Student recital","o":"nsu","v":"Magale Recital Hall","s":"2026-12-07","w":"3:30 PM","u":"https://dps.apps.nsula.edu/view/19077","g":["youth","univ"],"n":"Listed only on NSU's fall season calendar, which was out of date for another concert that evening. Check before you go."},
-{"t":"Jazz for Pups & Cats","c":"co","sub":"NSU Jazz Combos benefit","o":"nsu","v":"Flying Heart Brewing & Pub","a":"108 Mill St","s":"2026-12-07","w":"7:00 PM","p":"Free; donations for the FAUNA animal shelter welcome","u":"https://www.nsula.edu/press-room/jazz-for-pups-and-cats-concert-to-benefit-local-animal-shelter/","d":"NSU's jazz combos play a holiday benefit for Friends All United for Natchitoches Animals.","g":["free","univ"],"n":"NSU's season calendar still shows 7:30 PM at Magale Recital Hall; NSU's Dec 1 news release and the city's calendar both say 7:00 PM at Flying Heart."},
+{"t":"Songs of the Season","c":"th","sub":"Christmas production","o":"scc","s":"2026-12-02","e":"2026-12-06","w":"Dec 2 to 6 at 7:00 PM · also 2:00 PM on Sat Dec 5","p":"$25, $30 or $50","x":"https://events.ticketleap.com/tickets/scchurch/songs-of-the-season-2026","d":"The church's Christmas stage show, billed as toys coming to life with Broadway-style numbers.","g":["comm"],"n":"The show page lists the church's address but does not name the room. Confirm on the ticket page.","lo":25},
+{"t":"Grambling State University Choir: Fall Concert 2026","c":"cl","sub":"University choir","o":"gsu","v":"Recital Hall, Conrad Hutchinson Jr. Performing Arts Center","s":"2026-12-02","w":"6:00 PM · doors 5:30 PM","p":"Free","u":"https://calendar.gram.edu/event/grambling-state-university-choir-presents-fall-concert-2026/","d":"An evening of choral music from the GSU Choir.","g":["free","univ"],"ll":[32.52153,-92.71357,1],"lo":0},
+{"t":"Christmas Candlelight Service","c":"cl","sub":"Centenary choirs","o":"hurley","v":"Brown Chapel, Centenary College","s":"2026-12-04","w":"6:00 PM","p":"Free","d":"Centenary's annual candlelight Christmas service of music.","g":["free","univ"],"ll":[32.48499,-93.73358,1],"lo":0},
+{"t":"Jingle Jazz at the Rose","c":"co","sub":"Holiday jazz matinee","o":"rose","s":"2026-12-06","w":"2:00 PM","p":"$20, students $10","u":"https://www.kedm.org/community-calendar/event/jingle-jazz-at-the-rose-theatre-23-11-2026-17-30-16","d":"Holiday and Christmas music from the Flying Jazz Quintet.","n":"Posted by the Rose Theatre on the KEDM community calendar; the theatre has no website of its own.","lo":20},
+{"t":"NSU Music Academy Christmas Recital","c":"cl","sub":"Student recital","o":"nsu","v":"Magale Recital Hall","s":"2026-12-07","w":"3:30 PM","u":"https://dps.apps.nsula.edu/view/19077","g":["youth","univ"],"n":"Listed only on NSU's fall season calendar, which was out of date for another concert that evening. Check before you go.","ll":[31.75388,-93.0995,1]},
+{"t":"Jazz for Pups & Cats","c":"co","sub":"NSU Jazz Combos benefit","o":"nsu","v":"Flying Heart Brewing & Pub","a":"108 Mill St","s":"2026-12-07","w":"7:00 PM","p":"Free; donations for the FAUNA animal shelter welcome","u":"https://www.nsula.edu/press-room/jazz-for-pups-and-cats-concert-to-benefit-local-animal-shelter/","d":"NSU's jazz combos play a holiday benefit for Friends All United for Natchitoches Animals.","g":["free","univ"],"n":"NSU's season calendar still shows 7:30 PM at Magale Recital Hall; NSU's Dec 1 news release and the city's calendar both say 7:00 PM at Flying Heart.","ll":[31.74977,-93.08817],"lo":0},
 {"t":"Lessons & Carols at the Minor Basilica","c":"cl","sub":"Christmas lessons and carols","o":"basil","s":"2026-12-08","w":"7:30 PM","d":"Christmas readings and carols featuring the NSU University Choir.","g":["comm"],"n":"Found on the Natchitoches tourism calendar and Christmas Festival schedule; the Basilica has not posted its own page. Check before you go."},
-{"t":"The Gift","c":"co","sub":"Church Christmas concert","o":"fbced","s":"2026-12-13","w":"6:00 PM · doors 5:00 PM","p":"Free","u":"https://www.goeldorado.com/event/the-gift-first-baptist-church/","d":"First Baptist's 17th annual Christmas concert with its orchestra and South Arkansas musicians.","g":["free","comm"],"n":"Found on the El Dorado tourism calendar; the church has not posted its own page. Check before you go."},
+{"t":"The Gift","c":"co","sub":"Church Christmas concert","o":"fbced","s":"2026-12-13","w":"6:00 PM · doors 5:00 PM","p":"Free","u":"https://www.goeldorado.com/event/the-gift-first-baptist-church/","d":"First Baptist's 17th annual Christmas concert with its orchestra and South Arkansas musicians.","g":["free","comm"],"n":"Found on the El Dorado tourism calendar; the church has not posted its own page. Check before you go.","lo":0},
 {"t":"Acoustic Cafe","c":"co","sub":"Acoustic music night","o":"fumced","s":"2026-12-15","w":"7:00 PM","d":"Local acoustic musicians, every third Tuesday.","g":["comm"],"n":"Found on the El Dorado tourism calendar; the church has not posted its own page. Check before you go."},
 {"t":"Advent Lessons & Carols","c":"cl","sub":"Lessons and carols","o":"trin","s":"2026-12-15","w":"6:00 PM","u":"https://natchitoches.com/event/advent-lessons-carols-at-trinity-episcopal-church/","d":"Seasonal music and readings at historic Trinity Episcopal.","g":["comm"],"n":"Found on the Natchitoches tourism calendar; the church has not posted its own page. Check before you go."},
-{"t":"NELA Christmas Celebration","c":"co","sub":"Church Christmas production","o":"fwest","v":"First West, West Monroe Campus, Worship Center","s":"2026-12-18","e":"2026-12-20","w":"Fri to Sun at 6:00 PM · doors 5:15 PM","p":"$10","x":"https://brushfire.com/firstwest/christmas2026","d":"Songs, dance and a community Christmas sing-along, one performance each night.","g":["comm"]},
+{"t":"NELA Christmas Celebration","c":"co","sub":"Church Christmas production","o":"fwest","v":"First West, West Monroe Campus, Worship Center","s":"2026-12-18","e":"2026-12-20","w":"Fri to Sun at 6:00 PM · doors 5:15 PM","p":"$10","x":"https://brushfire.com/firstwest/christmas2026","d":"Songs, dance and a community Christmas sing-along, one performance each night.","g":["comm"],"ll":[32.50246,-92.12908],"lo":10},
 {"t":"Mannheim Steamroller Christmas by Chip Davis","c":"co","sub":"Touring holiday concert","o":"smaud","s":"2026-12-22","w":"8:00 PM · doors 7:00 PM","x":"https://www.ticketmaster.com/event/1B0064E6745E304C","u":"https://www.mannheimsteamroller.com/christmas-tour-2026/","g":["tour"]},
 {"t":"Christmas Lessons & Carols","c":"cl","sub":"Lessons and carols","o":"trin","s":"2027-01-03","w":"6:00 PM","u":"https://natchitoches.com/event/christmas-lessons-carols-at-trinity-episcopal-church/","d":"Lessons and carols marking the close of the Christmas season.","g":["comm"],"n":"Found on the Natchitoches tourism calendar; the church has not posted its own page. Check before you go."},
 {"t":"Acoustic Cafe","c":"co","sub":"Acoustic music night","o":"fumced","s":"2027-01-19","w":"7:00 PM","d":"Local acoustic musicians, every third Tuesday.","g":["comm"],"n":"Found on the El Dorado tourism calendar; the church has not posted its own page. Check before you go."},
-{"t":"Wind Ensemble Spring Concert","c":"co","sub":"Centenary Wind Ensemble","o":"hurley","s":"2027-04-04","w":"7:30 PM","p":"Free","g":["free","univ"]},
-{"t":"Percussion Ensemble Spring Concert","c":"co","sub":"Centenary Percussion Ensemble","o":"hurley","s":"2027-04-05","w":"7:30 PM","p":"Free","g":["free","univ"]},
-{"t":"Opera Centenary Spring Production","c":"op","sub":"Opera Centenary","o":"hurley","s":"2027-04-16","e":"2027-04-17","w":"7:30 PM","p":"Free","n":"The opera's title has not been announced yet.","g":["free","univ"]},
-{"t":"Centenary Youth Orchestra Spring Concert","c":"cl","sub":"Youth orchestra","o":"hurley","s":"2027-04-19","w":"7:30 PM","p":"Free","g":["free","youth","univ"]},
+{"t":"Wind Ensemble Spring Concert","c":"co","sub":"Centenary Wind Ensemble","o":"hurley","s":"2027-04-04","w":"7:30 PM","p":"Free","g":["free","univ"],"lo":0},
+{"t":"Percussion Ensemble Spring Concert","c":"co","sub":"Centenary Percussion Ensemble","o":"hurley","s":"2027-04-05","w":"7:30 PM","p":"Free","g":["free","univ"],"lo":0},
+{"t":"Opera Centenary Spring Production","c":"op","sub":"Opera Centenary","o":"hurley","s":"2027-04-16","e":"2027-04-17","w":"7:30 PM","p":"Free","n":"The opera's title has not been announced yet.","g":["free","univ"],"lo":0},
+{"t":"Centenary Youth Orchestra Spring Concert","c":"cl","sub":"Youth orchestra","o":"hurley","s":"2027-04-19","w":"7:30 PM","p":"Free","g":["free","youth","univ"],"lo":0},
 {"t":"Willie Stewart Family & Friends Christmas Concert","c":"co","sub":"Hometown Christmas concert","o":"manycc","s":"2026-12-05","w":"7:00 PM · doors 6:00 PM","d":"Christmas music, family, friends and hometown traditions.","g":["comm"],"n":"From the Sabine Parish Journal's Nov 25 article; no price or ticket link was published. Check before you go."},
-{"t":"An Evening with Charles Dickens: A Christmas Carol","c":"th","sub":"Dramatic reading","o":"mplib","s":"2026-12-07","w":"5:30 PM","p":"Free","d":"The 'spirit' of Dickens reads the holiday classic, with light refreshments first.","g":["free"],"n":"Found only on the allevents.in listing site. Confirm before you go."},
+{"t":"An Evening with Charles Dickens: A Christmas Carol","c":"th","sub":"Dramatic reading","o":"mplib","s":"2026-12-07","w":"5:30 PM","p":"Free","d":"The 'spirit' of Dickens reads the holiday classic, with light refreshments first.","g":["free"],"n":"Found only on the allevents.in listing site. Confirm before you go.","lo":0},
 {"t":"Springhill's Piney Woods Jamboree","c":"co","sub":"Country music variety show","o":"pwj","s":"2026-12-12","w":"Time not posted","u":"https://www.visitwebster.net/events/springhills-piney-woods-jamboree/var/ri-14.l-L1","d":"Monthly country music show with comedy skits, held the second Saturday of each month.","g":["comm"],"n":"Listed on the Visit Webster calendar with no start time or price (past Jamborees began at 7:00 PM). Check before you go."},
-{"t":"The Savior Lives","c":"th","sub":"Church Christmas production","o":"fbcray","s":"2026-12-13","w":"6:00 PM","p":"Free","d":"First Baptist Rayville's new Christmas production with music, storytelling and visuals.","g":["free","comm"],"n":"Found only on the allevents.in listing site. Confirm before you go."},
+{"t":"The Savior Lives","c":"th","sub":"Church Christmas production","o":"fbcray","s":"2026-12-13","w":"6:00 PM","p":"Free","d":"First Baptist Rayville's new Christmas production with music, storytelling and visuals.","g":["free","comm"],"n":"Found only on the allevents.in listing site. Confirm before you go.","lo":0},
 {"t":"Jon & Friends: What the World Needs Now","c":"co","sub":"Christmas concert","o":"fbcwin","s":"2026-12-20","w":"6:00 PM","d":"Sacred and secular Christmas favorites.","g":["comm"],"n":"Found only on the allevents.in listing site, which points to a Facebook event. Confirm before you go."},
 {"t":"Matt Stone as ELVIS","c":"co","sub":"Tribute","o":"fiske","s":"2027-01-07","w":"7:00 PM","u":"https://americanarenas.com/venue/fiske-theatre/","g":["tour"],"n":"Found only on a ticket-resale site and allevents.in, not on the Fiske Theatre's own site. Confirm with the theatre before buying."},
 {"t":"Springhill's Piney Woods Jamboree","c":"co","sub":"Country music variety show","o":"pwj","s":"2027-01-09","w":"Time not posted","u":"https://www.visitwebster.net/events/springhills-piney-woods-jamboree/var/ri-15.l-L1","g":["comm"],"n":"Listed on the Visit Webster calendar with no start time or price (past Jamborees began at 7:00 PM). Check before you go."},
@@ -627,7 +642,8 @@ var shows=D.shows.filter(function(x){return x&&x.s&&D.orgs[x.o]}).map(function(x
   return {id:"",t:x.t,c:x.c,sub:x.sub||"",org:o,S:S,E:E,
     venue:x.v!==undefined?x.v:o.v, addr:x.a!==undefined?x.a:(x.v!==undefined?"":(o.a||"")),
     town:o.town,w:x.w||"",p:x.p||"",x:x.x||"",src:x.u||o.u,d:x.d||"",
-    note:x.n?(x.n.charAt(0)==="@"?D.notes[x.n.slice(1)]:x.n):"",tags:x.g||[],okey:x.o,ck:x.ck?pd(x.ck):null};
+    note:x.n?(x.n.charAt(0)==="@"?D.notes[x.n.slice(1)]:x.n):"",tags:x.g||[],okey:x.o,ck:x.ck?pd(x.ck):null,
+    lo:typeof x.lo==="number"?x.lo:null,ll:x.v!==undefined?(x.ll||null):(x.ll||o.ll||null)};
 }).filter(function(x){return x.E>=today}).sort(function(a,b){
   return Math.max(a.S,today)-Math.max(b.S,today)||a.E-b.E||a.t.localeCompare(b.t)});
 
@@ -643,8 +659,8 @@ var chk=pd(D.checked);
 $("#chk").textContent=MONL[chk.getMonth()]+" "+chk.getDate()+", "+chk.getFullYear();
 $("#sum").textContent=shows.length+" upcoming performances from "+Object.keys(orgsOn).length+" companies and venues in "+towns.length+" towns.";
 
-var st={cat:"all",town:"all",when:"all",free:false,comm:false,mine:false,q:""};
-function clearFilters(){st.cat="all";st.town="all";st.when="all";st.free=false;st.comm=false;st.mine=false;st.q="";$("#q").value=""}
+var st={cat:"all",town:"all",when:"all",free:false,cheap:false,comm:false,mine:false,q:"",view:"list"};
+function clearFilters(){st.cat="all";st.town="all";st.when="all";st.free=false;st.cheap=false;st.comm=false;st.mine=false;st.q="";$("#q").value=""}
 
 /* My Playbill: saved shows live only in this browser; nothing is sent anywhere. */
 var saved={};try{(JSON.parse(localStorage.getItem("pp-playbill")||"[]")||[]).forEach(function(k){saved[k]=1})}catch(e){}
@@ -678,7 +694,7 @@ function buildFilters(){
   chips($("#f-cat"),"cat",[["all","Everything"]].concat(Object.keys(CATS).map(function(k){return [k,CATS[k]]})));
   chips($("#f-town"),"town",[["all","All towns"]].concat(towns.map(function(t){return [t,t]})));
   chips($("#f-when"),"when",WHEN);
-  [["free","Free"],["comm","School, church and studio"],["mine","My Playbill"]].forEach(function(o){
+  [["free","Free"],["cheap","$25 and under"],["comm","School, church and studio"],["mine","My Playbill"]].forEach(function(o){
     var b=el("button","chipbtn",o[0]==="mine"?"My Playbill ("+savedCount()+")":o[1]);if(o[0]==="mine")b.id="f-mine";b.type="button";b.setAttribute("aria-pressed",st[o[0]]?"true":"false");
     b.addEventListener("click",function(){st[o[0]]=!st[o[0]];b.setAttribute("aria-pressed",st[o[0]]?"true":"false");render()});
     $("#f-tag").appendChild(b)});
@@ -694,6 +710,7 @@ function match(x){
   if(/^[0-9]+$/.test(st.when)&&x.S>plus(+st.when-1))return false;
   if(st.mine&&!saved[x.id])return false;
   if(st.free&&x.tags.indexOf("free")<0)return false;
+  if(st.cheap&&(x.lo===null||x.lo>25))return false;
   if(st.comm&&x.tags.indexOf("comm")<0&&x.tags.indexOf("youth")<0)return false;
   if(st.q){var hay=(x.t+" "+x.org.n+" "+x.venue+" "+x.town+" "+x.sub).toLowerCase();if(hay.indexOf(st.q)<0)return false}
   return true;
@@ -793,11 +810,55 @@ function actions(x){
   cw.appendChild(cb);cw.appendChild(menu);
   r.appendChild(sv);r.appendChild(sh);r.appendChild(cw);return r;
 }
+/* Map view: one gold dot per venue for the shows the filters leave. The map library is served from this site. */
+var LMAP=null,LLAYER=null,LLOAD=null;
+function loadLeaflet(done){
+  if(window.L){done();return}
+  if(LLOAD){LLOAD.push(done);return}LLOAD=[done];
+  var c=el("link");c.rel="stylesheet";c.href="vendor/leaflet/leaflet.css";document.head.appendChild(c);
+  var s=el("script");s.src="vendor/leaflet/leaflet.js";
+  s.onload=function(){var q=LLOAD;LLOAD=null;q.forEach(function(f){f()})};
+  s.onerror=function(){LLOAD=null;$("#mapnote").textContent="The map couldn't load just now. The list has every show."};
+  document.head.appendChild(s);
+}
+function drawMap(rows){
+  loadLeaflet(function(){
+    if(!LMAP){
+      LMAP=L.map("map",{scrollWheelZoom:false,worldCopyJump:false,attributionControl:false}).setView([32.5,-92.7],8);
+      L.control.attribution({prefix:'<a href="https://leafletjs.com">Leaflet</a>'}).addTo(LMAP);
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{maxZoom:18,subdomains:"abcd",
+        attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(LMAP);
+      LLAYER=L.layerGroup().addTo(LMAP);
+    }
+    LMAP.invalidateSize();LLAYER.clearLayers();
+    var by={},keys=[],none=0;
+    rows.forEach(function(x){if(!x.ll){none++;return}var k=x.ll[0]+","+x.ll[1]+"|"+(x.venue||x.org.n);if(!by[k]){by[k]=[];keys.push(k)}by[k].push(x)});
+    var pts=[];
+    keys.forEach(function(k){
+      var g=by[k],x0=g[0],ll=[x0.ll[0],x0.ll[1]];pts.push(ll);
+      var mk=L.circleMarker(ll,{radius:7+Math.min(g.length,8),color:"#f1dfae",weight:2,fillColor:"#c8a55e",fillOpacity:.85});
+      var box=el("div");box.appendChild(el("span","pop-v",x0.venue||x0.org.n));
+      box.appendChild(el("span","pop-t",x0.town+(x0.ll[2]?" · the dot marks the campus":"")));
+      var ul=el("ul","pop-l");
+      g.forEach(function(x){var li=el("li"),b=el("button");b.type="button";b.appendChild(document.createTextNode(x.t));
+        b.appendChild(el("small",null,(span(x.S,x.E)?rangeText(x.S,x.E):WDL[x.S.getDay()]+", "+md(x.S))+(x.lo===0?" · Free":"")));
+        b.addEventListener("click",function(){st.view="list";render();jump(x.id)});li.appendChild(b);ul.appendChild(li)});
+      box.appendChild(ul);mk.bindPopup(box,{maxWidth:280});
+      mk.bindTooltip((x0.venue||x0.org.n)+" · "+g.length+(g.length===1?" show":" shows"));
+      LLAYER.addLayer(mk)});
+    if(pts.length>1)LMAP.fitBounds(pts,{padding:[30,30],maxZoom:13});else if(pts.length===1)LMAP.setView(pts[0],13);
+    var n=$("#mapnote");
+    n.textContent=(pts.length?"Tap a dot to see what's playing there. ":"Nothing to map for these filters. ")+(none?none+(none===1?" listing has":" listings have")+" no venue yet, so "+(none===1?"it is":"they are")+" only in the list.":"");
+  });
+}
 function render(){
   sync();
   var host=$("#list");host.textContent="";
   var rows=shows.filter(match),cur="",grid=null;
-  $("#count").textContent="Showing "+rows.length+" of "+shows.length+" upcoming listings."+(st.when==="tonight"||st.when==="weekend"?" Shows that run over several dates are included, so check each card for its performance times.":"");
+  $("#count").textContent="Showing "+rows.length+" of "+shows.length+" upcoming listings."+(st.when==="tonight"||st.when==="weekend"?" Shows that run over several dates are included, so check each card for its performance times.":"")+(st.cheap?" Shows without a published price aren't included.":"");
+  var mapOn=st.view==="map";$("#map").hidden=!mapOn;$("#mapnote").hidden=!mapOn;host.hidden=mapOn;
+  $("#v-list").setAttribute("aria-pressed",mapOn?"false":"true");$("#v-map").setAttribute("aria-pressed",mapOn?"true":"false");
+  if(mapOn){drawMap(rows);return}
   if(!rows.length){var e=el("div","empty",st.mine?"Your Playbill is empty. Tap ☆ Save on any show to keep it here. Saved shows stay on this device.":"Nothing matches those filters yet. Try another town or a longer time window.");host.appendChild(e);return}
   rows.forEach(function(x){
     var k=new Date(Math.max(x.S,today)),key=MONL[k.getMonth()]+" "+k.getFullYear();
@@ -806,6 +867,8 @@ function render(){
   });
 }
 render();
+$("#v-list").addEventListener("click",function(){st.view="list";render()});
+$("#v-map").addEventListener("click",function(){st.view="map";render()});
 
 $("#find").addEventListener("submit",function(e){
   e.preventDefault();
@@ -819,6 +882,7 @@ Array.prototype.forEach.call(TILES,function(b){
 
 /* Tap a frame on the bill to go to that card. */
 function jump(id){
+  if(st.view==="map"){st.view="list";render()}
   var c=document.getElementById(id);
   if(!c){clearFilters();buildFilters();render();c=document.getElementById(id)}
   if(!c)return;
@@ -850,7 +914,7 @@ function jump(id){
 })();
 
 /* Quick picks: one tap */
-[["Tonight",{when:"tonight"}],["This weekend",{when:"weekend"}],["This week",{when:"7"}],["Free",{free:true}],["Kids, school and church",{comm:true}],["My Playbill",{mine:true}]].forEach(function(q){
+[["Tonight",{when:"tonight"}],["This weekend",{when:"weekend"}],["This week",{when:"7"}],["Free",{free:true}],["$25 and under",{cheap:true}],["Kids, school and church",{comm:true}],["My Playbill",{mine:true}]].forEach(function(q){
   var b=el("button","chipbtn",q[0]);b.type="button";
   b.addEventListener("click",function(){
     clearFilters();
