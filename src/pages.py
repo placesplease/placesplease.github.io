@@ -293,13 +293,14 @@ def generate(page_html, site, root, today=None):
             old[loc] = lm
     stamp = today.isoformat(); entries = []
     for p, h in sorted(pages.items()):
+        h = h.replace('href="/', 'href="../../')   # relative links work on any copy of the site
         f = root / p.strip('/') / 'index.html'; changed = not f.exists() or f.read_text() != h
         if changed: f.parent.mkdir(parents=True, exist_ok=True); f.write_text(h)
         if p in live: entries.append((site + p, stamp if changed or not old.get(site + p) else old[site + p]))
     return shows, towns, town_order, entries, stamp, old
 
 def town_links(towns, town_order):
-    return links_list([(t, f'/towns/{slug(t)}/', plural(len(towns[t]), 'upcoming listing')) for t in town_order])
+    return links_list([(t, f'towns/{slug(t)}/', plural(len(towns[t]), 'upcoming listing')) for t in town_order])
 
 def write_sitemap(root, site, entries, home_changed, stamp, old):
     site = site.rstrip('/')
