@@ -97,6 +97,11 @@ def head_public(site):
 <link rel="preload" href="fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script data-goatcounter="https://placesplease.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 """
+def styled_template():
+    t=(HERE/TEMPLATE).read_text()
+    for k,v in ASSETS.items(): t=t.replace('__'+k+'__',uri(v))
+    for k,v in (('__DISPLAY__',DISPLAY['stack']),('__BODY__',BODY['stack']),('__DW__',str(DISPLAY['dw']))): t=t.replace(k,v)
+    return t
 def compose(listings_html, mode, site=''):
     """Return the finished page. mode is 'public' (fonts served from fonts/) or 'artifact' (Google-hosted fonts)."""
     t=(HERE/TEMPLATE).read_text()
@@ -111,7 +116,8 @@ def compose(listings_html, mode, site=''):
         title,head='Places, Please!',''
         fonts=('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
                f'<link href="https://fonts.googleapis.com/css2?family={BODY["g"]}&family={DISPLAY["g"]}&display=swap" rel="stylesheet">')
-    left=re.findall(r'__[A-Z]+__',t); assert sorted(left)==['__FONTS__','__HEAD__','__LISTINGS__','__TITLE__'],left
+    left=re.findall(r'__[A-Z]+__',t); assert sorted(left)==['__FONTS__','__HEAD__','__JSONLD__','__LISTINGS__','__TITLE__','__TOWNLINKS__'],left
+    if mode!='public': t=t.replace('__JSONLD__','').replace('__TOWNLINKS__','')
     return t.replace('__TITLE__',title).replace('__HEAD__',head).replace('__FONTS__',fonts).replace('__LISTINGS__',m.group(0))
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__.split('\n')[0])
@@ -122,5 +128,17 @@ if __name__=='__main__':
     a=ap.parse_args()
     src=pathlib.Path(a.listings or a.out)
     page=compose(src.read_text(),a.mode,a.site)
-    pathlib.Path(a.out).write_text(page)
+    out=pathlib.Path(a.out)
+    if a.mode=='public':
+        # Event data, the town and venue pages, their stylesheet and the sitemap (see pages.py).
+        import pages
+        root=out.parent; site=a.site.rstrip('/')
+        shows,towns,order,entries,stamp,old=pages.generate(page,site,root)
+        page=page.replace('__JSONLD__',pages.events_block(shows,site)).replace('__TOWNLINKS__',pages.town_links(towns,order))
+        css=pages.make_css(styled_template(),FONT_CSS.replace('__FONTDIR__','/fonts/'))
+        cf=root/'pages.css'
+        if not cf.exists() or cf.read_text()!=css: cf.write_text(css)
+        home_changed=not out.exists() or out.read_text()!=page
+        pages.write_sitemap(root,site,entries,home_changed,stamp,old)
+    if not out.exists() or out.read_text()!=page: out.write_text(page)
     print(a.out,len(page.encode()),'bytes,',a.mode)

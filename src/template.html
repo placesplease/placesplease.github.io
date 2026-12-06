@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
 __HEAD____FONTS__
+__JSONLD__
 <script>/* The curtain opens once per visit, not on every reload. */try{if(sessionStorage.getItem("pp-curtain"))document.documentElement.className="seen";else sessionStorage.setItem("pp-curtain","1")}catch(e){}</script>
 <style>
 /* Layout idea: an Art Deco playbill. A gold-framed title plaque, a navy stage whose curtains open on the search, an arched tile for each kind of show, then the listings as gold-ruled cards. */
@@ -383,6 +384,12 @@ footer{margin-top:20px;padding:22px 0 46px;background:linear-gradient(180deg,#2e
     <h2 class="rule-head">Who we watch</h2>
     <p class="lede">A filled diamond means the group has dated performances on the list. An open one means we are watching and nothing with a date is posted yet.</p>
     <ul class="mini" id="srclist"></ul>
+  </section>
+
+  <section id="towns">
+    <h2 class="rule-head">Shows by town</h2>
+    <p class="lede">Each town has its own page of upcoming shows, with links to every venue.</p>
+    __TOWNLINKS__
   </section>
 
   <section id="add">

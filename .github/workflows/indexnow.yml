@@ -1,29 +1,98 @@
-name: Tell search engines the listings changed
+name: Rebuild town and venue pages, then tell search engines what changed
 
-# GitHub Pages publishes this site straight from the main branch. After a push that
-# changes the page, this waits for the new version to go live, then tells the IndexNow
-# search engines (Bing, Yandex and others) to look again. The key file at the site root
+# The weekly re-check edits only the listings block in index.html. This workflow then rebuilds
+# everything made from that block: the event data on the main page, the town and venue pages,
+# and sitemap.xml (src/build.py and src/pages.py). It also runs once a day, so shows that have
+# finished drop off the town and venue pages.
+#
+# Afterwards it tells the IndexNow search engines (Bing, Yandex and others) about the pages whose
+# content actually changed, and nothing else. Announcing unchanged pages again and again goes
+# against IndexNow's guidance. The key file at the site root
 # (0bdd0f3e7919b5a7b8e66d09df5c24d3.txt) proves the site is ours and must stay in place.
 
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'sitemap.xml']
+    paths: ['index.html', 'src/**']
+  schedule:
+    - cron: '17 11 * * *'   # 5:17 AM Central standard time
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+  pages: write
+
+concurrency:
+  group: site-rebuild
+  cancel-in-progress: false
 
 jobs:
-  indexnow:
+  rebuild:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Note where this run starts
+        id: base
+        run: |
+          before="${{ github.event.before }}"
+          if [ "${{ github.event_name }}" = "push" ] && [ -n "$before" ] && git cat-file -e "$before^{commit}" 2>/dev/null; then
+            echo "sha=$before" >> "$GITHUB_OUTPUT"
+          else
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Rebuild from the listings
+        run: python3 src/build.py
+
+      - name: Publish the rebuilt pages
+        run: |
+          git add -A index.html sitemap.xml pages.css towns venues
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git -c user.name="Places, Please!" -c user.email="placesplease@users.noreply.github.com" \
+              commit -q -m "Rebuild town and venue pages and event data from the listings"
+            for i in 1 2 3; do
+              git push -q origin HEAD:main && break
+              git pull -q --rebase origin main
+            done
+            # A push made from inside a workflow does not start GitHub Pages by itself, so ask for a build.
+            curl -sS -o /dev/null -w "Pages build request %{http_code}\n" -X POST \
+              -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/pages/builds"
+          fi
+
+      - name: List the pages whose content changed
+        id: changed
+        run: |
+          site=https://placesplease.github.io
+          git diff --name-only "${{ steps.base.outputs.sha }}" HEAD -- index.html towns venues \
+            | grep -E '(^|/)index\.html$' \
+            | sed -e 's#index\.html$##' -e "s#^#$site/#" > /tmp/urls.txt || true
+          echo "count=$(wc -l < /tmp/urls.txt)" >> "$GITHUB_OUTPUT"
+          cat /tmp/urls.txt
+
       - name: Wait for GitHub Pages to publish
+        if: steps.changed.outputs.count != '0'
         run: sleep 150
-      - name: Send the page to IndexNow
+
+      - name: Send only the changed pages to IndexNow
+        if: steps.changed.outputs.count != '0'
         continue-on-error: true
         run: |
-          curl -sS -o /dev/null -w "IndexNow response %{http_code}\n" \
-            -X POST https://api.indexnow.org/indexnow \
-            -H 'Content-Type: application/json; charset=utf-8' \
-            -d '{"host":"placesplease.github.io","key":"0bdd0f3e7919b5a7b8e66d09df5c24d3","keyLocation":"https://placesplease.github.io/0bdd0f3e7919b5a7b8e66d09df5c24d3.txt","urlList":["https://placesplease.github.io/","https://placesplease.github.io/sitemap.xml"]}'
+          python3 - <<'PY'
+          import json, urllib.request
+          urls = [u.strip() for u in open('/tmp/urls.txt') if u.strip()][:10000]
+          body = json.dumps({"host": "placesplease.github.io", "key": "0bdd0f3e7919b5a7b8e66d09df5c24d3",
+                             "keyLocation": "https://placesplease.github.io/0bdd0f3e7919b5a7b8e66d09df5c24d3.txt",
+                             "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              print("IndexNow response", urllib.request.urlopen(req, timeout=30).status, "for", len(urls), "pages")
+          except Exception as e:
+              print("IndexNow error", e)
+          PY
