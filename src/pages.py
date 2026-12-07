@@ -27,6 +27,11 @@ NO_VENUE = re.compile(r'to be announced|\bTBA\b', re.I)
 # off the event data. Notes about price or exact start time alone do not exclude a listing.
 UNSURE = re.compile(r'confirm|check before you go|check with|not on the .*own site|'
                     r'does not print the year|prints 20\d\d|not been announced|has not posted', re.I)
+# Companies that perform their own shows, so they can be named as the performer. Venues and
+# presenters (the Strand, the Dixie, the Municipal Auditorium, Murphy Arts District, schools that
+# host outside groups) are left out: their acts change show by show and are not always named.
+PERFORMS = {'slt', 'rct', 'sc', 'stc', 'ltu', 'mso', 'saso', 'sso', 'nnso', 'so', 'smb', 'ldb'}
+# Event pictures are the site's own category artwork (img/events), never venue or performer photos.
 LISTINGS_RX = r'<script type="application/json" id="listings">(.*?)</script>'
 
 def e(s): return html.escape(str(s), quote=True)
@@ -92,7 +97,8 @@ def event(s, site):
           'startDate': t.isoformat() if t else s['S'].isoformat(),
           'eventStatus': 'https://schema.org/EventScheduled',
           'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode'}
-    if s['E'] != s['S']: ev['endDate'] = s['E'].isoformat()
+    # A one-day show ends the same day; the date alone says so without inventing an end time.
+    ev['endDate'] = s['E'].isoformat()
     addr = {'@type': 'PostalAddress', 'addressLocality': s['vtown'], 'addressRegion': state(s['vtown']), 'addressCountry': 'US'}
     if s['addr']: addr['streetAddress'] = s['addr']
     place = {'@type': 'Place', 'name': s['venue'], 'address': addr}
@@ -102,6 +108,9 @@ def event(s, site):
     desc = (s['d'] or s['sub'] or CATS[s['c']]).rstrip('.') + '.'
     ev['description'] = f"{desc} Presented by {s['org']['n']}." + (f" Times: {s['w']}." if s['w'] else '')
     ev['organizer'] = {'@type': 'Organization', 'name': s['org']['n'], 'url': s['org']['u']}
+    if s['okey'] in PERFORMS:
+        ev['performer'] = {'@type': 'PerformingGroup', 'name': s['org']['n'], 'url': s['org']['u']}
+    ev['image'] = [f"{site}/img/events/{s['c']}-{r}.jpg" for r in ('1x1', '4x3', '16x9')]
     if s['lo'] is not None:
         ev['offers'] = {'@type': 'Offer', 'price': s['lo'], 'priceCurrency': 'USD', 'url': s['x'] or s['src']}
         if s['lo'] == 0: ev['isAccessibleForFree'] = True
