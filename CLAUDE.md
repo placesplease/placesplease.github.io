@@ -19,8 +19,13 @@ This repository is public and this file is served on the live site. Never put an
 - To change the design, edit `src/template.html`, then run `python3 src/build.py`. The script
   carries the listings block over unchanged.
 - `src/build.py` (which calls `src/pages.py`) generates `towns/`, `venues/`, `pages.css`,
-  `sitemap.xml` and the event data in `index.html`. **Never edit those by hand**; change the
-  listings or the scripts and rebuild.
+  `sitemap.xml`, `src/page-state.json` and the event data in `index.html`. **Never edit those by
+  hand**; change the listings or the scripts and rebuild.
+- `src/page-state.json` holds a fingerprint of each page's own listings and the date they last
+  changed. A page gets a new sitemap date, and is announced to Bing through IndexNow, only when that
+  fingerprint changes: a show added, edited, cancelled or over. A newer "Checked" date or another
+  town's count of listings does not count. Keep it that way: every announced page uses up crawl
+  quota, and Bing wants sitemap dates to mean a real change.
 - The workflow `.github/workflows/indexnow.yml` rebuilds on every push that touches `index.html`
   or `src/`, and once a day, and commits the result to `main` as "Places, Please!". So `main`
   moves on its own: pull before you start work and before you push.

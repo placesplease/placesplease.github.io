@@ -3,7 +3,9 @@
 Called by build.py. From the listings block it makes:
   * event data (schema.org JSON-LD) for the main page, so search engines can show each performance,
   * a page for each town and each venue, under towns/ and venues/, readable without JavaScript,
-  * sitemap.xml, whose dates change only when a page's content changes.
+  * sitemap.xml, whose dates change only when a page's own listings change,
+  * src/page-state.json, a fingerprint of each page's listings and the date they last changed.
+    The workflow reads it to decide which pages to tell search engines about. Never edit it by hand.
 
 Only listings whose date and venue are confirmed get event data: a listing with a "check before
 you go" note that questions its source, date, venue or title, or with no named venue, is shown on
@@ -75,6 +77,26 @@ def shows_from(D, today):
         while i in seen: i, k = f'{b}-{k}', k + 1
         seen.add(i); s['id'] = i
     return out
+
+# ---------- what counts as a change ----------
+# A page is "changed", for its sitemap date and for telling search engines, only when the listings it
+# shows change: a show is added, edited, cancelled or over. It is not changed when a "Checked" date
+# moves, when a running show's label goes from "Opens" to "Closes", or when another town's count of
+# listings goes up or down. Bing's guidance: lastmod is the date the page's content really changed,
+# and IndexNow is for pages that were added, meaningfully updated or removed.
+STATE = 'src/page-state.json'
+
+def essence(s):
+    """What makes a listing the listing it is. Leaves out the date it was last checked."""
+    return [s['t'], s['c'], s['sub'], s['org']['n'], s['S'].isoformat(), s['E'].isoformat(), s['venue'], s['addr'],
+            s['town'], s['vtown'], s['w'], s['p'], s['x'], s['src'], s['d'], s['note'], sorted(s['tags']), s['lo'], s['ll']]
+
+def listing_set(shows):
+    """A group of listings in an order that does not depend on today's date."""
+    return sorted(json.dumps(essence(s), ensure_ascii=False) for s in shows)
+
+def fingerprint(*parts):
+    return hashlib.sha256(json.dumps(parts, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()[:16]
 
 # ---------- event data ----------
 def start_time(s):
@@ -230,7 +252,8 @@ def links_list(items):
 def plural(n, w): return f'{n} {w}{"" if n == 1 else "s"}'
 
 def generate(page_html, site, root, today=None):
-    """Write towns/, venues/, pages.css and sitemap.xml under root. Return (event block, town links html)."""
+    """Write towns/, venues/ and src/page-state.json under root. Return the shows, the towns, their order
+    and the sitemap entries (address, date its listings last changed), the main page first."""
     root = pathlib.Path(root); site = site.rstrip('/'); today = today or today_ct()
     D = load(page_html); checked = pd(D['checked'])
     shows = shows_from(D, today)
@@ -294,29 +317,46 @@ def generate(page_html, site, root, today=None):
                             body='<p class="cta"><a class="btn" href="/">See what\'s on across the region</a></p>',
                             ld='', sprite=sprite, crumbs=[('Places, Please!', '/'), ('Nothing listed', None)], noindex=True)
 
-    # sitemap: keep a page's old date unless its file changes now
+    # The files are always written as they should read today.
+    for p, h in sorted(pages.items()):
+        h = h.replace('href="/', 'href="../../')   # relative links work on any copy of the site
+        f = root / p.strip('/') / 'index.html'
+        if not f.exists() or f.read_text() != h: f.parent.mkdir(parents=True, exist_ok=True); f.write_text(h)
+
+    # A fingerprint of what each page lists (see "what counts as a change" above).
+    prints = {'/': fingerprint('home', listing_set(shows), D.get('soon', []), D.get('watch', []),
+                               sorted([o['n'], o['town'], o['u']] for o in D['orgs'].values()))}
+    for t in town_order: prints[town_url(t)] = fingerprint('town', t, listing_set(towns[t]))
+    for k, v in venues.items(): prints[f'/venues/{k}/'] = fingerprint('venue', k, listing_set(v['shows']))
+    for p in pages:
+        if p not in live: prints[p] = 'nothing-listed'
+
+    # Keep a page's date unless its fingerprint changes now. A page with no earlier record keeps the
+    # date the sitemap already gives it, so adding this record re-dates nothing.
     old = {}
     sm = root / 'sitemap.xml'
     if sm.exists():
         for loc, lm in re.findall(r'<loc>([^<]+)</loc>(?:<lastmod>([^<]+)</lastmod>)?', sm.read_text()):
             old[loc] = lm
-    stamp = today.isoformat(); entries = []
-    for p, h in sorted(pages.items()):
-        h = h.replace('href="/', 'href="../../')   # relative links work on any copy of the site
-        f = root / p.strip('/') / 'index.html'; changed = not f.exists() or f.read_text() != h
-        if changed: f.parent.mkdir(parents=True, exist_ok=True); f.write_text(h)
-        if p in live: entries.append((site + p, stamp if changed or not old.get(site + p) else old[site + p]))
-    return shows, towns, town_order, entries, stamp, old
+    sf = root / STATE
+    before = json.loads(sf.read_text()) if sf.exists() else {}
+    stamp = today.isoformat(); record = {}
+    for p, fp in prints.items():
+        was = before.get(p)
+        if was and was.get('sig') == fp: record[p] = was
+        else: record[p] = {'sig': fp, 'lastmod': stamp if was or not old.get(site + p) else old[site + p]}
+    text = '{\n' + ',\n'.join(f'{json.dumps(p)}: {json.dumps(record[p], sort_keys=True)}' for p in sorted(record)) + '\n}\n'
+    if not sf.exists() or sf.read_text() != text: sf.write_text(text)
+    entries = [(site + '/', record['/']['lastmod'])] + [(site + p, record[p]['lastmod']) for p in sorted(live)]
+    return shows, towns, town_order, entries
 
 def town_links(towns, town_order):
     return links_list([(t, f'towns/{slug(t)}/', plural(len(towns[t]), 'upcoming listing')) for t in town_order])
 
-def write_sitemap(root, site, entries, home_changed, stamp, old):
-    site = site.rstrip('/')
-    home = site + '/'
-    rows = [(home, stamp if home_changed or not old.get(home) else old[home])] + entries
+def write_sitemap(root, entries):
+    """entries: (address, date its listings last changed), the main page first."""
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-           + ''.join(f'  <url><loc>{e(u)}</loc><lastmod>{d}</lastmod></url>\n' for u, d in rows) + '</urlset>\n')
+           + ''.join(f'  <url><loc>{e(u)}</loc><lastmod>{d}</lastmod></url>\n' for u, d in entries) + '</urlset>\n')
     f = pathlib.Path(root) / 'sitemap.xml'
     if not f.exists() or f.read_text() != xml: f.write_text(xml)
 

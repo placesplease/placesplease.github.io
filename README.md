@@ -15,8 +15,8 @@ Live site: https://placesplease.github.io/
 | `404.html` | The page shown for an address that does not exist. |
 | `robots.txt`, `sitemap.xml` | Tell search engines where the site is. |
 | `0bdd0f3e7919b5a7b8e66d09df5c24d3.txt` | Proves to IndexNow (Bing and others) that the site is ours. Keep it. |
-| `.github/workflows/indexnow.yml` | After the page changes, tells IndexNow search engines to look again. |
-| `src/` | The template and the script that put `index.html` together. |
+| `.github/workflows/indexnow.yml` | Rebuilds the town and venue pages, then tells IndexNow search engines only about pages whose listings changed. |
+| `src/` | The template and the scripts that put `index.html` together, plus `page-state.json`, the record of when each page's listings last changed. |
 
 ## How the listings are kept
 

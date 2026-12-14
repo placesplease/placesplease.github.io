@@ -6,8 +6,12 @@ name: Rebuild town and venue pages, then tell search engines what changed
 # finished drop off the town and venue pages.
 #
 # Afterwards it tells the IndexNow search engines (Bing, Yandex and others) about the pages whose
-# content actually changed, and nothing else. Announcing unchanged pages again and again goes
-# against IndexNow's guidance. The key file at the site root
+# own listings changed, and nothing else: a show added, edited, cancelled or over. A page whose only
+# difference is a newer "Checked" date, or another town's count of listings, is not announced and
+# keeps its sitemap date. src/pages.py keeps a fingerprint of each page's listings in
+# src/page-state.json, and this workflow compares that file before and after the rebuild.
+# Every announced address counts against the site's crawl quota, so announcing pages that did not
+# really change goes against IndexNow's guidance. The key file at the site root
 # (0bdd0f3e7919b5a7b8e66d09df5c24d3.txt) proves the site is ours and must stay in place.
 
 on:
@@ -49,7 +53,7 @@ jobs:
 
       - name: Publish the rebuilt pages
         run: |
-          git add -A index.html sitemap.xml pages.css towns venues
+          git add -A index.html sitemap.xml pages.css towns venues src/page-state.json
           if git diff --cached --quiet; then
             echo "Nothing changed."
           else
@@ -65,13 +69,22 @@ jobs:
               "https://api.github.com/repos/${{ github.repository }}/pages/builds"
           fi
 
-      - name: List the pages whose content changed
+      - name: List the pages whose listings changed
         id: changed
         run: |
-          site=https://placesplease.github.io
-          git diff --name-only "${{ steps.base.outputs.sha }}" HEAD -- index.html towns venues \
-            | grep -E '(^|/)index\.html$' \
-            | sed -e 's#index\.html$##' -e "s#^#$site/#" > /tmp/urls.txt || true
+          python3 - "${{ steps.base.outputs.sha }}" > /tmp/urls.txt <<'PY'
+          import json, subprocess, sys
+          site = "https://placesplease.github.io"
+          def record(rev):
+              r = subprocess.run(["git", "show", rev + ":src/page-state.json"], capture_output=True, text=True)
+              return json.loads(r.stdout) if r.returncode == 0 else None
+          before, after = record(sys.argv[1]), record("HEAD")
+          # With no earlier record there is nothing to compare, so nothing is announced.
+          if before is not None and after is not None:
+              for path in sorted(after):
+                  if path not in before or before[path]["sig"] != after[path]["sig"]:
+                      print(site + path)
+          PY
           echo "count=$(wc -l < /tmp/urls.txt)" >> "$GITHUB_OUTPUT"
           cat /tmp/urls.txt
 
@@ -79,7 +92,7 @@ jobs:
         if: steps.changed.outputs.count != '0'
         run: sleep 150
 
-      - name: Send only the changed pages to IndexNow
+      - name: Send only those pages to IndexNow
         if: steps.changed.outputs.count != '0'
         continue-on-error: true
         run: |

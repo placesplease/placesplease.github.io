@@ -133,12 +133,11 @@ if __name__=='__main__':
         # Event data, the town and venue pages, their stylesheet and the sitemap (see pages.py).
         import pages
         root=out.parent; site=a.site.rstrip('/')
-        shows,towns,order,entries,stamp,old=pages.generate(page,site,root)
+        shows,towns,order,entries=pages.generate(page,site,root)
         page=page.replace('__JSONLD__',pages.events_block(shows,site)).replace('__TOWNLINKS__',pages.town_links(towns,order))
         css=pages.make_css(styled_template(),FONT_CSS.replace('__FONTDIR__','fonts/'))
         cf=root/'pages.css'
         if not cf.exists() or cf.read_text()!=css: cf.write_text(css)
-        home_changed=not out.exists() or out.read_text()!=page
-        pages.write_sitemap(root,site,entries,home_changed,stamp,old)
+        pages.write_sitemap(root,entries)
     if not out.exists() or out.read_text()!=page: out.write_text(page)
     print(a.out,len(page.encode()),'bytes,',a.mode)
