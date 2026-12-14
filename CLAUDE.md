@@ -47,4 +47,7 @@ files that follow from your edit.
 
 ## Owner's standing preferences
 
-(None recorded yet. Add them here as they come up.)
+- Re-check Facebook and Instagram sources (and small-town groups that post only there) through
+  Claude in Chrome when it is available. Read-only: never sign in or out, post, comment, like,
+  follow, join, share, message or RSVP. A show found only there gets a check-before-you-go note.
+  (Stated December 13, 2026.)
