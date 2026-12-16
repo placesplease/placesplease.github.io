@@ -1,11 +1,11 @@
 {
-"/": {"lastmod": "2026-12-15", "sig": "2f71b015afa9e078"},
+"/": {"lastmod": "2026-12-16", "sig": "41ab0f3828a83800"},
 "/towns/bastrop/": {"lastmod": "2026-12-14", "sig": "nothing-listed"},
 "/towns/bossier-city/": {"lastmod": "2026-12-15", "sig": "nothing-listed"},
-"/towns/el-dorado/": {"lastmod": "2026-12-14", "sig": "037ef27f11ac042e"},
+"/towns/el-dorado/": {"lastmod": "2026-12-16", "sig": "2e8c19266a03f1b7"},
 "/towns/minden/": {"lastmod": "2026-12-14", "sig": "4af7c724a1af5e44"},
 "/towns/monroe/": {"lastmod": "2026-12-15", "sig": "ec723a65cc75e181"},
-"/towns/natchitoches/": {"lastmod": "2026-12-14", "sig": "47e5f246f9ef6885"},
+"/towns/natchitoches/": {"lastmod": "2026-12-16", "sig": "b856cb2321434254"},
 "/towns/oak-grove/": {"lastmod": "2026-12-14", "sig": "cc7c79d8416855ed"},
 "/towns/rayville/": {"lastmod": "2026-12-14", "sig": "nothing-listed"},
 "/towns/ruston/": {"lastmod": "2026-12-14", "sig": "a6c178e416b35c7c"},
@@ -26,7 +26,7 @@
 "/venues/first-baptist-church-el-dorado/": {"lastmod": "2026-12-14", "sig": "nothing-listed"},
 "/venues/first-baptist-church-winnsboro/": {"lastmod": "2026-12-13", "sig": "f813f8d5263e24b3"},
 "/venues/first-financial-music-hall-el-dorado/": {"lastmod": "2026-12-13", "sig": "1dff6ae8faae5775"},
-"/venues/first-united-methodist-church-fellowship-hall-el-dorado/": {"lastmod": "2026-12-13", "sig": "fd119449bf4bd5e3"},
+"/venues/first-united-methodist-church-fellowship-hall-el-dorado/": {"lastmod": "2026-12-16", "sig": "787a71dcf3fe4e12"},
 "/venues/first-west-west-monroe-campus-worship-center-west-monroe/": {"lastmod": "2026-12-13", "sig": "eba529b6b6b30260"},
 "/venues/fiske-theatre-oak-grove/": {"lastmod": "2026-12-13", "sig": "f5fec1ef7a5a5cd8"},
 "/venues/flying-heart-brewing-and-pub-natchitoches/": {"lastmod": "2026-12-14", "sig": "nothing-listed"},
@@ -54,6 +54,6 @@
 "/venues/strauss-theatre-center-monroe/": {"lastmod": "2026-12-13", "sig": "89ff02a4844530c8"},
 "/venues/strauss-youth-academy-for-the-arts-monroe/": {"lastmod": "2026-12-14", "sig": "c94bd4fed6a23a97"},
 "/venues/the-strand-theatre-shreveport/": {"lastmod": "2026-12-13", "sig": "2eebbab40fc6cbc3"},
-"/venues/trinity-episcopal-church-natchitoches/": {"lastmod": "2026-12-13", "sig": "0d90d30b49f9278e"},
+"/venues/trinity-episcopal-church-natchitoches/": {"lastmod": "2026-12-16", "sig": "d786b74711577143"},
 "/venues/west-monroe-convention-center-west-monroe/": {"lastmod": "2026-12-14", "sig": "nothing-listed"}
 }
