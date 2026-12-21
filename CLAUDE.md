@@ -56,3 +56,12 @@ files that follow from your edit.
   Claude in Chrome when it is available. Read-only: never sign in or out, post, comment, like,
   follow, join, share, message or RSVP. A show found only there gets a check-before-you-go note.
   (Stated December 13, 2026.)
+- Candlelight concerts (the touring candlelit tribute series) are in scope. When one is found only
+  on a community calendar, it gets a check-before-you-go note. (Stated December 20, 2026.)
+- A gospel concert at a theatre or arts venue counts as a concert, even when the ticket seller
+  files it as "religious". (Stated December 20, 2026.)
+- Ticketed public finals of a choir competition count as a choral performance; the earlier
+  competition rounds do not need their own listing. (Stated December 20, 2026.)
+- Keep Chris Janson's Murphy Arts District concert (El Dorado) off the page until the MAD calendar
+  and its Eventbrite ticket page give the same date. In December 2026 they said Mar 6 and
+  Feb 19, 2027. (Stated December 20, 2026.)
