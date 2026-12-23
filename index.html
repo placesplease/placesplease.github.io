@@ -231,9 +231,15 @@ section{padding:28px 0}
 .act{font:inherit;font-size:.86rem;font-weight:700;color:var(--ivory);background:rgba(11,15,28,.45);border:1.5px solid rgba(200,165,94,.55);border-radius:999px;padding:6px 13px;min-height:38px;cursor:pointer;line-height:1.2}
 .act:hover,.act:focus-visible{border-color:var(--gold-hi);background:rgba(200,165,94,.16)}
 .act[aria-pressed=true]{color:var(--gold-hi);border-color:var(--gold-hi)}
-.calwrap{position:static}
-.calmenu{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 6px);background:#0c1120;border:1px solid var(--gold);border-radius:6px;padding:8px;box-shadow:0 10px 24px rgba(0,0,0,.55);display:grid;gap:2px}
+.calwrap{display:contents}
+/* The menu opens inside its own card, on a full row under the buttons, so the next card can never cover it. (Phones.) */
+.calmenu{flex:1 0 100%;min-width:0;background:#0c1120;border:1px solid var(--gold);border-radius:6px;padding:8px;display:grid;gap:2px}
 .calmenu[hidden]{display:none}
+/* Side by side cards: a drop-down over the row below, with its card lifted above the others. */
+@media (min-width:714px){
+.calmenu{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 6px);box-shadow:0 10px 24px rgba(0,0,0,.55)}
+.pg:has(.calmenu:not([hidden])){position:relative;z-index:8}
+}
 .calmenu a{display:block;padding:9px 10px;border-radius:4px;color:var(--gold-hi);font-weight:700;text-decoration:none;font-size:.92rem}
 .calmenu a:hover,.calmenu a:focus-visible{background:rgba(200,165,94,.16)}
 .calnote{font-size:.8rem;color:var(--muted);padding:4px 10px 2px;margin:0;overflow-wrap:anywhere}
@@ -924,9 +930,11 @@ Object.keys(D.orgs).sort(function(a,b){var A=D.orgs[a],B=D.orgs[b];return ORDER.
 D.watch.forEach(function(w){var li=el("li"),nm=el("span","n");nm.appendChild(el("span","dot w"));nm.appendChild(document.createTextNode(w.n));
   li.appendChild(nm);li.appendChild(el("span","s",w.town+" · "+w.d));li.appendChild(link(w.u,"Their site"));$("#srclist").appendChild(li)});
 
-/* Close an open calendar menu when tapping elsewhere or pressing Escape. */
+/* Close an open calendar menu when tapping elsewhere or pressing Escape. Closing one shortens its card, so hold the page still under the finger. */
 function closeMenus(except){Array.prototype.forEach.call(document.querySelectorAll(".calmenu"),function(m){if(m!==except&&!m.hidden){m.hidden=true;var b=m.previousSibling;if(b)b.setAttribute("aria-expanded","false")}})}
-document.addEventListener("click",function(e){var w=e.target.closest&&e.target.closest(".calwrap");closeMenus(w?w.querySelector(".calmenu"):null)});
+document.addEventListener("click",function(e){var t=e.target,w=t.closest&&t.closest(".calwrap"),y=t.isConnected&&t.getBoundingClientRect?t.getBoundingClientRect().top:null;
+  closeMenus(w?w.querySelector(".calmenu"):null);
+  if(y!==null&&t.isConnected){var d=t.getBoundingClientRect().top-y;if(Math.abs(d)>1)window.scrollBy({top:d,left:0,behavior:"instant"})}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenus(null)});
 /* A shared link (#show-...) opens on that show. */
 function fromHash(){var h=decodeURIComponent((location.hash||"").slice(1));if(h.indexOf("show-")===0)setTimeout(function(){jump(h)},calm?0:400)}
